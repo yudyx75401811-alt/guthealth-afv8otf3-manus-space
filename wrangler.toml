@@ -44,17 +44,12 @@ SHIPSITE_ENVIRONMENT = "preview"
 
 # The contact form's store (migrations/0001_contact_messages.sql). Preview and
 # production bind SEPARATE databases so QA's test rows never reach visitors'
-# data. Create both once, from a working copy with shell access:
-#   npx wrangler d1 create gut-health-db-preview
-#   npx wrangler d1 create gut-health-db
-# Put each returned database_id in place of the all-zero placeholder below,
-# then apply the migration to each environment:
-#   npx wrangler d1 migrations apply DB --env preview --remote
-#   npx wrangler d1 migrations apply DB --env production --remote
+# data. Both created 2026-11-28 (d1 create) and migrated; ids below are live.
+# After any new migration file: npx wrangler d1 migrations apply DB --env preview --remote
 [[env.preview.d1_databases]]
 binding = "DB"
 database_name = "gut-health-db-preview"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "bd8d049b-6fcd-40c6-bf35-c95240641437"
 migrations_dir = "migrations"
 
 [env.production]
@@ -82,9 +77,9 @@ SHIPSITE_ENVIRONMENT = "production"
 # boundToProduction=false, siteLive=false), and the production Worker carries
 # no approved version yet. Record only: the go-live deploy (npx wrangler
 # deploy --env production) attaches both custom domains; until then nothing
-# points apex/www at the Worker. From a working copy with shell access, also
-# set the zone's HTTPS settings: SSL full strict, Always Use HTTPS, TLS 1.2
-# minimum (the API steps live in .shipsite/plan/owner-accounts.md).
+# points apex/www at the Worker. Zone HTTPS settings were set 2026-11-28 from
+# the working copy (zone 837cf34456a823e73b18a91306a496ce): SSL full strict,
+# Always Use HTTPS on, min TLS 1.2 — nothing left to do there at go-live.
 [[env.production.routes]]
 pattern = "weichangbaoweizhang.com"
 custom_domain = true
@@ -93,12 +88,11 @@ custom_domain = true
 pattern = "www.weichangbaoweizhang.com"
 custom_domain = true
 
-# Production's own contact store, separate from the preview's (create once,
-# then apply migrations with
+# Production's own contact store, separate from the preview's (created and
+# migrated 2026-11-28). After any new migration file:
 #   npx wrangler d1 migrations apply DB --env production --remote
-# and put the real database_id in place of the all-zero placeholder).
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "gut-health-db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "51c5f342-c91f-4fa6-999e-23d34928ec02"
 migrations_dir = "migrations"

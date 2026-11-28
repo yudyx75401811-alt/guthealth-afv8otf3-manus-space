@@ -2,6 +2,21 @@
    隐私说明，以及结论区的三段刻度带。颜色一律取站点自己的设计变量，
    不在样式里写死色值；静止元素不投影、不渐变。 */
 
+/* 白纸工具卡本身：诊台深青带上的一张白纸（设计方向），颜色一律取设计变量 */
+.form {
+  margin: 0;
+  padding: 20px;
+  background-color: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 640px) {
+  .form {
+    padding: 14px;
+  }
+}
+
 .toolTitle {
   margin: 0 0 12px;
   font-size: 18px;

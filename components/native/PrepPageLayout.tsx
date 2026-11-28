@@ -54,7 +54,7 @@ export default function PrepPageLayout({
       // 要点 | 配图（胃镜：文左图右；肠镜：图左文右，同图纸）。
       case "answer-first":
         return (
-          <section className="section" key={s.id}>
+          <section className="section" id={s.id} key={s.id}>
             <div className="container">
               {weijing ? (
                 <div className="two-col">
@@ -82,7 +82,7 @@ export default function PrepPageLayout({
       // 分日清单：全页的中枢，浅一层底色，居中阅读栏，编号与标题同字号。
       case "prep-steps":
         return (
-          <section className="section section--tint" key={s.id}>
+          <section className="section section--tint" id={s.id} key={s.id}>
             <div className="container read-col">
               <h2>{s.title}</h2>
               <RichText text={s.body} />
@@ -101,7 +101,7 @@ export default function PrepPageLayout({
       // 饮食用药 | 红旗带：同一行两半，红旗带与左侧内容同高（深青底警示带）。
       case "diet-med-notes":
         return (
-          <section className="section" key={s.id}>
+          <section className="section" id={s.id} key={s.id}>
             <div className="container">
               <div className="row--halves">
                 <div className="note-card">
@@ -111,7 +111,7 @@ export default function PrepPageLayout({
                   <Stack items={s.items} />
                 </div>
                 {flags ? (
-                  <div className="flag-band">
+                  <div className="flag-band" id={flags.id}>
                     <h2>{flags.title}</h2>
                     <RichText text={flags.body} />
                     <Stack items={flags.items} />
@@ -129,7 +129,7 @@ export default function PrepPageLayout({
       // 页尾问答：标题、引语与（若该页有）faq 问答对。
       case "faq":
         return (
-          <section className="section section--tint" key={s.id}>
+          <section className="section section--tint" id={s.id} key={s.id}>
             <div className="container read-col">
               <h2>{s.title}</h2>
               <RichText text={s.body} />
@@ -150,7 +150,7 @@ export default function PrepPageLayout({
       // 兜底：数组里出现任何别的区块，照常按标题+正文渲染，顺序不乱。
       default:
         return (
-          <section className="section" key={s.id}>
+          <section className="section" id={s.id} key={s.id}>
             <div className="container read-col">
               <h2>{s.title}</h2>
               <RichText text={s.body} />

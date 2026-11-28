@@ -38,10 +38,11 @@ export default function CheckPrep({ t, defaultExam }: { t: UiStrings; defaultExa
   const [wipeArmed, setWipeArmed] = useState(false);
 
   const parsed = parseExamDate(dateText);
+  const examIso = parsed.ok ? parsed.iso : "";
   const schedule: PrepSchedule | null = useMemo(
-    () => (shown && parsed.ok ? buildPrepSchedule(exam, parsed.iso) : null),
+    () => (shown && examIso ? buildPrepSchedule(exam, examIso) : null),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [shown, exam, parsed.ok, parsed.iso],
+    [shown, exam, examIso],
   );
   const storageKey = schedule ? `${schedule.exam}|${schedule.iso}` : "";
 

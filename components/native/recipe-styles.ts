@@ -4,7 +4,7 @@
 // recipe and the styles its engineer writes. Rules that fetch, execute or
 // cover the page are not allowed in it.
 export const recipeStyles: string = `
-:root{--background:#f2f5f3;--surface:#ffffff;--text:#14262b;--accent:#0e3b45;--accent-ink:#ffffff;--secondary:#c22b2b;--band:#0e3b45;--band-ink:#eef3f2;--band-soft:#dbe6e4;--muted:#5a6d70;--field:#7d8f90;--tint:#e8eeea;--font:"Noto Sans SC","PingFang SC","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif;--step-1:15px;--step-2:17px;--step-3:21px;--step-4:30px;--step-5:44px;--sp-1:8px;--sp-2:12px;--sp-3:20px;--sp-4:32px;--sp-5:56px;--sp-6:88px;--radius:10px;--radius-ctl:8px;--container:1200px}
+:root{--background:#f2f5f3;--surface:#ffffff;--text:#14262b;--accent:#0e3b45;--accent-ink:#ffffff;--secondary:#c22b2b;--band:#0e3b45;--band-ink:#eef3f2;--band-soft:#dbe6e4;--muted:#4e6165;--field:#7d8f90;--tint:#e8eeea;--font:"Noto Sans SC","PingFang SC","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif;--step-1:15px;--step-2:17px;--step-3:21px;--step-4:30px;--step-5:44px;--sp-1:8px;--sp-2:12px;--sp-3:20px;--sp-4:32px;--sp-5:56px;--sp-6:88px;--radius:10px;--radius-ctl:8px;--container:1200px}
 *,*::before,*::after{box-sizing:border-box}
 html{color-scheme:light}
 body{margin:0;background:var(--background);color:var(--text);font:400 var(--step-2)/1.75 var(--font);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
@@ -14,6 +14,7 @@ p,li,dd,figcaption{text-wrap:pretty}
 p{margin:0 0 var(--sp-3);max-width:36em}
 .container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
 a{color:var(--accent);text-underline-offset:.22em}
+p a{text-decoration:underline}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .band :focus-visible{outline-color:#ffffff}
 main{display:block}
@@ -29,8 +30,10 @@ main{display:block}
 .head-in nav a:hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px}
 .head-in nav a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px}
 .band{background:var(--band);color:var(--band-ink);padding:var(--sp-4) 0 var(--sp-5)}
-.band h1,.band h2{color:#ffffff}
-.band p{color:var(--band-soft)}
+.band h1{color:#ffffff}
+.lead-col > p{color:var(--band-soft)}
+.band .band-lede a{color:#ffffff;text-decoration:underline;text-underline-offset:.22em}
+.band .band-lede a:hover{text-decoration-thickness:2px}
 .band-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);align-items:stretch}
 .lead-col{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
 .card,.tool-card{background:var(--surface);color:var(--text);border-radius:var(--radius);padding:var(--sp-3)}
@@ -61,7 +64,6 @@ main{display:block}
 .band .link-quiet{color:#ffffff}
 .hint{margin:0;font-size:var(--step-1);color:var(--muted);max-width:none}
 .tool-note{margin:0;font-size:var(--step-1);color:var(--muted);max-width:none}
-.band .tool-note{color:var(--band-soft)}
 .result{display:none;background:var(--tint);border-radius:var(--radius-ctl);padding:14px 16px 16px}
 .result.show{display:block;animation:rise-in .28s ease}
 @keyframes rise-in{from{opacity:0;transform:translateY(6px)}}
@@ -151,7 +153,7 @@ figcaption{font-size:var(--step-1);color:var(--muted);margin-top:10px;line-heigh
 .two-col--wide{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
 .flag-band{background:var(--band);color:var(--band-ink);border-radius:var(--radius);padding:var(--sp-3);height:100%}
 .flag-band h2,.flag-band .stack h3{color:#ffffff}
-.flag-band a{color:#ffffff}
+.flag-band a{color:#ffffff;text-decoration:underline}
 .table-wrap{overflow-x:auto;margin:var(--sp-2) 0 0}
 .data-table{width:100%;border-collapse:collapse;font-size:var(--step-1)}
 .data-table caption{caption-side:top;text-align:left;font-weight:700;font-size:var(--step-2);padding:0 0 var(--sp-1)}

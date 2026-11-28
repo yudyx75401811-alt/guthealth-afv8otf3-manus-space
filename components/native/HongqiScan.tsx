@@ -87,6 +87,7 @@ export default function HongqiScan(_props: HongqiScanProps) {
   return (
     <form
       noValidate
+      className={styles.form}
       onSubmit={handleSubmit}
       data-capability="hongqi-scan"
       data-operation="tool-spec"
