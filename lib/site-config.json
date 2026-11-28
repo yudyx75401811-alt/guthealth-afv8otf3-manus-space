@@ -1,0 +1,2223 @@
+{
+  "title": "胃肠道健康知识",
+  "description": "何亮医师署名的胃肠健康科普：红旗症状自查、面诊准备摘要单、胃镜肠镜检查准备清单。全部工具在浏览器本地运行，症状隐私不上传，附临床指南来源与更新日期。",
+  "brandName": "胃肠道健康知识",
+  "domain": "guthealth-afv8otf3.manus.space",
+  "language": "zh",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "胃肠道健康知识 | 红旗症状自查、面诊与胃肠镜准备",
+      "description": "何亮医师署名的胃肠道健康知识站：免费、无需账号，浏览器本地自查呕血、黑便等红旗症状要不要立即就医，生成面诊摘要单，按日准备胃镜与肠镜检查。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "首页",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "e83c43fdea5fc6cebca1b42e93b8a45e25de4abc6af15192ab852312613a907f",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:b93fd63ea5aa78d80f834a666db98ffeaf665224da1204217416b0980ef6a219",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/hongqi-zhengzhuang/",
+      "contentKey": "hongqi-zhengzhuang",
+      "title": "胃肠道健康知识：就医红旗症状自查，判断是否立即就医",
+      "description": "就医红旗症状自查工具：在浏览器中逐项勾选呕血、黑便、吞咽困难、不明原因消瘦等症状，立即得到急诊、尽快就诊消化科或常规门诊的三级就医结论。全程本地运行，不上传任何信息。",
+      "index": true,
+      "canonical": "/hongqi-zhengzhuang/",
+      "navLabel": "红旗症状自查",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/hongqi-zhengzhuang/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d6ecdd711b85696b1e38c384fdd238b72e6fc2f6a570e9accf11c917d4646ede",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:42ccb9423addb96f9fa99e10352d957764f2998c64111d3c1180e1feac1e6099",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/mianzhen-qingdan/",
+      "contentKey": "mianzhen-qingdan",
+      "title": "胃肠道健康知识：面诊问题清单与面诊摘要单生成工具",
+      "description": "面诊问题清单帮你整理症状起止、诱因、加重缓解因素、既往检查与用药，本地生成可打印的面诊摘要单，就诊时直接出示给医生。",
+      "index": true,
+      "canonical": "/mianzhen-qingdan/",
+      "navLabel": "面诊准备清单",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/mianzhen-qingdan/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0b55096593c2636d600e38e64059bf6c6e18261622cf7d2e6e8a741ac33b008e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:59bf0321abb4ca5d9beb9a3da1a1b96668d6449a3387624ec78f1a2c08e76afb",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/weijing-zhunbei/",
+      "contentKey": "weijing-zhunbei",
+      "title": "胃肠道健康知识：胃镜检查前准备分日清单与注意事项",
+      "description": "胃镜检查前准备怎么做？本页提供按检查日期生成的分日清单工具，覆盖饮食、停药间隔等通用参考，条目仅存浏览器本地，并提示以医院通知为准。",
+      "index": true,
+      "canonical": "/weijing-zhunbei/",
+      "navLabel": "胃镜准备",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/weijing-zhunbei/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "cbdde9c4e3741ca90c5adb3c34a06cfc1300e3b6612916e8ddd8de270e8790ad",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f055f721ef12064b613acf7f2c118e1dc756b0d16937f4048d9f8a2c22ce2ae7",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/changjing-zhunbei/",
+      "contentKey": "changjing-zhunbei",
+      "title": "胃肠道健康知识：肠镜检查前准备分日清单",
+      "description": "肠镜检查前准备怎么做？本页给出检查前几天的低渣饮食、肠道准备要点与常用药物间隔的通用科普参考，附急重症红旗提醒。内容仅供参考，以医生交代为准。",
+      "index": true,
+      "canonical": "/changjing-zhunbei/",
+      "navLabel": "肠镜准备",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changjing-zhunbei/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7a2471dcc6e302ceaa2d9f9fad1568e6dbdd58518c00c54e71f27f468e2eac96",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8db63dbe0783ed404572e79d5335fbe397c6a65b851d03ff3753ecc29c509d99",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/lianxi/",
+      "contentKey": "lianxi",
+      "title": "胃肠道健康知识 | 联系我们：留言、纠错与隐私请求",
+      "description": "通过本站留言表单联系胃肠道健康知识站：反馈工具或内容问题、提出纠错与补充建议、隐私与删除请求，以及执业信息公示相关事宜。",
+      "index": true,
+      "canonical": "/lianxi/",
+      "navLabel": "联系",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/lianxi/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5aaacc2788018b757512a6ec0ecec69f303381e95505825b04655575404392f5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e8bf5454419cb2e7ee1904bc8674957348342044df886885ea7f2a566284a4e7",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/yinsi/",
+      "contentKey": "yinsi",
+      "title": "隐私说明 | 胃肠道健康知识",
+      "description": "胃肠道健康知识的隐私说明：全部工具数据仅保存在你的浏览器本地，不上传服务器，可随时一键清空。",
+      "index": false,
+      "canonical": "/yinsi/",
+      "navLabel": "隐私说明",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/yinsi/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1fdf404d1197a2ccbc1f1bf9521bd2d68aa29e94b967a3dcb6ba9b680a4515d3",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:1e5a98749b921a3c2e0d9add7ce7cbb61903adbf57d9584bea7ee57ef89634cb",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/mianze/",
+      "contentKey": "mianze",
+      "title": "免责声明 | 胃肠道健康知识",
+      "description": "胃肠道健康知识的免责声明：本站内容仅供健康科普与就医准备参考，不构成医学诊断、处方或治疗建议。",
+      "index": false,
+      "canonical": "/mianze/",
+      "navLabel": "免责声明",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/mianze/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e05eb12b2a3e2102105f03dd64fb489ddd0a1d5db9c44f2ee4218f0a753fcb0c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ad34bbc4a6a8f350070dd0499bf2fdc119f5c248f4888f42a80994d4ae20b145",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/zhiye-xinxi/",
+      "contentKey": "zhiye-xinxi",
+      "title": "胃肠道健康知识：执业信息客观公示",
+      "description": "胃肠道健康知识站点的执业信息客观公示页：页面性质说明、官方持证检索路径、本站工具的运作边界与联系方式，全部如实标注。",
+      "index": true,
+      "canonical": "/zhiye-xinxi/",
+      "navLabel": "执业信息",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/zhiye-xinxi/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "cb154ed9b76cdd69341266c1e79837bab46fa217b779870d3b7714a5d916aaff",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:89238b81cd5101b54fc138a050ab3b395f8af0eeb4377676ad4e7975000cfd26",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/gengxin/",
+      "contentKey": "gengxin",
+      "title": "胃肠道健康知识更新记录",
+      "description": "本站的更新记录：首版收录的工具与内容范围、内容更新原则，以及后续修订如何记录。",
+      "index": false,
+      "canonical": "/gengxin/",
+      "navLabel": "更新记录",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/gengxin/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a78443b8707e8f86dcb4eea1cd62e20246a52867e09af1844a44feb08a12d741",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:037b6962df5b5d5af9335439c4ff12e4d17dc534fb29d2fa252dc42a7879df48",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系胃肠道健康知识",
+      "description": "给本站留言：反馈工具结果疑问、建议补充内容或提出隐私删除请求，并了解哪些事情本站无法提供帮助。",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "联系胃肠道健康知识",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b8dcb671196ca94a39f444fee82d81ae8d19cec39c42c78c30fcffd7ab08d1a8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:eb17a2a46b0740c8a67b985a9fcd5157eba98225a73669c3b1c46377998bfc36",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    }
+  ],
+  "nav": [
+    {
+      "label": "首页",
+      "href": "/"
+    },
+    {
+      "label": "肠镜准备",
+      "href": "/changjing-zhunbei/"
+    },
+    {
+      "label": "联系胃肠道健康知识",
+      "href": "/contact/"
+    },
+    {
+      "label": "更新记录",
+      "href": "/gengxin/"
+    },
+    {
+      "label": "红旗症状自查",
+      "href": "/hongqi-zhengzhuang/"
+    }
+  ],
+  "navGroups": [
+    {
+      "label": "指南",
+      "items": [
+        {
+          "label": "红旗症状自查",
+          "href": "/hongqi-zhengzhuang/"
+        },
+        {
+          "label": "面诊准备清单",
+          "href": "/mianzhen-qingdan/"
+        },
+        {
+          "label": "胃镜准备",
+          "href": "/weijing-zhunbei/"
+        },
+        {
+          "label": "肠镜准备",
+          "href": "/changjing-zhunbei/"
+        },
+        {
+          "label": "联系",
+          "href": "/lianxi/"
+        }
+      ]
+    }
+  ],
+  "navMore": [],
+  "design": {
+    "background": "#f2f5f3",
+    "surface": "#ffffff",
+    "text": "#14262b",
+    "accent": "#0e3b45",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "首屏一条满宽深青诊台带（左文右图），带内左边是 h1 紧接一张白纸工具卡；带下回到浅灰绿页面，各段用 12 栏行交替分栏",
+    "navigationModel": "页眉左侧方标与站名，右侧四个目的地链接紧挨成组，最右一枚实心「开始红旗症状自查」；法务、执业信息与联系走页脚，页眉不做站",
+    "heroComposition": "深青带内的七／五两栏：左栏 h1 两行内、白纸工具卡、卡下两行安静说明与两个文字链；右栏一张竖幅照片，去饱和压暗，下沿与",
+    "radiusFamily": "卡片与照片 10px，按钮与输入框 8px，刻度带与滑杆端头 2px；没有胶囊形主按钮。",
+    "buttonGeometry": "实心深青 #0e3b45、48px 高、8px 圆角、白字 700、左右 26px 内边距；次要动作为带下划线的深青文字",
+    "surfaceTreatment": "三级层次承担所有层级：深青带 #0e3b45、页面 #f2f5f3、白纸卡 #ffffff；静止元素不投阴影、不渐变、不",
+    "backgroundTexture": "无纹理。唯一的图形语言是三级刻度带、纸的折角与深青带的直边收口。",
+    "dataDisplay": "工具结果用一张纸呈现：结论名先出，三段刻度带标出落点，下面一行建议与一行免责；清单用可勾选的方格与一条进度条；数字用等宽",
+    "iconLanguage": "不用图标集：只有 6px 方点、一个对勾、一条刻度带与方标的折角几何。",
+    "sectionSequence": [
+      "h1",
+      "intro",
+      "faq"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "结论出现时刻度带自左向右填到落点，280ms，只动 transform 与 opacity",
+      "清单勾选时方格里的对勾 160ms 画出，进度条同步增长",
+      "照片不做视差与缩放；任何动效在 prefers-reduced-motion 下静止在终态"
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 60,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f2f5f3",
+      "surface": "#ffffff",
+      "text": "#14262b",
+      "accent": "#0e3b45",
+      "secondary": "#c22b2b",
+      "gradient": {
+        "angle": 150,
+        "from": "#d7dfde",
+        "to": "#aebdbf"
+      },
+      "font": "\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei\",\"Source Han Sans SC\",system-ui,sans-serif",
+      "headingFont": "\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei\",\"Source Han Sans SC\",system-ui,sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "h1 独占，字号 44px（手机 30px），行高 1.3，底下一个行为句以上的说明与主按钮；不带 eyebrow、不带",
+      "tool": "一张白纸卡：卡片自带 20px 内边距，输入两列三排（手机同两列），底部一枚实心主按钮；四个状态各有其形——未输入：六项",
+      "cards": "每条＝一句标题＋一句解释，左对齐、无图标、无描边，组内间距 20px、组间距 56px",
+      "media": "照片一律裁切：竖幅 3:4 或横幅 16:9，去饱和压暗，无边框、图上不压字、不加渐变蒙版",
+      "faq": "一问一答，dt 700 17px、dd 17px/1.75，问答对之间 20px；不画分割线",
+      "steps": "真实序列才编号，序号与标题同字号同粗细，不加 01/02 装饰",
+      "table": "等宽数字右对齐，表头一句小字说明，行间用留白不画横线；手机上折成带标签的行卡"
+    },
+    "aestheticDirection": "晨间诊台：纸、墨与一条三级刻度带",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.25,
+        "section": 1.5
+      },
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0,0,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "先看懂症状，再从容就医",
+      "lede": "三个不用注册、只在你浏览器里运行的小工具，帮你判断要不要马上就医、把症状整理成摘要单、按日期备好胃镜肠镜。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "variant": "深青诊台带：满宽 #0e3b45 底，内容走 1200px 容器，上下留白 --sp-5，底边以一条朱红刻度带收口",
+          "children": [
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 7,
+                  "children": [
+                    {
+                      "type": "hero",
+                      "variant": "h1 两行内排完，底下不留导语段落，直接接工具",
+                      "emphasis": "lead"
+                    },
+                    {
+                      "type": "tool",
+                      "variant": "白纸申报表：六项分两列三排，每项一行标签＋一个「有／没有」下拉，纸底一枚实心主按钮；按下后同一张纸下半展开结论、三段刻度",
+                      "capability": "hongqi-scan",
+                      "motion": "结论出现时刻度带自左向右填到落点，280ms"
+                    },
+                    {
+                      "type": "prose",
+                      "label": "工具之下的一段说明",
+                      "emphasis": "quiet"
+                    },
+                    {
+                      "type": "actions",
+                      "label": "两个次要去向",
+                      "emphasis": "quiet"
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "span": 5,
+                  "children": [
+                    {
+                      "type": "media",
+                      "variant": "竖幅满高照片，去饱和压暗到深青一侧，无边框、图上不压字，下沿与纸卡底边齐"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "source": "intro",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "intro"
+                },
+                {
+                  "type": "cards",
+                  "source": "intro"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 3,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "竖幅照片，上沿与左栏标题齐",
+                  "source": "intro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "source": "faq",
+              "span": 7,
+              "children": [
+                {
+                  "type": "faq",
+                  "source": "faq"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "横幅照片，安静地贴在问答右侧，配一句小字说明",
+                  "source": "faq"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/hongqi-zhengzhuang/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 与一段导语左对齐，底下两个文字链",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "纸张卡：六项两列三排＋主按钮＋结论刻度带",
+                    "capability": "hongqi-scan"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "source": "hongqi-list",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "hongqi-list"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "每条＝一句含义＋一句解释，左对齐、无描边",
+                    "source": "hongqi-list"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "横幅照片，与左侧条目组上沿对齐，配一句小字说明",
+                    "source": "hongqi-list"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "source": "care-path",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "care-path"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "三级结论写成三张并排小纸卡，每张顶上一段刻度带，只有落点那段被填满",
+                    "source": "care-path"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "问答条目，与右侧第三栏底边对齐"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/mianzhen-qingdan/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "tool",
+                    "capability": "mianzhen-summary"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "source": "checklist-guide",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "checklist-guide"
+                  },
+                  {
+                    "type": "cards",
+                    "source": "checklist-guide"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "checklist-guide"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "source": "care-path",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "care-path"
+                  },
+                  {
+                    "type": "steps",
+                    "source": "care-path"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/weijing-zhunbei/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "白纸卡：检查日期＋一枚主按钮，下面按日列出可勾选条目与一条进度条",
+                    "capability": "check-prep"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "source": "answer-first",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "answer-first"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "横幅照片，压在右栏上方，配一句小字说明",
+                    "source": "prep-steps"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "source": "prep-steps",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "五步写成按日期倒排的编号清单，序号与标题同字号",
+                    "source": "prep-steps"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "faq",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "source": "diet-med-notes",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "每条一句标题＋一句解释，涉药条目带「通用科普参考」细标注",
+                    "source": "diet-med-notes"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "red-flags",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "深青底的警示带，白字，与左侧卡片组同高",
+                    "source": "red-flags"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/changjing-zhunbei/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "白纸卡：与胃镜页同一张纸，检查种类预设为肠镜",
+                    "capability": "check-prep"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "竖幅照片在左，右栏是分日步骤",
+                    "source": "prep-steps"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "answer-first",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "answer-first"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "source": "prep-steps",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "按日期倒排的五步，肠道准备单独加粗一行",
+                    "source": "prep-steps"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "faq",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "source": "red-flags",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "深青警示带",
+                    "source": "red-flags"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "diet-med-notes",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "diet-med-notes"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/lianxi/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "huifu-fanwei"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "留言表单区：主题、页面位置、你的输入与预期、回复邮箱，底部一枚主按钮「提交留言」与一行发送状态",
+                    "source": "xie-shenme"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "source": "wufa-xiezhu",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "wufa-xiezhu"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "ruhe-xiaolu",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "四步写成编号清单",
+                    "source": "ruhe-xiaolu"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "留言表单区：同上，标明这是站务通道",
+                    "source": "shihexie"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "wufa-bangzhu",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "三条边界，左对齐小卡",
+                    "source": "wufa-bangzhu"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/yinsi/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "shuju-cunchu"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "shangchuan-shouji"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "qingkong-daochu"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "安静的小字注，贴在右栏",
+                    "source": "disanfang"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/mianze/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "kexue-puke"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "深青警示带，与正文同列宽",
+                    "source": "jizhen-jingshi"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "neirong-laiyuan"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "zeren-jiexian"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/zhiye-xinxi/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "gongshi-xingzhi"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "状态块：顶上一条「尚未标注执业机构」的如实说明",
+                    "source": "zhiye-jigou"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "guanfang-jiansuo"
+                  },
+                  {
+                    "type": "steps",
+                    "source": "guanfang-jiansuo"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "source": "gongju-yunzuo",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "gongju-yunzuo"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "buzuo-shenme",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "buzuo-shenme"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "neirong-hezhun",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "neirong-hezhun"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/gengxin/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "首版范围写成三条要点，每条一句标题＋一句说明",
+                    "source": "shouban-fanwei"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "source": "gengxin-yuanze",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "gengxin-yuanze"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "source": "jihua",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "jihua"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "深青诊台带",
+            "children": [
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 7,
+                    "children": [
+                      {
+                        "type": "hero",
+                        "emphasis": "lead"
+                      },
+                      {
+                        "type": "tool",
+                        "capability": "hongqi-scan"
+                      },
+                      {
+                        "type": "prose",
+                        "emphasis": "quiet"
+                      },
+                      {
+                        "type": "actions",
+                        "emphasis": "quiet"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "span": 5,
+                    "children": [
+                      {
+                        "type": "media"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "source": "intro",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "intro"
+                  },
+                  {
+                    "type": "cards",
+                    "source": "intro"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 3,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "intro"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "source": "faq",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "faq",
+                    "source": "faq"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "hongqi-scan",
+      "title": "红旗症状自查",
+      "jtbd": "红旗症状自查：访客在浏览器中逐项勾选是否出现内置的急重症警示条目（呕血、黑便、持续剧烈腹痛、不明原因消瘦、吞咽困难等），工具依据这些条目在本地即时给出三级就医结论——立即急诊、尽快就诊消化科、可安排常规门诊——并显示对应就医建议与免责提示；全部计算与存储只在访客浏览器本地发生，不上传服务器。",
+      "inputs": [
+        {
+          "id": "outu",
+          "kind": "select",
+          "label": "呕血或咖啡渣样呕吐",
+          "required": true,
+          "options": [
+            {
+              "value": "有",
+              "label": "有"
+            },
+            {
+              "value": "没有",
+              "label": "没有"
+            }
+          ]
+        },
+        {
+          "id": "heibian",
+          "kind": "select",
+          "label": "黑便（柏油样黑亮大便）",
+          "required": true,
+          "options": [
+            {
+              "value": "有",
+              "label": "有"
+            },
+            {
+              "value": "没有",
+              "label": "没有"
+            }
+          ]
+        },
+        {
+          "id": "futong",
+          "kind": "select",
+          "label": "持续剧烈腹痛",
+          "required": true,
+          "options": [
+            {
+              "value": "有",
+              "label": "有"
+            },
+            {
+              "value": "没有",
+              "label": "没有"
+            }
+          ]
+        },
+        {
+          "id": "tunyan",
+          "kind": "select",
+          "label": "吞咽困难",
+          "required": true,
+          "options": [
+            {
+              "value": "有",
+              "label": "有"
+            },
+            {
+              "value": "没有",
+              "label": "没有"
+            }
+          ]
+        },
+        {
+          "id": "xiaoshou",
+          "kind": "select",
+          "label": "不明原因消瘦",
+          "required": true,
+          "options": [
+            {
+              "value": "有",
+              "label": "有"
+            },
+            {
+              "value": "没有",
+              "label": "没有"
+            }
+          ]
+        },
+        {
+          "id": "tuoshui",
+          "kind": "select",
+          "label": "反复呕吐伴脱水表现",
+          "required": true,
+          "options": [
+            {
+              "value": "有",
+              "label": "有"
+            },
+            {
+              "value": "没有",
+              "label": "没有"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "三级就医结论",
+        "description": "结论名（立即急诊／尽快就诊消化科／可安排常规门诊）＋三段刻度带中标出的那一级＋对应就医建议段落＋一行「不是诊断」的免责提示"
+      },
+      "acceptance": [
+        {
+          "id": "emergency",
+          "given": {
+            "outu": "有",
+            "heibian": "没有",
+            "futong": "没有",
+            "tunyan": "没有",
+            "xiaoshou": "没有",
+            "tuoshui": "没有"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "立即急诊"
+            },
+            {
+              "kind": "contains",
+              "value": "不必等待症状自行缓解"
+            }
+          ]
+        },
+        {
+          "id": "soon",
+          "given": {
+            "outu": "没有",
+            "heibian": "没有",
+            "futong": "没有",
+            "tunyan": "有",
+            "xiaoshou": "没有",
+            "tuoshui": "没有"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "尽快就诊消化科"
+            },
+            {
+              "kind": "not-contains",
+              "value": "立即急诊"
+            }
+          ]
+        },
+        {
+          "id": "routine",
+          "given": {
+            "outu": "没有",
+            "heibian": "没有",
+            "futong": "没有",
+            "tunyan": "没有",
+            "xiaoshou": "没有",
+            "tuoshui": "没有"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "可安排常规门诊"
+            },
+            {
+              "kind": "not-contains",
+              "value": "立即急诊"
+            }
+          ]
+        },
+        {
+          "id": "mixed",
+          "given": {
+            "outu": "没有",
+            "heibian": "有",
+            "futong": "没有",
+            "tunyan": "有",
+            "xiaoshou": "没有",
+            "tuoshui": "没有"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "立即急诊"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "勾选项只在当前页面的内存里计算，不写入存储、不上传服务器；刷新即清空。"
+    },
+    {
+      "id": "mianzhen-summary",
+      "title": "面诊摘要单生成",
+      "jtbd": "面诊摘要单：访客在本地逐项填写症状起止时间、诱因、加重缓解因素、既往检查与用药情况（仅存浏览器本地存储），工具据此生成一份结构化面诊摘要单，可打印或导出图片，供就诊时出示给医生；首次写入与导出前弹出明文隐私提示，并提供一键彻底清空本机记录。",
+      "inputs": [
+        {
+          "id": "qishi",
+          "kind": "text",
+          "label": "症状起止时间",
+          "placeholder": "如：3天前／2024-05-01 晚餐后",
+          "required": true
+        },
+        {
+          "id": "bianhua",
+          "kind": "text",
+          "label": "持续时间与变化",
+          "placeholder": "如：持续至今／间歇发作每次约半小时"
+        },
+        {
+          "id": "youyin",
+          "kind": "text",
+          "label": "可能的诱因",
+          "placeholder": "如：进食辛辣、饮酒、情绪紧张"
+        },
+        {
+          "id": "jiqing",
+          "kind": "text",
+          "label": "加重与缓解因素",
+          "placeholder": "如：进食后加重，坐起后减轻"
+        },
+        {
+          "id": "jiancha",
+          "kind": "text",
+          "label": "既往检查",
+          "placeholder": "如：2024年胃镜：慢性胃炎"
+        },
+        {
+          "id": "yongyao",
+          "kind": "text",
+          "label": "正在服用的药物",
+          "placeholder": "药名、剂量、服用时间"
+        }
+      ],
+      "output": {
+        "label": "结构化面诊摘要单",
+        "description": "一张白纸样式、按医生问诊顺序分节的摘要单（症状起止／持续时间与变化／诱因／加重缓解因素／既往检查／用药情况），带打印与导出图片两枚按钮"
+      },
+      "acceptance": [
+        {
+          "id": "full",
+          "given": {
+            "qishi": "3天前，晚饭后开始",
+            "bianhua": "持续至今，间歇发作每次约半小时",
+            "youyin": "进食辛辣、饮酒",
+            "jiqing": "进食后加重，坐起后减轻",
+            "jiancha": "2024年胃镜：慢性胃炎",
+            "yongyao": "奥美拉唑 20mg 每日一次"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "症状起止"
+            },
+            {
+              "kind": "contains",
+              "value": "3天前，晚饭后开始"
+            },
+            {
+              "kind": "contains",
+              "value": "用药情况"
+            },
+            {
+              "kind": "contains",
+              "value": "奥美拉唑 20mg 每日一次"
+            }
+          ]
+        },
+        {
+          "id": "minimal",
+          "given": {
+            "qishi": "上周一开始"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "症状起止"
+            },
+            {
+              "kind": "contains",
+              "value": "上周一开始"
+            },
+            {
+              "kind": "contains",
+              "value": "打印"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "摘要单只写入你自己浏览器的本地存储，不上传服务器；导出前弹出明文隐私提示，可一键彻底清空本机记录。"
+    },
+    {
+      "id": "check-prep",
+      "title": "检查准备分日清单",
+      "jtbd": "检查准备清单：访客选择检查日期后，工具在本地生成分日倒计时准备清单（饮食、肠道准备、常用药物间隔的通用科普参考条目），逐项勾选并显示倒计时进度；涉药条目一律标注为通用科普参考并提示须与医生确认；数据仅存访客浏览器本地。",
+      "inputs": [
+        {
+          "id": "exam",
+          "kind": "select",
+          "label": "检查种类",
+          "required": true,
+          "options": [
+            {
+              "value": "胃镜",
+              "label": "胃镜"
+            },
+            {
+              "value": "肠镜",
+              "label": "肠镜"
+            }
+          ]
+        },
+        {
+          "id": "exam-date",
+          "kind": "text",
+          "label": "检查日期",
+          "placeholder": "如：2026-01-20",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "分日倒计时清单",
+        "description": "按检查日期倒推的每日条目（检查前一周／前三天／前一天／当天），每条可勾选，顶部一条进度条显示完成比例，涉药条目带「通用科普参考，须与医生确认」标注"
+      },
+      "acceptance": [
+        {
+          "id": "gastroscopy",
+          "given": {
+            "exam": "胃镜",
+            "exam-date": "2026-01-20"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "2026-01-20"
+            },
+            {
+              "kind": "contains",
+              "value": "检查前一天"
+            },
+            {
+              "kind": "contains",
+              "value": "通用科普参考"
+            }
+          ]
+        },
+        {
+          "id": "colonoscopy",
+          "given": {
+            "exam": "肠镜",
+            "exam-date": "2026-02-03"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "肠道准备"
+            },
+            {
+              "kind": "contains",
+              "value": "检查当天"
+            }
+          ]
+        },
+        {
+          "id": "bad-date",
+          "given": {
+            "exam": "胃镜",
+            "exam-date": "下周三"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "请按 2026-01-20 的格式填写检查日期"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "清单与勾选进度只存在你浏览器的本地存储里，不上传服务器；可一键彻底清空本机记录。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "红旗症状自查：访客在浏览器中逐项勾选是否出现内置的急重症警示条目（呕血、黑便、持续剧烈腹痛、不明原因消瘦、吞咽困难等），工具依据这些条目在本地即时给出三级就医结论——立即急诊、尽快就诊消化科、可安排常规门诊——并显示对应就医建议与免责提示；全部计算与存储只在访客浏览器本地发生，不上传服务器。",
+      "面诊摘要单：访客在本地逐项填写症状起止时间、诱因、加重缓解因素、既往检查与用药情况（仅存浏览器本地存储），工具据此生成一份结构化面诊摘要单，可打印或导出图片，供就诊时出示给医生；首次写入与导出前弹出明文隐私提示，并提供一键彻底清空本机记录。",
+      "检查准备清单：访客选择检查日期后，工具在本地生成分日倒计时准备清单（饮食、肠道准备、常用药物间隔的通用科普参考条目），逐项勾选并显示倒计时进度；涉药条目一律标注为通用科普参考并提示须与医生确认；数据仅存访客浏览器本地。"
+    ],
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "1e41362dd0b5900a819778c87a4f809854b6106edc6d4d91a1fd931b9f56651b",
+  "assetPlan": [
+    {
+      "path": "/images/shouye-dengji.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "hero subject",
+      "source": "https://images.pexels.com/photos/6037391/pexels-photo-6037391.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-writing-on-a-notebook-6037391/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "竖幅 3:4 裁切，去饱和压暗到深青一侧，右边一栏满高，下沿与白纸工具卡底边齐；无边框、图上不压字、不加渐变蒙版。",
+      "shape": "竖幅 3:4，右侧满高"
+    },
+    {
+      "path": "/images/zhensuo-jiaoliu.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/7108327/pexels-photo-7108327.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/doctors-talking-in-office-7108327/",
+      "license": "pexels-license",
+      "attribution": "Pavel Danilyuk via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "intro",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "竖幅 3:4，与左栏标题上沿齐；去饱和到与页面同温，配一句 13px 说明在照片下方。",
+      "shape": "竖幅 3:4"
+    },
+    {
+      "path": "/images/mianzhen-qingdan-shouji.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/7111607/pexels-photo-7111607.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-pen-on-a-yellow-paper-7111607/",
+      "license": "pexels-license",
+      "attribution": "Tara Winstead via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "intro",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "竖幅 3:4，与左侧同宽同高成对；不叠字、不加边框。",
+      "shape": "竖幅 3:4"
+    },
+    {
+      "path": "/images/zoulang.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/36595248/pexels-photo-36595248.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/empty-hospital-corridor-with-medical-equipment-36595248/",
+      "license": "pexels-license",
+      "attribution": "Juan Moccagatta via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "faq",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "横幅 16:9，安静地贴在问答右侧，压低饱和，下方一行小字说明，不压字在图上。",
+      "shape": "横幅 16:9"
+    },
+    {
+      "path": "/images/hongqi-dengdai.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/18446450/pexels-photo-18446450.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/chairs-in-an-empty-corridor-18446450/",
+      "license": "pexels-license",
+      "attribution": "Leonell Mendoza via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/hongqi-zhengzhuang/",
+      "sectionId": "hongqi-list",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "横幅 16:9 贴在释义条目右侧，去饱和、无边框，照片下沿与条目组下沿齐。",
+      "shape": "横幅 16:9"
+    },
+    {
+      "path": "/images/mianzhen-biji.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/37860169/pexels-photo-37860169.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/student-taking-notes-in-buenos-aires-classroom-37860169/",
+      "license": "pexels-license",
+      "attribution": "jessica olivella via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/mianzhen-qingdan/",
+      "sectionId": "checklist-guide",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "竖幅 3:4 贴在右栏，与左侧标题上沿齐；去饱和，无边框，图中不加任何模拟界面。",
+      "shape": "竖幅 3:4"
+    },
+    {
+      "path": "/images/qingdan-yinshi.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/8054819/pexels-photo-8054819.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/white-ceramic-bowl-on-the-table-8054819/",
+      "license": "pexels-license",
+      "attribution": "Annushka Ahuja via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/weijing-zhunbei/",
+      "sectionId": "prep-steps",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "横幅 16:9，压在右栏上方，与左侧步骤清单同宽对齐；去饱和、无边框。",
+      "shape": "横幅 16:9"
+    },
+    {
+      "path": "/images/changjing-yinshui.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/8376247/pexels-photo-8376247.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-using-a-dosette-box-for-his-medicine-8376247/",
+      "license": "pexels-license",
+      "attribution": "Tima Miroshnichenko via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/changjing-zhunbei/",
+      "sectionId": "prep-steps",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "竖幅 3:4，左栏满高，与右栏标题上沿齐；去饱和到页面同温，无边框。",
+      "shape": "竖幅 3:4"
+    },
+    {
+      "path": "/images/entities/changjing-diet-lowresidue.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "changjing-diet-lowresidue",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/changjing-diet-clearliquid.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "changjing-diet-clearliquid",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/changjing-bowelprep.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "changjing-bowelprep",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/changjing-fasting.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "changjing-fasting",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#f2f5f3;--surface:#ffffff;--text:#14262b;--accent:#0e3b45;--accent-ink:#ffffff;--secondary:#c22b2b;--band:#0e3b45;--band-ink:#eef3f2;--band-soft:#dbe6e4;--muted:#5a6d70;--field:#7d8f90;--tint:#e8eeea;--font:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei\",\"Source Han Sans SC\",system-ui,sans-serif;--step-1:15px;--step-2:17px;--step-3:21px;--step-4:30px;--step-5:44px;--sp-1:8px;--sp-2:12px;--sp-3:20px;--sp-4:32px;--sp-5:56px;--sp-6:88px;--radius:10px;--radius-ctl:8px;--container:1200px}\n*,*::before,*::after{box-sizing:border-box}\nhtml{color-scheme:light}\nbody{margin:0;background:var(--background);color:var(--text);font:400 var(--step-2)/1.75 var(--font);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}\nh1,h2,h3{margin:0;font-weight:700;line-height:1.3;letter-spacing:0;text-wrap:balance}\nh1{font-size:var(--step-5)}h2{font-size:var(--step-4)}h3{font-size:var(--step-3)}\np,li,dd,figcaption{text-wrap:pretty}\np{margin:0 0 var(--sp-3);max-width:36em}\n.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\na{color:var(--accent);text-underline-offset:.22em}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.band :focus-visible{outline-color:#ffffff}\n.site-head{background:var(--background)}\n.head-in{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-height:72px}\n.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:var(--step-2);color:var(--text);text-decoration:none;white-space:nowrap}\n.brand svg{width:30px;height:30px;flex:none}\n.head-in nav ul{display:flex;align-items:center;gap:clamp(12px,2vw,26px);margin:0;padding:0;list-style:none}\n.head-in nav a{font-size:var(--step-1);color:var(--text);text-decoration:none;padding:8px 2px;display:inline-block}\n.head-in nav a:hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px}\n.band{background:var(--band);color:var(--band-ink);padding:var(--sp-4) 0 var(--sp-5)}\n.band h1,.band h2{color:#ffffff}\n.band p{color:var(--band-soft)}\n.band-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);align-items:stretch}\n.lead-col{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}\n.card,.tool-card{background:var(--surface);color:var(--text);border-radius:var(--radius);padding:var(--sp-3)}\n.tool-card{display:flex;flex-direction:column;gap:var(--sp-2)}\n.tool-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2);margin:0;font-weight:700;font-size:var(--step-2)}\n.tool-head span{font-weight:400;font-size:var(--step-1);color:var(--muted)}\n.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px var(--sp-2);margin:0;padding:0;border:0}\n.field{display:flex;flex-direction:column;gap:4px;font-size:var(--step-1);color:var(--muted);min-width:0}\n.field select,.field input,.field textarea{min-height:44px;width:100%;padding:0 12px;border:1px solid var(--field);border-radius:var(--radius-ctl);background:var(--surface);color:var(--text);font:400 16px/1.5 var(--font);appearance:none;transition:border-color .16s ease,background-color .16s ease}\n.field select{background-image:linear-gradient(45deg,transparent 49%,var(--accent) 50%),linear-gradient(-45deg,transparent 49%,var(--accent) 50%);background-size:6px 6px,6px 6px;background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-repeat:no-repeat;padding-right:38px}\n.field select:hover{border-color:var(--accent);background-color:#fbfcfb}\n.field select:focus-visible,.field input:focus-visible,.field textarea:focus-visible{border-color:var(--accent)}\n.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:0;border-radius:var(--radius-ctl);font:700 var(--step-2)/1 var(--font);cursor:pointer;transition:background-color .18s ease,color .18s ease,transform .12s ease}\n.btn-primary{background:var(--accent);color:var(--accent-ink);width:100%}\n.btn-primary:hover{background:#0a2e36}\n.btn-primary:active{background:#08262c;transform:translateY(1px)}\n.btn-primary[aria-disabled=\"true\"]{background:#40565b;color:#e7eded;cursor:not-allowed}\n.btn-quiet{background:transparent;color:var(--accent);text-decoration:underline;min-height:44px;padding:0 4px;border:0;cursor:pointer}\n.result{display:none;background:var(--tint);border-radius:var(--radius-ctl);padding:14px 16px 16px}\n.verdict{margin:0 0 10px;font-size:var(--step-3);font-weight:700;line-height:1.3}\n.scale{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}\n.scale span{height:10px;border-radius:2px;background:#cfd9d5}\n.scale span[data-fill=\"2\"]{background:var(--accent)}\n.scale span[data-fill=\"3\"]{background:var(--secondary)}\n.media{display:block;margin:0;overflow:hidden;border-radius:var(--radius)}\n.media img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.82) brightness(.96)}\nfigcaption{font-size:var(--step-1);color:var(--muted);margin-top:10px;line-height:1.6}\n.section{padding:var(--sp-6) 0}\n.site-foot{background:var(--band);color:var(--band-ink);padding:var(--sp-5) 0 var(--sp-4);margin-top:var(--sp-6)}\n.site-foot a{color:#ffffff;font-size:var(--step-1);text-decoration:none}\n.site-foot a:hover{text-decoration:underline;text-decoration-thickness:2px}\n.site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}\n@media (max-width:900px){.band-grid,.row,.intro-grid{grid-template-columns:1fr}.media img{max-height:300px}.head-in{flex-wrap:wrap;justify-content:flex-start;row-gap:6px;padding-top:10px;padding-bottom:10px}.head-in nav ul{flex-wrap:wrap}}\n@media (max-width:640px){h1{font-size:23px;line-height:1.26}h2{font-size:24px}.band{padding-top:12px;padding-bottom:36px}.tool-card{padding:12px;gap:8px}.tool-grid{gap:6px 10px}.field{font-size:13px;gap:3px}.field select{min-height:44px;font-size:16px;padding:0 34px 0 10px;background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%}.btn{min-height:46px}.section{padding:48px 0}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "hongqi-scan",
+      "mianzhen-summary",
+      "check-prep"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/shouye-dengji.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "工具",
+      "links": [
+        {
+          "label": "红旗症状自查",
+          "href": "/hongqi-zhengzhuang/"
+        },
+        {
+          "label": "面诊准备清单",
+          "href": "/mianzhen-qingdan/"
+        },
+        {
+          "label": "胃镜准备",
+          "href": "/weijing-zhunbei/"
+        },
+        {
+          "label": "肠镜准备",
+          "href": "/changjing-zhunbei/"
+        }
+      ]
+    },
+    {
+      "title": "说明与信任",
+      "links": [
+        {
+          "label": "执业信息",
+          "href": "/zhiye-xinxi/"
+        },
+        {
+          "label": "更新记录",
+          "href": "/gengxin/"
+        },
+        {
+          "label": "联系我们",
+          "href": "/lianxi/"
+        },
+        {
+          "label": "反馈与建议",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "法律",
+      "links": [
+        {
+          "label": "隐私说明",
+          "href": "/yinsi/"
+        },
+        {
+          "label": "免责声明",
+          "href": "/mianze/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "本站是独立的胃肠健康科普与就医准备参考站，由站点维护者个人运营，不隶属于任何医院或机构；全部工具在你的浏览器本地运行，内容仅供科普参考，不构成医学诊断、处方或治疗建议，如有不适请及时前往正规医院就诊。"
+}

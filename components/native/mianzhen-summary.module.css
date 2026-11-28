@@ -1,0 +1,12 @@
+/* 面诊摘要单工具的打印辅助样式：打印时隐藏输入与操作区，只保留摘要单纸面。
+   CSS Modules 纯选择器要求：每个选择器都带本地类。 */
+@media print {
+  .noPrint {
+    display: none !important;
+  }
+
+  .sheet {
+    border: none !important;
+    border-radius: 0 !important;
+  }
+}

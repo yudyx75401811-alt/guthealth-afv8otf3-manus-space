@@ -1,0 +1,16 @@
+{
+  "name": "胃肠道健康知识",
+  "short_name": "胃肠道健康知识",
+  "description": "何亮医师署名的胃肠健康科普：红旗症状自查、面诊准备摘要单、胃镜肠镜检查准备清单。全部工具在浏览器本地运行，症状隐私不上传，附临床指南来源与更新日期。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2f5f3",
+  "theme_color": "#f2f5f3",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

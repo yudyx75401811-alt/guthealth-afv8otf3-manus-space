@@ -1,0 +1,42 @@
+import type { ComponentType } from "react";
+
+import type { Route, SiteConfig } from "../../lib/site-config";
+
+import type { PageContent } from "../../lib/content";
+
+import HomePage from "./HomePage";
+import ChangjingZhunbeiPage from "./ChangjingZhunbeiPage";
+import ContactPage from "./ContactPage";
+import GengxinPage from "./GengxinPage";
+import HongqiZhengzhuangPage from "./HongqiZhengzhuangPage";
+import LianxiPage from "./LianxiPage";
+import MianzePage from "./MianzePage";
+import MianzhenQingdanPage from "./MianzhenQingdanPage";
+import WeijingZhunbeiPage from "./WeijingZhunbeiPage";
+import YinsiPage from "./YinsiPage";
+import ZhiyeXinxiPage from "./ZhiyeXinxiPage";
+
+// AUTO-COMPOSED by the per-route native authoring pass — entries are
+// merged per route from each accepted patch; hand edits are overwritten.
+// An unregistered route renders the deterministic composition.
+
+export type NativeRouteProps = {
+  route: Route;
+  content: PageContent;
+  config: SiteConfig;
+};
+
+export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
+  "/": HomePage,
+  "/changjing-zhunbei/": ChangjingZhunbeiPage,
+  "/contact/": ContactPage,
+  "/gengxin/": GengxinPage,
+  "/hongqi-zhengzhuang/": HongqiZhengzhuangPage,
+  "/lianxi/": LianxiPage,
+  "/mianze/": MianzePage,
+  "/mianzhen-qingdan/": MianzhenQingdanPage,
+  "/weijing-zhunbei/": WeijingZhunbeiPage,
+  "/yinsi/": YinsiPage,
+  "/zhiye-xinxi/": ZhiyeXinxiPage,
+};
+

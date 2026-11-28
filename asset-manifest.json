@@ -1,0 +1,18 @@
+{
+  "available": [
+    "/images/changjing-yinshui.png",
+    "/images/hongqi-dengdai.png",
+    "/images/mianzhen-biji.png",
+    "/images/mianzhen-qingdan-shouji.png",
+    "/images/qingdan-yinshi.png",
+    "/images/shouye-dengji.png",
+    "/images/vision-manifest.json",
+    "/images/zhensuo-jiaoliu.png",
+    "/images/zoulang.png",
+    "/images/entities/changjing-diet-lowresidue.svg",
+    "/images/entities/changjing-diet-clearliquid.svg",
+    "/images/entities/changjing-bowelprep.svg",
+    "/images/entities/changjing-fasting.svg"
+  ],
+  "missing": []
+}

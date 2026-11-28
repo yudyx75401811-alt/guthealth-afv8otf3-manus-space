@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T17:43:50.801Z",
+  "assets": {
+    "/images/changjing-yinshui.png": {
+      "path": "/images/changjing-yinshui.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "桌上一杯清水与药盒、棕色药瓶和喷雾瓶，一位穿白衬衫的人正伸手取药，浅景深部分虚化。",
+      "subjectTags": [
+        "water-glass",
+        "medicine",
+        "pills",
+        "table",
+        "hands"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:43:50.801Z",
+      "sourceEtag": "a5877d5f76e2c1e634cc41e18eb03759"
+    },
+    "/images/hongqi-dengdai.png": {
+      "path": "/images/hongqi-dengdai.png",
+      "width": 731,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "昏暗走廊里成排的候诊座椅，尽头有窗户透进自然光，瓷砖地面，画面呈逆光效果。",
+      "subjectTags": [
+        "hospital",
+        "waiting-area",
+        "chairs",
+        "corridor",
+        "interior"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 72,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:43:50.801Z",
+      "sourceEtag": "b10ba7243ebd33daee7be9614fd2a3d8"
+    },
+    "/images/mianzhen-biji.png": {
+      "path": "/images/mianzhen-biji.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "蓝色桌面上一只手握红色笔在方格笔记本上手写，页面写满字迹，光线偏暗。",
+      "subjectTags": [
+        "notebook",
+        "handwriting",
+        "pen",
+        "desk",
+        "writing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:43:50.801Z",
+      "sourceEtag": "38d872150515f7e7f713b62fdeba6976"
+    },
+    "/images/mianzhen-qingdan-shouji.png": {
+      "path": "/images/mianzhen-qingdan-shouji.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A yellow legal notepad with handwritten red entries reading TAXES, income, business, state, and DUE 4/15, with a red pen resting on the page.",
+      "subjectTags": [
+        "handwriting",
+        "notepad",
+        "pen",
+        "list",
+        "notes"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:43:50.801Z",
+      "sourceEtag": "54ae94b2eb0ddf4818cb0d7deaffdf49"
+    },
+    "/images/qingdan-yinshi.png": {
+      "path": "/images/qingdan-yinshi.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "木桌布餐垫上一碗白粥，内有肉末、虾仁与葱花，一只手用勺子舀取，旁边放一把叉子。",
+      "subjectTags": [
+        "porridge",
+        "food",
+        "bowl",
+        "meal",
+        "table"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:43:50.801Z",
+      "sourceEtag": "ae5346aadb47291cc97e3a5209f0daa3"
+    },
+    "/images/shouye-dengji.png": {
+      "path": "/images/shouye-dengji.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a person's hands at a dim desk writing in an open notebook by candlelight, with an open printed book beside it.",
+      "subjectTags": [
+        "writing",
+        "notebook",
+        "hands",
+        "candlelight",
+        "night",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:43:50.801Z",
+      "sourceEtag": "b8f997e867486dbd6f92a23fa6c49aec"
+    },
+    "/images/zhensuo-jiaoliu.png": {
+      "path": "/images/zhensuo-jiaoliu.png",
+      "width": 868,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A doctor in a white coat sits at a desk with a keyboard and open documents, talking to a patient whose back faces the camera in a light-blue consultation room.",
+      "subjectTags": [
+        "doctor",
+        "patient",
+        "consultation",
+        "clinic",
+        "desk",
+        "conversation"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:43:50.801Z",
+      "sourceEtag": "a0a82780eb7b62e6497ee643240a0b7b"
+    },
+    "/images/zoulang.png": {
+      "path": "/images/zoulang.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "An empty clinic corridor with speckled tile flooring, closed doors on both sides, a scale, waste bins, and stacked linens in the foreground.",
+      "subjectTags": [
+        "corridor",
+        "clinic",
+        "hospital",
+        "hallway",
+        "empty"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:43:50.801Z",
+      "sourceEtag": "552c5c78432e4ebf2108a192007d1566"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T17:43:50.801Z"
+  }
+}
