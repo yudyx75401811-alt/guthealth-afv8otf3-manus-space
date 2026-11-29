@@ -1905,7 +1905,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2219,5 +2218,6 @@
       ]
     }
   ],
-  "footerNote": "本站是独立的胃肠健康科普与就医准备参考站，由站点维护者个人运营，不隶属于任何医院或机构；全部工具在你的浏览器本地运行，内容仅供科普参考，不构成医学诊断、处方或治疗建议，如有不适请及时前往正规医院就诊。"
+  "footerNote": "本站是独立的胃肠健康科普与就医准备参考站，由站点维护者个人运营，不隶属于任何医院或机构；全部工具在你的浏览器本地运行，内容仅供科普参考，不构成医学诊断、处方或治疗建议，如有不适请及时前往正规医院就诊。",
+  "contactEmail": "hello@weichangbaoweizhang.com"
 }

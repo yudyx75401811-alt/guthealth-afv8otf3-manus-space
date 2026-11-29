@@ -60,25 +60,25 @@ const INITIAL_VALUES: Record<string, string> = {
 
 export default function HongqiScan(_props: HongqiScanProps) {
   const [values, setValues] = useState<Record<string, string>>(INITIAL_VALUES);
-  const [runState, setRunState] = useState<"idle" | "working" | "success" | "error">("idle");
-  const [level, setLevel] = useState<FlagLevel | null>(null);
-  const [matched, setMatched] = useState<string[]>([]);
+  // 出结果后每改一项，结论即时重算：hasRun 只记录「已经看过一次结论」，
+  // 分级与命中清单直接从当前值推导（页面承诺「每改一项，结论即时更新」）。
+  const [hasRun, setHasRun] = useState(false);
   const baseId = useId();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const matchedNow = FLAG_ITEMS.filter((item) => values[item.id] === "有");
-    const nextLevel: FlagLevel = matchedNow.some((item) => item.level === "emergency")
-      ? "emergency"
-      : matchedNow.length > 0
-        ? "soon"
-        : "routine";
-    setMatched(matchedNow.map((item) => item.label));
-    setLevel(nextLevel);
-    setRunState("success");
+    setHasRun(true);
   }
 
-  const conclusion = level === null ? null : CONCLUSIONS[level];
+  const matchedNow = FLAG_ITEMS.filter((item) => values[item.id] === "有");
+  const level: FlagLevel = matchedNow.some((item) => item.level === "emergency")
+    ? "emergency"
+    : matchedNow.length > 0
+      ? "soon"
+      : "routine";
+  const matched = matchedNow.map((item) => item.label);
+  const runState: "idle" | "success" = hasRun ? "success" : "idle";
+  const conclusion = hasRun ? CONCLUSIONS[level] : null;
   const matchedText =
     matched.length > 0
       ? `命中警示条目 ${matched.length} 项：${matched.join("、")}`
@@ -126,7 +126,7 @@ export default function HongqiScan(_props: HongqiScanProps) {
           六项对照只在当前页面的内存里计算，不写入存储、不上传服务器；刷新页面即清空。
         </p>
       </div>
-      <div className={styles.result} data-tool-output>
+      <div className={styles.result} data-tool-output aria-live="polite">
         {conclusion === null ? (
           <p className={styles.hint}>
             对照上方六项后按「查看就医结论」，三级就医结论会显示在这里。

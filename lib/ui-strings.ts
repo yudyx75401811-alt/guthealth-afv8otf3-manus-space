@@ -30,7 +30,7 @@ const primary = {
   hongqiHeadTitle: "红旗症状自查",
   hongqiHeadNote: "本地即时计算 · 不上传任何信息",
   hongqiIntro: "逐项选择「有／没有」，点下方按钮，三级就医结论与建议会显示在这里。",
-  hongqiPrimary: "查看三级就医结论",
+  hongqiPrimary: "查看就医结论",
   hongqiReset: "重新勾选",
   hongqiLabelOutu: "呕血或咖啡渣样呕吐",
   hongqiLabelHeibian: "黑便（柏油样黑亮大便）",

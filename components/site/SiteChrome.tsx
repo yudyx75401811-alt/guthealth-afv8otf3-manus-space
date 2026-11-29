@@ -139,6 +139,11 @@ export function SiteFooter({ config, routePath }: { config: SiteConfig; routePat
             </div>
           )}
         </div>
+        {config.contactEmail && (
+          <p className="foot-note">
+            站长联系邮箱：<a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+          </p>
+        )}
         <p className="foot-note">{t.disclaimerLong}</p>
         {config.footerNote && <p className="foot-note">{config.footerNote}</p>}
         <p className="foot-small">

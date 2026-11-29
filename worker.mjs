@@ -194,8 +194,41 @@ async function handleContactRoute(request, env) {
   }
 }
 
+// The workers.dev host is temporary: once NEXT_PUBLIC_SITE_URL is the site's
+// own domain, every hit on a workers.dev host in production moves to the same
+// path and query there (GET/HEAD 301, other methods 308 so a POST keeps its
+// body). Returns null when there is nothing to move.
+export function domainRedirectFor(requestUrl, siteUrl) {
+  let url;
+  let site;
+  try {
+    url = new URL(requestUrl);
+    site = siteUrl ? new URL(siteUrl) : null;
+  } catch {
+    return null;
+  }
+  if (!site || site.protocol !== "https:") return null;
+  const host = url.hostname.toLowerCase();
+  const siteHost = site.hostname.toLowerCase();
+  if (!host.endsWith(".workers.dev") || host === siteHost) return null;
+  url.protocol = "https:";
+  url.hostname = siteHost;
+  url.port = "";
+  url.hash = "";
+  return url.toString();
+}
+
 export default {
   async fetch(request, env) {
+    // Production only: the workers.dev host redirects to the site's own
+    // domain once NEXT_PUBLIC_SITE_URL names it. It runs before the http
+    // redirect, so even a plain-http hit on a workers.dev host lands on the
+    // domain's https URL directly instead of the workers.dev https one. The
+    // preview never redirects.
+    if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
+      const siteUrl = domainRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL);
+      if (siteUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: siteUrl } });
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname === "/api/_site/contact") {

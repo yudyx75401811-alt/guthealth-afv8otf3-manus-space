@@ -309,7 +309,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
       className="rounded-panel border border-line bg-surface p-5 text-foreground sm:p-6"
     >
       <form noValidate onSubmit={handleSubmit} className={styles.noPrint}>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
           {FIELD_DEFS.map((def) => (
             <div key={def.id}>
               <label htmlFor={`mz-field-${def.id}`} className="mb-1 block text-sm font-bold">
@@ -323,7 +323,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
                 value={values[def.id] ?? ""}
                 onChange={handleChange}
                 placeholder={def.placeholder}
-                className="w-full rounded-control border border-line bg-surface px-3 py-2 text-base text-foreground placeholder:text-muted"
+                className="w-full rounded-control border border-line bg-surface px-3 py-2.5 text-base text-foreground placeholder:text-muted"
               />
             </div>
           ))}
@@ -333,14 +333,14 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
             {errorText}
           </p>
         ) : null}
-        <div className="capability-actions mt-5 flex flex-wrap items-center gap-3">
+        <div className="capability-actions mt-4 flex flex-wrap items-center gap-3">
           <button type="submit" data-jtbd-action="generate-summary" className="btn btn-primary primary">
             生成面诊摘要单
           </button>
           <button
             type="button"
             onClick={openClear}
-            className="rounded-control border border-line px-4 py-2 text-sm font-bold text-foreground"
+            className="rounded-control border border-line px-4 py-3 text-sm font-bold text-foreground"
           >
             一键清空本机记录
           </button>
@@ -357,7 +357,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
         ) : null}
       </form>
 
-      <div data-tool-output className="mt-5">
+      <div data-tool-output className="mt-4">
         {!fields ? (
           <p className="text-sm text-muted">
             逐项核对上面的六项信息，点「生成面诊摘要单」，工具会在这台设备上整理出一份可打印、可导出图片的摘要单。
@@ -368,7 +368,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
             <p className="mt-1 text-sm text-muted">
               生成日期：{generatedAt} · {brandName}
             </p>
-            <dl className="mt-4 grid gap-4">
+            <dl className="mt-3 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {fields.map((field) => (
                 <div key={field.id} className="grid gap-1">
                   <dt className="text-sm font-bold">{field.label}</dt>
@@ -376,17 +376,17 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-sm text-muted">
+            <p className="mt-3 text-sm text-muted">
               本摘要单由本人填写，供面诊沟通参考，不构成病历或诊断依据；就诊时请同时出示既往检查报告原件。
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <button type="button" onClick={openPrint} className="btn btn-primary">
                 打印摘要单
               </button>
               <button
                 type="button"
                 onClick={openExportImage}
-                className="rounded-control border border-line px-4 py-2 text-sm font-bold text-foreground"
+                className="rounded-control border border-line px-4 py-3 text-sm font-bold text-foreground"
               >
                 导出图片
               </button>
@@ -420,7 +420,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
                   <button
                     type="button"
                     onClick={skipSave}
-                    className="rounded-control border border-line px-4 py-2 text-sm font-bold text-foreground"
+                    className="rounded-control border border-line px-4 py-3 text-sm font-bold text-foreground"
                   >
                     不保存，仅本次查看
                   </button>
@@ -434,7 +434,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
                   <button
                     type="button"
                     onClick={() => setModal(null)}
-                    className="rounded-control border border-line px-4 py-2 text-sm font-bold text-foreground"
+                    className="rounded-control border border-line px-4 py-3 text-sm font-bold text-foreground"
                   >
                     取消
                   </button>
@@ -459,7 +459,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
                   <button
                     type="button"
                     onClick={() => setModal(null)}
-                    className="rounded-control border border-line px-4 py-2 text-sm font-bold text-foreground"
+                    className="rounded-control border border-line px-4 py-3 text-sm font-bold text-foreground"
                   >
                     取消
                   </button>
@@ -470,14 +470,14 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
                   <button
                     type="button"
                     onClick={confirmClear}
-                    className="rounded-control border border-bad-line bg-bad-soft px-4 py-2 text-sm font-bold text-bad-ink"
+                    className="rounded-control border border-bad-line bg-bad-soft px-4 py-3 text-sm font-bold text-bad-ink"
                   >
                     确认清空
                   </button>
                   <button
                     type="button"
                     onClick={() => setModal(null)}
-                    className="rounded-control border border-line px-4 py-2 text-sm font-bold text-foreground"
+                    className="rounded-control border border-line px-4 py-3 text-sm font-bold text-foreground"
                   >
                     取消
                   </button>

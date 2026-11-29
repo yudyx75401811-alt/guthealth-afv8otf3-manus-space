@@ -2,7 +2,9 @@
 // the approved hero copy, the hongqi self-check on its white paper card, then
 // the intro and FAQ rows, each paired with one photo from the clinic world.
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import CheckPrep from "./CheckPrep";
 import HongqiScan from "./HongqiScan";
+import MianzhenSummary from "./MianzhenSummary";
 import { RichText } from "../../lib/rich-text";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -69,6 +71,40 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                     <img src="/images/zhensuo-jiaoliu.png" alt={t.homeIntroAlt} loading="lazy" />
                     <figcaption>{t.homeIntroCaption}</figcaption>
                   </figure>
+                </div>
+              </section>
+            );
+          }
+          if (section.id === "mianzhen-tool") {
+            return (
+              <section className="section" key={section.id} id={section.id}>
+                <div className="container">
+                  <div className="read-col">
+                    <h2>{section.title}</h2>
+                    <p>
+                      <RichText text={section.body ?? ""} />
+                    </p>
+                  </div>
+                  <div className="mx-auto w-full max-w-3xl">
+                    <MianzhenSummary brandName={config.brandName} />
+                  </div>
+                </div>
+              </section>
+            );
+          }
+          if (section.id === "checkprep-tool") {
+            return (
+              <section className="section" key={section.id} id={section.id}>
+                <div className="container">
+                  <div className="read-col">
+                    <h2>{section.title}</h2>
+                    <p>
+                      <RichText text={section.body ?? ""} />
+                    </p>
+                  </div>
+                  <div className="mx-auto w-full max-w-3xl">
+                    <CheckPrep t={t} />
+                  </div>
                 </div>
               </section>
             );

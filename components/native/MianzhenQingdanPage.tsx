@@ -92,7 +92,14 @@ export default function MianzhenQingdanPage({ route, content, config }: NativeRo
           </section>
         );
       default:
-        return null;
+        return (
+          <section className="section" id={id} key={id}>
+            <div className="container read-col">
+              <h2>{section.title}</h2>
+              <p><RichText text={section.body ?? ""} /></p>
+            </div>
+          </section>
+        );
     }
   };
 

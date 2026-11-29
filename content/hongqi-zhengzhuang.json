@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "自查工具怎么用",
-      "body": "逐项选择下面列出的警示条目（有／没有），点「查看三级就医结论」，结论与建议即时出现在按钮下方，无需注册、无需联网提交；出结果后每改一项，结论即时更新。结论共分三级，各自的含义与去向见下文「就医结论怎么用」。得到结论后，你可以在[面诊准备清单](/mianzhen-qingdan/)页把症状起止时间、诱因和用药情况整理成一份结构化摘要单，就诊时直接出示给医生。"
+      "body": "逐项选择下面列出的警示条目（有／没有），点「查看就医结论」，结论与建议即时出现在按钮下方，无需注册、无需联网提交；出结果后每改一项，结论即时更新。结论共分三级，各自的含义与去向见下文「就医结论怎么用」。得到结论后，你可以在[面诊准备清单](/mianzhen-qingdan/)页把症状起止时间、诱因和用药情况整理成一份结构化摘要单，就诊时直接出示给医生。"
     },
     {
       "id": "hongqi-list",
@@ -70,6 +70,11 @@
           "body": "结果显示这一级，可按常规门诊节奏就医，但症状持续或加重应随时回来重新自查。"
         }
       ]
+    },
+    {
+      "id": "sources",
+      "title": "参考来源与更新日期",
+      "body": "本页六条自查条目按公开的患者科普与急症描述整理：[MedlinePlus：Vomiting blood（2026-11-28 读取）](https://medlineplus.gov/ency/article/003118.htm)、[MedlinePlus：Bloody or tarry stools（2026-11-28 读取）](https://medlineplus.gov/ency/article/003130.htm)、[NHS：Vomiting blood（2026-11-28 读取）](https://www.nhs.uk/conditions/vomiting-blood/)。本页最近更新：2026-11-28。"
     }
   ],
   "faq": [
@@ -108,7 +113,12 @@
         "publisher": {
           "@type": "Organization",
           "name": "胃肠道健康知识",
-          "url": "https://guthealth-afv8otf3.manus.space/"
+          "url": "https://guthealth-afv8otf3.manus.space/",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "hello@weichangbaoweizhang.com",
+            "contactType": "customer support"
+          }
         }
       },
       {
