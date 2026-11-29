@@ -3,9 +3,16 @@
 // 就医结论（立即急诊／尽快就诊消化科／可安排常规门诊），结论与三段刻度带
 // 显示在纸卡下半部。按 spec 的 privacyNote：只在内存里计算，不写入存储、
 // 不上传服务器，刷新页面即清空。
+//
+// 水合前即可用：表单末尾的内联脚本在页面解析时就接好提交与下拉变更——
+// 访客在 React 水合完成前按下主按钮不再触发原生 GET 提交（那会把正在作答
+// 的人带离本页），变更与提交都即时画出结论；React 水合完成后通过
+// window.__hongqiHydrated 让脚本让位，并把它记下的作答并入 React 状态。
+// 结论标记由两个阶段共用同一个 buildConclusionHtml 生成，保证水合前后
+// 输出逐字节一致。
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
 import styles from "./hongqi-scan.module.css";
 
 // 其他页面（如 /hongqi-zhengzhuang/）也嵌入这个组件，props 保持宽松。
@@ -58,6 +65,102 @@ const INITIAL_VALUES: Record<string, string> = {
   tuoshui: "没有",
 };
 
+const DISCLAIMER =
+  "本结论由内置条目在你的浏览器本地对照得出，不构成医学诊断，请以医生的面诊判断为准。";
+const HINT = "对照上方六项后按「查看就医结论」，三级就医结论会显示在这里。";
+
+// 结论区的唯一标记来源：React 渲染与水合前的内联脚本都调用这个函数，
+// 输出逐字节一致。函数体只允许引用自己的参数（内联脚本按函数源码执行）。
+function buildConclusionHtml(
+  answers: Record<string, string>,
+  ctx: {
+    items: FlagItem[];
+    conclusions: Record<FlagLevel, { name: string; advice: string }>;
+    levelOrder: FlagLevel[];
+    disclaimer: string;
+    hint: string;
+    cls: Record<string, string>;
+  },
+  ran: boolean,
+): string {
+  if (!ran) {
+    return '<p class="' + ctx.cls.hint + '">' + ctx.hint + "</p>";
+  }
+  const matched: FlagItem[] = [];
+  for (const item of ctx.items) {
+    if (answers[item.id] === "有") {
+      matched.push(item);
+    }
+  }
+  let level: FlagLevel = "routine";
+  for (const item of matched) {
+    if (item.level === "emergency") {
+      level = "emergency";
+      break;
+    }
+  }
+  if (level === "routine" && matched.length > 0) {
+    level = "soon";
+  }
+  const conclusion = ctx.conclusions[level];
+  const matchedText =
+    matched.length > 0
+      ? "命中警示条目 " + matched.length + " 项：" + matched.map((item) => item.label).join("、")
+      : "六项警示条目均未命中";
+  let html = '<p class="' + ctx.cls.levelName + '">' + conclusion.name + "</p>";
+  html += '<div class="' + ctx.cls.band + '" aria-hidden="true">';
+  for (const name of ctx.levelOrder) {
+    html +=
+      '<span class="' +
+      (name === level ? ctx.cls.seg + " " + ctx.cls.segActive : ctx.cls.seg) +
+      '"></span>';
+  }
+  html += "</div>";
+  html += '<p class="' + ctx.cls.matched + '">' + matchedText + "</p>";
+  html += '<p class="' + ctx.cls.advice + '">' + conclusion.advice + "</p>";
+  html += '<p class="' + ctx.cls.disclaimer + '">' + ctx.disclaimer + "</p>";
+  return html;
+}
+
+const SCRIPT_CTX = {
+  items: FLAG_ITEMS,
+  conclusions: CONCLUSIONS,
+  levelOrder: LEVEL_ORDER,
+  disclaimer: DISCLAIMER,
+  hint: HINT,
+  cls: {
+    hint: styles.hint,
+    levelName: styles.levelName,
+    band: styles.band,
+    seg: styles.seg,
+    segActive: styles.segActive,
+    matched: styles.matched,
+    advice: styles.advice,
+    disclaimer: styles.disclaimer,
+  } as Record<string, string>,
+};
+
+// 首帧内联脚本（SSR 原样输出，随 HTML 解析即执行）：在 React 水合前接管
+// 提交与下拉变更；水合完成后由组件的 useEffect 叫停（teardown）。
+const BOOT_SCRIPT = `(function(){
+var ctx=${JSON.stringify(SCRIPT_CTX)};
+var build=${buildConclusionHtml.toString()};
+var form=document.currentScript?document.currentScript.closest("form"):null;
+if(!form||form.getAttribute("data-booted")){return;}
+form.setAttribute("data-booted","1");
+var selects=[];
+var nodes=form.querySelectorAll("select[data-tool-input]");
+for(var i=0;i<nodes.length;i++){selects.push(nodes[i]);}
+var output=form.querySelector("[data-tool-output]");
+function readAnswers(){var a={};for(var i2=0;i2<selects.length;i2++){a[selects[i2].getAttribute("data-tool-input")]=selects[i2].value;}return a;}
+function paint(ans){output.innerHTML=build(ans,ctx,true);form.setAttribute("data-state","success");try{window.__hongqiRan=true;}catch(e2){}}
+function onChange(){var ans=readAnswers();try{window.__hongqiAnswers=ans;}catch(e3){}if(!window.__hongqiHydrated){paint(ans);}}
+function onSubmit(ev){ev.preventDefault();onChange();}
+form.addEventListener("submit",onSubmit);
+for(var j=0;j<selects.length;j++){selects[j].addEventListener("change",onChange);}
+window.__hongqiTeardown=function(){form.removeEventListener("submit",onSubmit);for(var k=0;k<selects.length;k++){selects[k].removeEventListener("change",onChange);}};
+})();`;
+
 export default function HongqiScan(_props: HongqiScanProps) {
   const [values, setValues] = useState<Record<string, string>>(INITIAL_VALUES);
   // 出结果后每改一项，结论即时重算：hasRun 只记录「已经看过一次结论」，
@@ -65,24 +168,48 @@ export default function HongqiScan(_props: HongqiScanProps) {
   const [hasRun, setHasRun] = useState(false);
   const baseId = useId();
 
+  // 水合完成：先叫停首帧脚本，再把它在交接窗口里记下的作答并入状态，
+  // 让 React 从访客真实的下拉选择继续（而不是把选择重置回预填值）。
+  useEffect(() => {
+    const w = window as unknown as {
+      __hongqiHydrated?: boolean;
+      __hongqiTeardown?: () => void;
+      __hongqiAnswers?: Record<string, string>;
+      __hongqiRan?: boolean;
+    };
+    w.__hongqiHydrated = true;
+    if (typeof w.__hongqiTeardown === "function") {
+      w.__hongqiTeardown();
+      w.__hongqiTeardown = undefined;
+    }
+    const answers = w.__hongqiAnswers;
+    if (answers) {
+      const next: Record<string, string> = { ...INITIAL_VALUES };
+      let touched = false;
+      for (const item of FLAG_ITEMS) {
+        const answer = answers[item.id];
+        if (answer === "有" || answer === "没有") {
+          next[item.id] = answer;
+          if (answer !== INITIAL_VALUES[item.id]) {
+            touched = true;
+          }
+        }
+      }
+      if (touched) {
+        setValues(next);
+      }
+      if (w.__hongqiRan) {
+        setHasRun(true);
+      }
+    }
+  }, []);
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setHasRun(true);
   }
 
-  const matchedNow = FLAG_ITEMS.filter((item) => values[item.id] === "有");
-  const level: FlagLevel = matchedNow.some((item) => item.level === "emergency")
-    ? "emergency"
-    : matchedNow.length > 0
-      ? "soon"
-      : "routine";
-  const matched = matchedNow.map((item) => item.label);
-  const runState: "idle" | "success" = hasRun ? "success" : "idle";
-  const conclusion = hasRun ? CONCLUSIONS[level] : null;
-  const matchedText =
-    matched.length > 0
-      ? `命中警示条目 ${matched.length} 项：${matched.join("、")}`
-      : "六项警示条目均未命中";
+  const conclusionHtml = buildConclusionHtml(values, SCRIPT_CTX, hasRun);
 
   return (
     <form
@@ -91,7 +218,7 @@ export default function HongqiScan(_props: HongqiScanProps) {
       onSubmit={handleSubmit}
       data-capability="hongqi-scan"
       data-operation="tool-spec"
-      data-state={runState}
+      data-state={hasRun ? "success" : "idle"}
     >
       <h2 className={styles.toolTitle}>红旗症状自查</h2>
       <div className={styles.grid}>
@@ -126,30 +253,13 @@ export default function HongqiScan(_props: HongqiScanProps) {
           六项对照只在当前页面的内存里计算，不写入存储、不上传服务器；刷新页面即清空。
         </p>
       </div>
-      <div className={styles.result} data-tool-output aria-live="polite">
-        {conclusion === null ? (
-          <p className={styles.hint}>
-            对照上方六项后按「查看就医结论」，三级就医结论会显示在这里。
-          </p>
-        ) : (
-          <>
-            <p className={styles.levelName}>{conclusion.name}</p>
-            <div className={styles.band} aria-hidden="true">
-              {LEVEL_ORDER.map((name) => (
-                <span
-                  key={name}
-                  className={name === level ? `${styles.seg} ${styles.segActive}` : styles.seg}
-                />
-              ))}
-            </div>
-            <p className={styles.matched}>{matchedText}</p>
-            <p className={styles.advice}>{conclusion.advice}</p>
-            <p className={styles.disclaimer}>
-              本结论由内置条目在你的浏览器本地对照得出，不构成医学诊断，请以医生的面诊判断为准。
-            </p>
-          </>
-        )}
-      </div>
+      <div
+        className={styles.result}
+        data-tool-output
+        aria-live="polite"
+        dangerouslySetInnerHTML={{ __html: conclusionHtml }}
+      />
+      <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
     </form>
   );
 }

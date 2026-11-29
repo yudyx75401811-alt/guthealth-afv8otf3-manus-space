@@ -81,6 +81,25 @@ function wrapCanvasText(ctx: CanvasRenderingContext2D, text: string, maxWidth: n
   return lines;
 }
 
+// data:URL → PNG Blob：Blob 地址在 Chromium 与 WebKit 里都能可靠地触发
+// 一次程序化 <a download> 真实下载。
+function dataUrlToBlob(dataUrl: string): Blob | null {
+  const marker = "base64,";
+  const at = dataUrl.indexOf(marker);
+  if (at < 0) return null;
+  let binary: string;
+  try {
+    binary = atob(dataUrl.slice(at + marker.length));
+  } catch {
+    return null;
+  }
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new Blob([bytes], { type: "image/png" });
+}
+
 // 把摘要单按问诊顺序画到本地画布上，导出 PNG 数据地址（不经过任何服务器）。
 function renderSummaryPng(fields: SheetField[], dateLabel: string, brandName: string): string | null {
   const canvas = document.createElement("canvas");
@@ -220,6 +239,16 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
     }
   };
 
+  // 示例：填入一个编写的典型复诊病例并直接在本机生成摘要单（不写存储）。
+  const fillExample = () => {
+    const sampleValues: Record<string, string> = {};
+    for (const def of FIELD_DEFS) {
+      sampleValues[def.id] = def.sample;
+    }
+    setValues(sampleValues);
+    generate(sampleValues);
+  };
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const qishi = (values.qishi ?? "").trim();
@@ -259,7 +288,38 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
     setModal(null);
   };
 
+  // 导出图片：在本机画布上生成 PNG，转成 Blob 后用一次程序化 <a download>
+  // 触发真实下载（不经过任何服务器）。
+  const exportImageNow = () => {
+    if (!fields) return;
+    const dataUrl = renderSummaryPng(fields, generatedAt, brandName);
+    if (!dataUrl) {
+      setSavedNote("导出图片失败：这台设备的画布不可用，可改用「打印摘要单」。");
+      return;
+    }
+    const blob = dataUrlToBlob(dataUrl);
+    const href = blob ? URL.createObjectURL(blob) : dataUrl;
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = `面诊摘要单-${fileStamp()}.png`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    if (blob) {
+      window.setTimeout(() => URL.revokeObjectURL(href), 10000);
+    }
+  };
+
   const openPrint = () => {
+    // 首存隐私弹窗还开着时按「打印摘要单」：这一按就是「不保存，仅本次
+    // 查看」的确认——明文提示已经显示、访客选择继续，因此不写入本机
+    // 存储，并立即打开打印（弹窗不得挡死打印）。
+    if (modal === "save") {
+      setModal(null);
+      setSavedNote("本次未保存到本机存储；已按「不保存，仅本次查看」直接打开打印。");
+      window.print();
+      return;
+    }
     setModal("export-print");
   };
 
@@ -270,6 +330,15 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
 
   const openExportImage = () => {
     if (!fields) return;
+    // 首存隐私弹窗还开着时按「导出图片」：这一按就是「不保存，仅本次
+    // 查看」的确认——明文提示已经显示、访客选择继续，因此不写入本机
+    // 存储，并立即真正触发图片下载（弹窗不得挡死导出）。
+    if (modal === "save") {
+      setModal(null);
+      setSavedNote("本次未保存到本机存储；已按「不保存，仅本次查看」直接导出图片。");
+      exportImageNow();
+      return;
+    }
     setPngUrl(renderSummaryPng(fields, generatedAt, brandName));
     setModal("export-image");
   };
@@ -355,6 +424,19 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
             本机存储不可用（例如浏览器隐私模式限制了本地存储），记录无法保存：你可以继续使用，但关闭页面后不会保留。
           </p>
         ) : null}
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <button
+            type="button"
+            data-shipsite-example="mianzhen-summary"
+            onClick={fillExample}
+            className="rounded-control px-1 py-3 text-sm font-bold text-foreground underline underline-offset-4"
+          >
+            填入示例并生成
+          </button>
+          <p data-shipsite-example-credit className="text-xs leading-relaxed text-muted">
+            示例为本站编写并按 CC0（公有领域，可自由使用与改编）释出的虚构典型病例（慢性胃炎复诊），仅演示工具用法；记录真实症状时请逐项替换为你自己的情况。
+          </p>
+        </div>
       </form>
 
       <div data-tool-output className="mt-4">
@@ -379,8 +461,20 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
             <p className="mt-3 text-sm text-muted">
               本摘要单由本人填写，供面诊沟通参考，不构成病历或诊断依据；就诊时请同时出示既往检查报告原件。
             </p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <button type="button" onClick={openPrint} className="btn btn-primary">
+            <div
+              className={`mt-4 grid gap-3 sm:grid-cols-2${
+                modal !== null ? ` ${styles.actionsRaised}` : ""
+              }`}
+            >
+              <button
+                type="button"
+                onClick={openPrint}
+                className={
+                  modal === "save"
+                    ? "rounded-control border border-line bg-surface px-4 py-3 text-sm font-bold text-foreground"
+                    : "btn btn-primary"
+                }
+              >
                 打印摘要单
               </button>
               <button

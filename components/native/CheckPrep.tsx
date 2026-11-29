@@ -109,6 +109,17 @@ export default function CheckPrep({ t, defaultExam }: { t: UiStrings; defaultExa
     withGate(() => persist(next));
   }
 
+  /** 示例：填一次常规检查预约（本页默认检查、约三周后的日期）并直接出清单。 */
+  function fillExample() {
+    const target = new Date(Date.now() + 18 * 86400000);
+    const mm = `${target.getMonth() + 1}`.padStart(2, "0");
+    const dd = `${target.getDate()}`.padStart(2, "0");
+    setExam(defaultExam ?? PREP_EXAMS[0]);
+    setDateText(`${target.getFullYear()}-${mm}-${dd}`);
+    setShown(true);
+    setStatus(null);
+  }
+
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setShown(true);
@@ -175,6 +186,19 @@ export default function CheckPrep({ t, defaultExam }: { t: UiStrings; defaultExa
         <button type="submit" className="btn btn-primary" data-jtbd-action>
           {t.cpPrimary}
         </button>
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <button
+            type="button"
+            data-shipsite-example="check-prep"
+            onClick={fillExample}
+            className="rounded-control px-1 py-3 text-sm font-bold text-foreground underline underline-offset-4"
+          >
+            填入示例
+          </button>
+          <p data-shipsite-example-credit className="text-xs leading-relaxed text-muted">
+            示例（约三周后的演示日期）为本站编写并按 CC0（公有领域，可自由使用与改编）释出的演示数据，清单条目按常见检查前准备说明编写；实际准备以你的医院书面须知为准。
+          </p>
+        </div>
         <div data-tool-output aria-live="polite">
           {schedule ? (
             <div className="result show">
