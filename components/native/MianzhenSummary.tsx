@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import styles from "./mianzhen-summary.module.css";
+import { trackEvent } from "../../lib/telemetry";
 
 type FieldDef = {
   id: string;
@@ -158,6 +159,12 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
   const [savedNote, setSavedNote] = useState("");
   const [storageOk, setStorageOk] = useState(true);
   const privacyAckRef = useRef(false);
+  // 埋点（PRD 第 5 节「量测」）：task_start 在第一次填写任一输入或生成摘要
+  // 单的当下记一次；task_complete 在摘要单生成的那一次记一次；export 在图
+  // 片真正下载、打印真正打开的当下按格式各记一次。都只在动作发生时触发，
+  // 绝不在页面加载时。
+  const startedRef = useRef(false);
+  const completedRef = useRef(false);
 
   useEffect(() => {
     let ack = false;
@@ -194,6 +201,10 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
+    if (!startedRef.current) {
+      startedRef.current = true;
+      trackEvent("task_start", { tool: "mianzhen" });
+    }
     setValues((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -224,6 +235,14 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
     setGeneratedAt(todayLabel());
     setState("success");
     setErrorText("");
+    if (!startedRef.current) {
+      startedRef.current = true;
+      trackEvent("task_start", { tool: "mianzhen" });
+    }
+    if (!completedRef.current) {
+      completedRef.current = true;
+      trackEvent("task_complete", { tool: "mianzhen" });
+    }
   };
 
   const persistRecord = (vals: Record<string, string>) => {
@@ -308,6 +327,8 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
     if (blob) {
       window.setTimeout(() => URL.revokeObjectURL(href), 10000);
     }
+    // 图片真正落到访客设备的那一次记 export（PNG）。
+    trackEvent("export", { tool: "mianzhen", format: "png" });
   };
 
   const openPrint = () => {
@@ -317,6 +338,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
     if (modal === "save") {
       setModal(null);
       setSavedNote("本次未保存到本机存储；已按「不保存，仅本次查看」直接打开打印。");
+      trackEvent("export", { tool: "mianzhen", format: "print" });
       window.print();
       return;
     }
@@ -325,6 +347,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
 
   const doPrint = () => {
     setModal(null);
+    trackEvent("export", { tool: "mianzhen", format: "print" });
     window.print();
   };
 

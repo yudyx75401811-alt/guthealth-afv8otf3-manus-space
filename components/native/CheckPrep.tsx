@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   PREP_EXAMS,
   buildPrepSchedule,
@@ -9,6 +9,7 @@ import {
   type PrepSchedule,
 } from "../../lib/health-tools";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { trackEvent } from "../../lib/telemetry";
 import LocalPrivacyModal from "../site/LocalPrivacyModal";
 
 // 检查准备分日清单 (check-prep). The visitor picks the exam and the date; the
@@ -36,6 +37,25 @@ export default function CheckPrep({ t, defaultExam }: { t: UiStrings; defaultExa
   const [modal, setModal] = useState<"local" | "export" | null>(null);
   const [pending, setPending] = useState<(() => void) | null>(null);
   const [wipeArmed, setWipeArmed] = useState(false);
+
+  // 埋点（PRD 第 5 节「量测」）：task_start 在访客选定检查日期或第一次提交
+  // 的当下记一次；task_complete 在清单真正生成的那一次记一次。都只在动作
+  // 发生时触发，绝不在页面加载时；一次浏览各只记一次。
+  const startedRef = useRef(false);
+  const completedRef = useRef(false);
+
+  function markStart() {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    trackEvent("task_start", { tool: "checklist" });
+  }
+
+  function markComplete(iso: string) {
+    if (completedRef.current) return;
+    if (!parseExamDate(iso).ok) return;
+    completedRef.current = true;
+    trackEvent("task_complete", { tool: "checklist" });
+  }
 
   const parsed = parseExamDate(dateText);
   const examIso = parsed.ok ? parsed.iso : "";
@@ -114,16 +134,21 @@ export default function CheckPrep({ t, defaultExam }: { t: UiStrings; defaultExa
     const target = new Date(Date.now() + 18 * 86400000);
     const mm = `${target.getMonth() + 1}`.padStart(2, "0");
     const dd = `${target.getDate()}`.padStart(2, "0");
+    const iso = `${target.getFullYear()}-${mm}-${dd}`;
+    markStart();
     setExam(defaultExam ?? PREP_EXAMS[0]);
-    setDateText(`${target.getFullYear()}-${mm}-${dd}`);
+    setDateText(iso);
     setShown(true);
     setStatus(null);
+    markComplete(iso);
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    markStart();
     setShown(true);
     setStatus(null);
+    markComplete(dateText);
   }
 
   function onWipe() {
@@ -161,7 +186,10 @@ export default function CheckPrep({ t, defaultExam }: { t: UiStrings; defaultExa
             <select
               data-tool-input="exam"
               value={exam}
-              onChange={(event) => setExam(event.target.value as PrepExam)}
+              onChange={(event) => {
+                markStart();
+                setExam(event.target.value as PrepExam);
+              }}
             >
               {PREP_EXAMS.map((option) => (
                 <option key={option} value={option}>
@@ -179,7 +207,10 @@ export default function CheckPrep({ t, defaultExam }: { t: UiStrings; defaultExa
               autoComplete="off"
               placeholder={t.cpPhDate}
               value={dateText}
-              onChange={(event) => setDateText(event.target.value)}
+              onChange={(event) => {
+                markStart();
+                setDateText(event.target.value);
+              }}
             />
           </label>
         </div>

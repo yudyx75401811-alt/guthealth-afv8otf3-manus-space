@@ -194,6 +194,121 @@ async function handleContactRoute(request, env) {
   }
 }
 
+// POST /api/_site/events — the site's anonymous, aggregate event record
+// (prd.md §5 measurement; owner-accounts.md "Events"): page_view, task_start,
+// task_complete, export, red_flag_alert, each fired at the moment it happens.
+// props holds a few short values (a tool id, a count, a format) — never what
+// the visitor typed (P26). Rows older than 90 days are pruned; every accepted
+// event answers with its id.
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const EVENT_PATH_MAX = 300;
+const EVENT_PROPS_MAX_KEYS = 8;
+const EVENT_PROP_STRING_MAX = 64;
+const EVENT_RATE_LIMIT = 240;
+const EVENT_RATE_WINDOW_MS = 3_600_000;
+const EVENT_RETENTION_MS = 90 * 24 * 3_600_000;
+
+// Returns "" when props is absent, a compact JSON string when every value is
+// a short primitive, and null (refuse) for anything nested or oversized.
+function eventPropsJson(props) {
+  if (props === undefined || props === null) return "";
+  if (typeof props !== "object" || Array.isArray(props)) return null;
+  const keys = Object.keys(props);
+  if (keys.length > EVENT_PROPS_MAX_KEYS) return null;
+  const clean = {};
+  for (const key of keys) {
+    const value = props[key];
+    if (typeof value === "string") {
+      if (value.length > EVENT_PROP_STRING_MAX) return null;
+      clean[key] = value;
+    } else if (typeof value === "number" && Number.isFinite(value)) {
+      clean[key] = value;
+    } else if (typeof value === "boolean") {
+      clean[key] = value;
+    } else {
+      return null;
+    }
+  }
+  return JSON.stringify(clean);
+}
+
+async function handleEventsRoute(request, env) {
+  if (request.method !== "POST") return contactJson({ error: "method_not_allowed" }, 405);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return contactJson({ error: "invalid_json" }, 400);
+  }
+  const name = typeof body?.name === "string" ? body.name.trim() : "";
+  if (!EVENT_NAME_RE.test(name)) {
+    return contactJson({ error: "invalid_input", field: "name" }, 400);
+  }
+  let path = typeof body?.path === "string" ? body.path.trim() : "";
+  if (!path) path = "/";
+  // Only the pathname is kept: URL query and hash never enter the event
+  // record (P26).
+  path = path.split("?")[0].split("#")[0].slice(0, EVENT_PATH_MAX);
+  if (!path.startsWith("/")) {
+    return contactJson({ error: "invalid_input", field: "path" }, 400);
+  }
+  const propsJson = eventPropsJson(body?.props);
+  if (propsJson === null) {
+    return contactJson({ error: "invalid_input", field: "props" }, 400);
+  }
+  if (!env.DB) return contactJson({ error: "storage_unavailable" }, 503);
+
+  // Rate limit per visitor: QA's x-shipsite-qa-visit id when present, else
+  // the hashed IP (never stored in plaintext).
+  const qaVisit = (request.headers.get("x-shipsite-qa-visit") ?? "").slice(0, 128);
+  const visitorKey = qaVisit
+    ? `qa:${qaVisit}`
+    : await sha256Hex(request.headers.get("CF-Connecting-IP") ?? "unknown");
+  const now = new Date();
+  try {
+    const row = await env.DB
+      .prepare("SELECT window_start, count FROM shipsite_event_rate WHERE visitor_key = ?")
+      .bind(visitorKey)
+      .first();
+    if (row) {
+      const started = Date.parse(row.window_start);
+      const inWindow = Number.isFinite(started) && now.getTime() - started < EVENT_RATE_WINDOW_MS;
+      if (inWindow) {
+        if (Number(row.count) >= EVENT_RATE_LIMIT) return contactJson({ error: "rate_limited" }, 429);
+        await env.DB.prepare("UPDATE shipsite_event_rate SET count = count + 1 WHERE visitor_key = ?").bind(visitorKey).run();
+      } else {
+        await env.DB
+          .prepare("UPDATE shipsite_event_rate SET window_start = ?, count = 1 WHERE visitor_key = ?")
+          .bind(now.toISOString(), visitorKey)
+          .run();
+      }
+    } else {
+      await env.DB
+        .prepare("INSERT INTO shipsite_event_rate (visitor_key, window_start, count) VALUES (?, ?, 1)")
+        .bind(visitorKey, now.toISOString())
+        .run();
+    }
+    const bytes = new Uint8Array(8);
+    crypto.getRandomValues(bytes);
+    const id = "evt_" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(id, name, path, propsJson || null, now.toISOString())
+      .run();
+    // Prune rows older than 90 days on a few percent of events, not all: one
+    // DELETE over the occurred_at index, cheap at this site's volume.
+    if (Math.random() < 0.05) {
+      await env.DB
+        .prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+        .bind(new Date(now.getTime() - EVENT_RETENTION_MS).toISOString())
+        .run();
+    }
+    return contactJson({ ok: true, id }, 200);
+  } catch {
+    return contactJson({ error: "storage_failed" }, 500);
+  }
+}
+
 // The workers.dev host is temporary: once NEXT_PUBLIC_SITE_URL is the site's
 // own domain, every hit on a workers.dev host in production moves to the same
 // path and query there (GET/HEAD 301, other methods 308 so a POST keeps its
@@ -233,6 +348,9 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname === "/api/_site/contact") {
       return handleContactRoute(request, env);
+    }
+    if (new URL(request.url).pathname === "/api/_site/events") {
+      return handleEventsRoute(request, env);
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

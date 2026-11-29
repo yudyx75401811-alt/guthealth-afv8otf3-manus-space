@@ -137,6 +137,17 @@ export type ToolSpec = {
   privacyNote: string;
 };
 
+/** Analytics platform ids, kept current by Shipsite from the owner's settings
+ *  in every version it writes (owner-accounts.md "Analytics"). Site code reads
+ *  this one key and never hard-writes an id, so a new id needs no code change;
+ *  a key is present only while the owner has that platform connected. */
+export type AnalyticsTags = {
+  ga4?: string;
+  clarity?: string;
+  cloudflare?: string;
+  plausible?: { src?: string; domain?: string } | null;
+};
+
 export type SiteConfig = {
   title: string;
   description: string;
@@ -176,6 +187,10 @@ export type SiteConfig = {
   toolSpecs?: ToolSpec[];
   /** Pricing release authority, separate from required product capabilities. */
   publicSalesAllowed?: boolean;
+  /** The analytics platforms the owner connected (owner-accounts.md
+   *  "Analytics"). Read by components/site/SiteTelemetry.tsx on production
+   *  builds; absent until the owner connects one. */
+  analyticsTags?: AnalyticsTags | null;
   runtimeRequirements?: {
     requiresCapability: boolean;
     requiredCapabilityOperations: string[];

@@ -20,6 +20,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import styles from "./hongqi-scan.module.css";
+import { trackEvent } from "../../lib/telemetry";
 
 // 其他页面（如 /hongqi-zhengzhuang/）也嵌入这个组件，props 保持宽松。
 type HongqiScanProps = { [key: string]: unknown };
@@ -136,6 +137,19 @@ export default function HongqiScan(_props: HongqiScanProps) {
   // 推导，出结果后每改一项，结论即时重算（页面承诺「每改一项，即时更新」）。
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const baseId = useId();
+  // 埋点（PRD 第 5 节「量测」）：task_start 在第一次作答或第一次查看结论的
+  // 当下记一次；task_complete 在结论首次出现的当下记一次（props 带分级 id）；
+  // red_flag_alert 在命中警示条目数首次超过已报数的当下记一次（flag_count
+  // 只报数量，不含命中了哪条）。都只在动作发生时触发，绝不在页面加载时。
+  const startedRef = useRef(false);
+  const completedRef = useRef(false);
+  const alertedCountRef = useRef(0);
+
+  function markStart() {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    trackEvent("task_start", { tool: "hongqi" });
+  }
 
   function runNow() {
     const form = formRef.current;
@@ -145,7 +159,18 @@ export default function HongqiScan(_props: HongqiScanProps) {
       const key = node.getAttribute("data-tool-input");
       if (key) answers[key] = node.value;
     });
-    setOutcome(computeOutcome(answers));
+    const next = computeOutcome(answers);
+    setOutcome(next);
+    // 结论首次出现记 task_complete；命中警示条目数上升时记 red_flag_alert，
+    // 只报数量，不含命中了哪条（P26）。
+    if (!completedRef.current) {
+      completedRef.current = true;
+      trackEvent("task_complete", { tool: "hongqi", conclusion_level: next.level });
+    }
+    if (next.matched.length > alertedCountRef.current) {
+      alertedCountRef.current = next.matched.length;
+      trackEvent("red_flag_alert", { tool: "hongqi", flag_count: next.matched.length });
+    }
   }
 
   // 水合完成：抬起兜底闸门，补跑水合窗口里落下的主按钮点击。
@@ -153,12 +178,14 @@ export default function HongqiScan(_props: HongqiScanProps) {
     hydrationReady = true;
     if (clickQueued) {
       clickQueued = false;
+      markStart();
       runNow();
     }
   }, []);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    markStart();
     runNow();
   }
 
@@ -191,6 +218,7 @@ export default function HongqiScan(_props: HongqiScanProps) {
                 data-tool-input={item.id}
                 defaultValue={INITIAL_VALUES[item.id]}
                 onChange={() => {
+                  markStart();
                   // 出结果后每改一项，结论即时重算；首次作答仍由主按钮开始。
                   if (outcome) runNow();
                 }}
@@ -203,7 +231,15 @@ export default function HongqiScan(_props: HongqiScanProps) {
         })}
       </div>
       <div className={styles.actions}>
-        <button type="button" className="btn btn-primary" data-jtbd-action onClick={runNow}>
+        <button
+          type="button"
+          className="btn btn-primary"
+          data-jtbd-action
+          onClick={() => {
+            markStart();
+            runNow();
+          }}
+        >
           查看就医结论
         </button>
         <p className={styles.privacy}>
