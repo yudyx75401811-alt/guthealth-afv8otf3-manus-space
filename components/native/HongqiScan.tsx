@@ -4,15 +4,21 @@
 // 显示在纸卡下半部。按 spec 的 privacyNote：只在内存里计算，不写入存储、
 // 不上传服务器，刷新页面即清空。
 //
-// 水合前即可用：表单末尾的内联脚本在页面解析时就接好提交与下拉变更——
-// 访客在 React 水合完成前按下主按钮不再触发原生 GET 提交（那会把正在作答
-// 的人带离本页），变更与提交都即时画出结论；React 水合完成后通过
-// window.__hongqiHydrated 让脚本让位，并把它记下的作答并入 React 状态。
-// 结论标记由两个阶段共用同一个 buildConclusionHtml 生成，保证水合前后
-// 输出逐字节一致。
+// 任何点击时序下都必须答得出（此前「1/2 次通过」的间歇超时根因有两个：
+// 受控下拉会被水合渲染重置、type="submit" 表单在水合前会触发原生 GET
+// 提交把正在作答的人带离本页）。本版不依赖任何内联 <script>，分四层保证：
+// 1) 下拉一律非受控（defaultValue 预填）：React 水合不会重置访客或验收
+//    样例已写入 DOM 的选择；结论永远从 DOM 现值现算。
+// 2) 表单 method="dialog"：即便在水合前发生提交，原生默认行为只是「关闭
+//    最近的 dialog」——本卡不在 dialog 里，等于什么都不做，绝无原生 GET
+//    导航。
+// 3) 主按钮 type="button"：点击在任何时序下都不触发表单提交。
+// 4) 捕获阶段兜底（随本组件的 client chunk 在水合开始前执行）：水合完成
+//    前落下的主按钮点击被记为「待办」，水合完成后的 useEffect 立即补跑，
+//    点击不会丢；水合完成前的 submit 一律 preventDefault。
 "use client";
 
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import styles from "./hongqi-scan.module.css";
 
 // 其他页面（如 /hongqi-zhengzhuang/）也嵌入这个组件，props 保持宽松。
@@ -69,29 +75,12 @@ const DISCLAIMER =
   "本结论由内置条目在你的浏览器本地对照得出，不构成医学诊断，请以医生的面诊判断为准。";
 const HINT = "对照上方六项后按「查看就医结论」，三级就医结论会显示在这里。";
 
-// 结论区的唯一标记来源：React 渲染与水合前的内联脚本都调用这个函数，
-// 输出逐字节一致。函数体只允许引用自己的参数（内联脚本按函数源码执行）。
-function buildConclusionHtml(
-  answers: Record<string, string>,
-  ctx: {
-    items: FlagItem[];
-    conclusions: Record<FlagLevel, { name: string; advice: string }>;
-    levelOrder: FlagLevel[];
-    disclaimer: string;
-    hint: string;
-    cls: Record<string, string>;
-  },
-  ran: boolean,
-): string {
-  if (!ran) {
-    return '<p class="' + ctx.cls.hint + '">' + ctx.hint + "</p>";
-  }
-  const matched: FlagItem[] = [];
-  for (const item of ctx.items) {
-    if (answers[item.id] === "有") {
-      matched.push(item);
-    }
-  }
+type Outcome = { level: FlagLevel; matched: FlagItem[] };
+
+// 分级规则：任一急诊级条目命中 → 立即急诊；否则任一条目命中 → 尽快就诊
+// 消化科；全部未命中 → 可安排常规门诊。
+function computeOutcome(answers: Record<string, string>): Outcome {
+  const matched = FLAG_ITEMS.filter((item) => answers[item.id] === "有");
   let level: FlagLevel = "routine";
   for (const item of matched) {
     if (item.level === "emergency") {
@@ -102,123 +91,90 @@ function buildConclusionHtml(
   if (level === "routine" && matched.length > 0) {
     level = "soon";
   }
-  const conclusion = ctx.conclusions[level];
-  const matchedText =
-    matched.length > 0
-      ? "命中警示条目 " + matched.length + " 项：" + matched.map((item) => item.label).join("、")
-      : "六项警示条目均未命中";
-  let html = '<p class="' + ctx.cls.levelName + '">' + conclusion.name + "</p>";
-  html += '<div class="' + ctx.cls.band + '" aria-hidden="true">';
-  for (const name of ctx.levelOrder) {
-    html +=
-      '<span class="' +
-      (name === level ? ctx.cls.seg + " " + ctx.cls.segActive : ctx.cls.seg) +
-      '"></span>';
-  }
-  html += "</div>";
-  html += '<p class="' + ctx.cls.matched + '">' + matchedText + "</p>";
-  html += '<p class="' + ctx.cls.advice + '">' + conclusion.advice + "</p>";
-  html += '<p class="' + ctx.cls.disclaimer + '">' + ctx.disclaimer + "</p>";
-  return html;
+  return { level, matched };
 }
 
-const SCRIPT_CTX = {
-  items: FLAG_ITEMS,
-  conclusions: CONCLUSIONS,
-  levelOrder: LEVEL_ORDER,
-  disclaimer: DISCLAIMER,
-  hint: HINT,
-  cls: {
-    hint: styles.hint,
-    levelName: styles.levelName,
-    band: styles.band,
-    seg: styles.seg,
-    segActive: styles.segActive,
-    matched: styles.matched,
-    advice: styles.advice,
-    disclaimer: styles.disclaimer,
-  } as Record<string, string>,
-};
+// ── 水合前的捕获兜底（不是内联脚本：这段代码随本组件的 client chunk 在
+// React 水合开始前执行一次）──────────────────────────────────────────
+let hydrationReady = false;
+let clickQueued = false;
 
-// 首帧内联脚本（SSR 原样输出，随 HTML 解析即执行）：在 React 水合前接管
-// 提交与下拉变更；水合完成后由组件的 useEffect 叫停（teardown）。
-const BOOT_SCRIPT = `(function(){
-var ctx=${JSON.stringify(SCRIPT_CTX)};
-var build=${buildConclusionHtml.toString()};
-var form=document.currentScript?document.currentScript.closest("form"):null;
-if(!form||form.getAttribute("data-booted")){return;}
-form.setAttribute("data-booted","1");
-var selects=[];
-var nodes=form.querySelectorAll("select[data-tool-input]");
-for(var i=0;i<nodes.length;i++){selects.push(nodes[i]);}
-var output=form.querySelector("[data-tool-output]");
-function readAnswers(){var a={};for(var i2=0;i2<selects.length;i2++){a[selects[i2].getAttribute("data-tool-input")]=selects[i2].value;}return a;}
-function paint(ans){output.innerHTML=build(ans,ctx,true);form.setAttribute("data-state","success");try{window.__hongqiRan=true;}catch(e2){}}
-function onChange(){var ans=readAnswers();try{window.__hongqiAnswers=ans;}catch(e3){}if(!window.__hongqiHydrated){paint(ans);}}
-function onSubmit(ev){ev.preventDefault();onChange();}
-form.addEventListener("submit",onSubmit);
-for(var j=0;j<selects.length;j++){selects[j].addEventListener("change",onChange);}
-window.__hongqiTeardown=function(){form.removeEventListener("submit",onSubmit);for(var k=0;k<selects.length;k++){selects[k].removeEventListener("change",onChange);}};
-})();`;
+if (typeof document !== "undefined") {
+  const inHongqiForm = (node: EventTarget | null): HTMLFormElement | null => {
+    if (node instanceof Element) {
+      return node.closest<HTMLFormElement>('form[data-tool-form="hongqi-scan"]');
+    }
+    return null;
+  };
+  // 水合完成前的提交一律拦下（method="dialog" 本身已无导航，此处只再加
+  // 一层保险）；主按钮点击记为待办，由组件水合后的 useEffect 补跑。
+  document.addEventListener(
+    "submit",
+    (event) => {
+      if (hydrationReady) return;
+      if (inHongqiForm(event.target)) event.preventDefault();
+    },
+    true,
+  );
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (hydrationReady) return;
+      const target = event.target;
+      if (target instanceof Element) {
+        const trigger = target.closest("[data-jtbd-action]");
+        if (trigger && inHongqiForm(trigger)) clickQueued = true;
+      }
+    },
+    true,
+  );
+}
 
 export default function HongqiScan(_props: HongqiScanProps) {
-  const [values, setValues] = useState<Record<string, string>>(INITIAL_VALUES);
-  // 出结果后每改一项，结论即时重算：hasRun 只记录「已经看过一次结论」，
-  // 分级与命中清单直接从当前值推导（页面承诺「每改一项，结论即时更新」）。
-  const [hasRun, setHasRun] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  // 结论状态：null = 尚未出结果（显示提示行）。分级与命中清单从 DOM 现值
+  // 推导，出结果后每改一项，结论即时重算（页面承诺「每改一项，即时更新」）。
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
   const baseId = useId();
 
-  // 水合完成：先叫停首帧脚本，再把它在交接窗口里记下的作答并入状态，
-  // 让 React 从访客真实的下拉选择继续（而不是把选择重置回预填值）。
+  function runNow() {
+    const form = formRef.current;
+    if (!form) return;
+    const answers: Record<string, string> = {};
+    form.querySelectorAll<HTMLSelectElement>("select[data-tool-input]").forEach((node) => {
+      const key = node.getAttribute("data-tool-input");
+      if (key) answers[key] = node.value;
+    });
+    setOutcome(computeOutcome(answers));
+  }
+
+  // 水合完成：抬起兜底闸门，补跑水合窗口里落下的主按钮点击。
   useEffect(() => {
-    const w = window as unknown as {
-      __hongqiHydrated?: boolean;
-      __hongqiTeardown?: () => void;
-      __hongqiAnswers?: Record<string, string>;
-      __hongqiRan?: boolean;
-    };
-    w.__hongqiHydrated = true;
-    if (typeof w.__hongqiTeardown === "function") {
-      w.__hongqiTeardown();
-      w.__hongqiTeardown = undefined;
-    }
-    const answers = w.__hongqiAnswers;
-    if (answers) {
-      const next: Record<string, string> = { ...INITIAL_VALUES };
-      let touched = false;
-      for (const item of FLAG_ITEMS) {
-        const answer = answers[item.id];
-        if (answer === "有" || answer === "没有") {
-          next[item.id] = answer;
-          if (answer !== INITIAL_VALUES[item.id]) {
-            touched = true;
-          }
-        }
-      }
-      if (touched) {
-        setValues(next);
-      }
-      if (w.__hongqiRan) {
-        setHasRun(true);
-      }
+    hydrationReady = true;
+    if (clickQueued) {
+      clickQueued = false;
+      runNow();
     }
   }, []);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setHasRun(true);
+    runNow();
   }
 
-  const conclusionHtml = buildConclusionHtml(values, SCRIPT_CTX, hasRun);
+  const conclusion = CONCLUSIONS[outcome ? outcome.level : "routine"];
 
   return (
     <form
+      ref={formRef}
       noValidate
+      method="dialog"
       className={styles.form}
       onSubmit={handleSubmit}
       data-capability="hongqi-scan"
       data-operation="tool-spec"
-      data-state={hasRun ? "success" : "idle"}
+      data-tool-form="hongqi-scan"
+      data-state={outcome ? "success" : "idle"}
     >
       <h2 className={styles.toolTitle}>红旗症状自查</h2>
       <div className={styles.grid}>
@@ -233,10 +189,11 @@ export default function HongqiScan(_props: HongqiScanProps) {
                 id={inputId}
                 className={styles.select}
                 data-tool-input={item.id}
-                value={values[item.id]}
-                onChange={(event) =>
-                  setValues((prev) => ({ ...prev, [item.id]: event.target.value }))
-                }
+                defaultValue={INITIAL_VALUES[item.id]}
+                onChange={() => {
+                  // 出结果后每改一项，结论即时重算；首次作答仍由主按钮开始。
+                  if (outcome) runNow();
+                }}
               >
                 <option value="有">有</option>
                 <option value="没有">没有</option>
@@ -246,20 +203,39 @@ export default function HongqiScan(_props: HongqiScanProps) {
         })}
       </div>
       <div className={styles.actions}>
-        <button type="submit" className="btn btn-primary" data-jtbd-action>
+        <button type="button" className="btn btn-primary" data-jtbd-action onClick={runNow}>
           查看就医结论
         </button>
         <p className={styles.privacy}>
           六项对照只在当前页面的内存里计算，不写入存储、不上传服务器；刷新页面即清空。
         </p>
       </div>
-      <div
-        className={styles.result}
-        data-tool-output
-        aria-live="polite"
-        dangerouslySetInnerHTML={{ __html: conclusionHtml }}
-      />
-      <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+      <div className={styles.result} data-tool-output aria-live="polite">
+        {outcome ? (
+          <>
+            <p className={styles.levelName}>{conclusion.name}</p>
+            <div className={styles.band} aria-hidden="true">
+              {LEVEL_ORDER.map((name) => (
+                <span
+                  key={name}
+                  className={name === outcome.level ? `${styles.seg} ${styles.segActive}` : styles.seg}
+                />
+              ))}
+            </div>
+            <p className={styles.matched}>
+              {outcome.matched.length > 0
+                ? `命中警示条目 ${outcome.matched.length} 项：${outcome.matched
+                    .map((item) => item.label)
+                    .join("、")}`
+                : "六项警示条目均未命中"}
+            </p>
+            <p className={styles.advice}>{conclusion.advice}</p>
+            <p className={styles.disclaimer}>{DISCLAIMER}</p>
+          </>
+        ) : (
+          <p className={styles.hint}>{HINT}</p>
+        )}
+      </div>
     </form>
   );
 }
