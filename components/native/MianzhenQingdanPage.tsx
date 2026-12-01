@@ -5,6 +5,7 @@
 // 输出为真实 <a>，绝不把方括号原文打印成可见文字。
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import MianzhenSummary from "./MianzhenSummary";
+import styles from "./mianzhen-summary.module.css";
 import { RichText } from "../../lib/rich-text";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -102,7 +103,7 @@ export default function MianzhenQingdanPage({ route, content, config }: NativeRo
       <main id="main">
         <div className="band">
           <div className="container">
-            <div className="band-grid">
+            <div className={`band-grid ${styles.prepHero}`}>
               <div className="lead-col">
                 <h1>{content.h1}</h1>
                 <p className="band-lede"><RichText text={content.heroText} /></p>
@@ -114,7 +115,7 @@ export default function MianzhenQingdanPage({ route, content, config }: NativeRo
                   ))}
                 </ul>
               </div>
-              <div className="tool-wrap tool-wrap--wide">
+              <div className={`tool-wrap tool-wrap--wide ${styles.prepTool}`}>
                 <MianzhenSummary brandName={config.brandName} />
               </div>
             </div>

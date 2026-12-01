@@ -1,11 +1,66 @@
-/* 面诊摘要单工具的打印辅助样式：打印时隐藏输入与操作区，只保留摘要单纸面。
-   CSS Modules 纯选择器要求：每个选择器都带本地类。 */
+.sheet dd {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 仅就诊准备页为工具留出两栏：左侧填写，右侧核对并输出。 */
+@media screen and (min-width: 72rem) {
+  .prepHero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+    align-items: start;
+  }
+
+  .prepHero > * {
+    grid-column: auto;
+    min-width: 0;
+  }
+
+  .prepTool {
+    width: 100%;
+    max-width: none;
+  }
+
+  .prepTool > [data-capability] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .prepTool [data-tool-output] {
+    margin-top: 0;
+  }
+
+  .prepTool > [data-capability] > p {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  .prepTool .sheet dl {
+    gap: .65rem;
+  }
+}
+
 @media print {
-  .noPrint {
+  .noPrint,
+  .sheet {
     display: none !important;
   }
 
-  .sheet {
+  /* 确认打印后，仅排版摘要，不把页面其他内容或草稿带入打印件。 */
+  .printing *:has(.sheet) {
+    display: contents !important;
+  }
+
+  .printing *:not(:has(.sheet)):not(.sheet):not(.sheet *) {
+    display: none !important;
+  }
+
+  .printing .sheet {
+    display: block !important;
+    color: black;
+    background: white;
     border: none !important;
     border-radius: 0 !important;
   }

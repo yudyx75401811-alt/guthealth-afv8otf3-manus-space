@@ -3,6 +3,7 @@
 // the intro and FAQ rows, each paired with one photo from the clinic world.
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import HongqiScan from "./HongqiScan";
+import MianzhenSummary from "./MianzhenSummary";
 import { RichText } from "../../lib/rich-text";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -28,7 +29,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 <ul className="link-row" aria-label={t.ariaQuickLinks}>
                   {ctas.map((cta) => (
                     <li key={cta.href}>
-                      <a className="link-quiet" href={cta.href}>
+                      <a className="link-quiet" href={cta.href === "/mianzhen-qingdan/" ? "#mianzhen-summary" : cta.href}>
                         {cta.label}
                       </a>
                     </li>
@@ -42,6 +43,12 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </div>
           </div>
         </div>
+        <section id="mianzhen-summary" className="section">
+          <div className="container">
+            <h2>{t.mzHeadTitle}</h2>
+            <MianzhenSummary brandName={config.brandName} />
+          </div>
+        </section>
         {(content.sections ?? []).map((section) => {
           if (section.id === "intro") {
             return (
