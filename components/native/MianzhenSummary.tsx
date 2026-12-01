@@ -15,28 +15,17 @@ type FieldDef = {
   sheetLabel: string;
   placeholder: string;
   required: boolean;
-  sample: string;
 };
 
-// 输入定义与 ToolSpec（mianzhen-summary）一致；sample 是每个输入的初始值，
-// 让首次点按即可跑通示例。acceptance 样例只是测试数据，不参与任何运行时逻辑。
+// 示例只用于 placeholder，不参与草稿、摘要或保存记录的取值。
 const FIELD_DEFS: FieldDef[] = [
-  { id: "qishi", label: "症状起止时间", sheetLabel: "症状起止", placeholder: "如：3天前／2024-05-01 晚餐后", required: true, sample: "3天前，晚饭后开始" },
-  { id: "bianhua", label: "持续时间与变化", sheetLabel: "持续时间与变化", placeholder: "如：持续至今／间歇发作每次约半小时", required: false, sample: "持续至今，间歇发作每次约半小时" },
-  { id: "youyin", label: "可能的诱因", sheetLabel: "诱因", placeholder: "如：进食辛辣、饮酒、情绪紧张", required: false, sample: "进食辛辣、饮酒" },
-  { id: "jiqing", label: "加重与缓解因素", sheetLabel: "加重与缓解因素", placeholder: "如：进食后加重，坐起后减轻", required: false, sample: "进食后加重，坐起后减轻" },
-  { id: "jiancha", label: "既往检查", sheetLabel: "既往检查", placeholder: "如：2024年胃镜：慢性胃炎", required: false, sample: "2024年胃镜：慢性胃炎" },
-  { id: "yongyao", label: "正在服用的药物", sheetLabel: "用药情况", placeholder: "药名、剂量、服用时间", required: false, sample: "奥美拉唑 20mg 每日一次" },
+  { id: "qishi", label: "症状起止时间", sheetLabel: "症状起止", placeholder: "如：3天前／2024-05-01 晚餐后", required: true },
+  { id: "bianhua", label: "持续时间与变化", sheetLabel: "持续时间与变化", placeholder: "如：持续至今／间歇发作每次约半小时", required: false },
+  { id: "youyin", label: "可能的诱因", sheetLabel: "诱因", placeholder: "如：进食辛辣、饮酒、情绪紧张", required: false },
+  { id: "jiqing", label: "加重与缓解因素", sheetLabel: "加重与缓解因素", placeholder: "如：进食后加重，坐起后减轻", required: false },
+  { id: "jiancha", label: "既往检查", sheetLabel: "既往检查", placeholder: "如：2024年胃镜：慢性胃炎", required: false },
+  { id: "yongyao", label: "正在服用的药物", sheetLabel: "用药情况", placeholder: "药名、剂量、服用时间", required: false },
 ];
-
-const DEFAULT_VALUES: Record<string, string> = {
-  qishi: "3天前，晚饭后开始",
-  bianhua: "持续至今，间歇发作每次约半小时",
-  youyin: "进食辛辣、饮酒",
-  jiqing: "进食后加重，坐起后减轻",
-  jiancha: "2024年胃镜：慢性胃炎",
-  yongyao: "奥美拉唑 20mg 每日一次",
-};
 
 const RECORD_KEY = "mianzhen-summary:record";
 const ACK_KEY = "mianzhen-summary:privacy-ack";
@@ -129,11 +118,10 @@ function renderSummaryPng(fields: SheetField[], dateLabel: string, brandName: st
 }
 
 export default function MianzhenSummary({ brandName }: { brandName: string }) {
-  const [values, setValues] = useState<Record<string, string>>(DEFAULT_VALUES);
+  const [values, setValues] = useState<Record<string, string>>({});
   const [state, setState] = useState<ToolState>("idle");
   const [errorText, setErrorText] = useState("");
-  const [fields, setFields] = useState<SheetField[] | null>(null);
-  const [generatedAt, setGeneratedAt] = useState("");
+  const [sheet, setSheet] = useState<{ fields: SheetField[]; generatedAt: string } | null>(null);
   const [modal, setModal] = useState<ModalKind | null>(null);
   const [pngUrl, setPngUrl] = useState<string | null>(null);
   const [savedNote, setSavedNote] = useState("");
@@ -194,20 +182,8 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
     return `${now.getFullYear()}${mm}${dd}`;
   };
 
-  const generate = (vals: Record<string, string>) => {
-    setFields(
-      FIELD_DEFS.map((def) => ({
-        id: def.id,
-        label: def.sheetLabel,
-        value: (vals[def.id] ?? "").trim(),
-      }))
-    );
-    setGeneratedAt(todayLabel());
-    setState("success");
-    setErrorText("");
-  };
-
-  const persistRecord = (vals: Record<string, string>) => {
+  const persistRecord = (fields: SheetField[]) => {
+    const vals = Object.fromEntries(fields.map(({ id, value }) => [id, value]));
     try {
       window.localStorage.setItem(
         RECORD_KEY,
@@ -222,35 +198,41 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const qishi = (values.qishi ?? "").trim();
-    if (!qishi) {
+    const data = new FormData(event.currentTarget);
+    if (!String(data.get("qishi") ?? "").trim()) {
       setState("error");
       setErrorText("请先填写「症状起止时间」，这是摘要单的第一项；其余各项可以留空。");
       return;
     }
+    const fields = FIELD_DEFS.map(({ id, sheetLabel }) => ({
+      id, label: sheetLabel, value: String(data.get(id) ?? ""),
+    }));
+    setSheet({ fields, generatedAt: todayLabel() });
+    setValues(Object.fromEntries(fields.map(({ id, value }) => [id, value])));
+    setPngUrl(null);
+    setState("success");
+    setErrorText("");
     if (!storageOk) {
-      generate(values);
       setSavedNote("本机存储不可用，记录无法保存：你可以继续使用，但关闭页面后不会保留。");
       return;
     }
     if (!privacyAckRef.current) {
       // 先在本机生成结果；写入本地存储之前弹明文提示，确认后才保存。
-      generate(values);
       setModal("save");
       return;
     }
-    generate(values);
-    persistRecord(values);
+    persistRecord(fields);
   };
 
   const confirmSave = () => {
+    if (!sheet) return;
     privacyAckRef.current = true;
     try {
       window.localStorage.setItem(ACK_KEY, "1");
     } catch {
       setStorageOk(false);
     }
-    persistRecord(values);
+    persistRecord(sheet.fields);
     setModal(null);
   };
 
@@ -265,12 +247,14 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
 
   const doPrint = () => {
     setModal(null);
+    document.body.classList.add(styles.printing);
+    window.addEventListener("afterprint", () => document.body.classList.remove(styles.printing), { once: true });
     window.print();
   };
 
   const openExportImage = () => {
-    if (!fields) return;
-    setPngUrl(renderSummaryPng(fields, generatedAt, brandName));
+    if (!sheet) return;
+    setPngUrl(renderSummaryPng(sheet.fields, sheet.generatedAt, brandName));
     setModal("export-image");
   };
 
@@ -286,14 +270,9 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
       setStorageOk(false);
     }
     privacyAckRef.current = false;
-    const emptied: Record<string, string> = {};
-    for (const def of FIELD_DEFS) {
-      emptied[def.id] = "";
-    }
-    setValues(emptied);
-    setFields(null);
+    setValues({});
+    setSheet(null);
     setPngUrl(null);
-    setGeneratedAt("");
     setState("idle");
     setSavedNote("已清空本机保存的面诊摘要单记录。");
     setModal(null);
@@ -358,7 +337,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
       </form>
 
       <div data-tool-output className="mt-5">
-        {!fields ? (
+        {!sheet ? (
           <p className="text-sm text-muted">
             逐项核对上面的六项信息，点「生成面诊摘要单」，工具会在这台设备上整理出一份可打印、可导出图片的摘要单。
           </p>
@@ -366,10 +345,10 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
           <div className={`${styles.sheet} rounded-panel border border-accent-line bg-surface p-5`}>
             <p className="text-xl font-bold">面诊摘要单</p>
             <p className="mt-1 text-sm text-muted">
-              生成日期：{generatedAt} · {brandName}
+              生成日期：{sheet.generatedAt} · {brandName}
             </p>
             <dl className="mt-4 grid gap-4">
-              {fields.map((field) => (
+              {sheet.fields.map((field) => (
                 <div key={field.id} className="grid gap-1">
                   <dt className="text-sm font-bold">{field.label}</dt>
                   <dd className="text-base leading-relaxed">{field.value ? field.value : "（未填写）"}</dd>
@@ -379,7 +358,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
             <p className="mt-4 text-sm text-muted">
               本摘要单由本人填写，供面诊沟通参考，不构成病历或诊断依据；就诊时请同时出示既往检查报告原件。
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className={`${styles.noPrint} mt-4 flex flex-wrap gap-3`}>
               <button type="button" onClick={openPrint} className="btn btn-primary">
                 打印摘要单
               </button>
