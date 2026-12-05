@@ -121,7 +121,7 @@ export default function MianzhenQingdanPage({ route, content, config }: NativeRo
                   ))}
                 </ul>
               </div>
-              <div className="tool-wrap tool-wrap--wide">
+              <div className="case-wrap case-wrap case-wrap--wide">
                 <MianzhenSummary brandName={config.brandName} />
               </div>
             </div>

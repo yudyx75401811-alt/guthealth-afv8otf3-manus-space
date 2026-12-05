@@ -28,7 +28,7 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
                   ))}
                 </ul>
               </div>
-              <div className="tool-wrap">
+              <div className="case-wrap">
                 <HongqiScan t={t} />
               </div>
             </div>

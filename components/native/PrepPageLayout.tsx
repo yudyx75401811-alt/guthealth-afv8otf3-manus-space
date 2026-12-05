@@ -174,7 +174,7 @@ export default function PrepPageLayout({
                   <RichText text={content.heroText} />
                 </p>
                 {ctaRow}
-                <p className="tool-note">{t.disclaimerShort}</p>
+                <p className="case-note">{t.disclaimerShort}</p>
               </div>
               <CheckPrep t={t} defaultExam={defaultExam} />
             </div>

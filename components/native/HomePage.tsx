@@ -23,10 +23,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               <div className="lead-col">
                 <h1>{content.h1}</h1>
                 <p className="band-lede"><RichText text={content.heroText} /></p>
-                <div className="tool-wrap">
+                <div className="case-wrap">
                   <HongqiScan />
                 </div>
-                <p className="tool-note">{t.disclaimerShort}</p>
+                <p className="case-note">{t.disclaimerShort}</p>
                 <ul className="link-row" aria-label={t.ariaQuickLinks}>
                   {ctas.map((cta) => (
                     <li key={cta.href}>

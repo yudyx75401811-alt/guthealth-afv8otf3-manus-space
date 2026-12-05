@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import styles from "./mianzhen-summary.module.css";
+import { track, endJob, sendJob } from "../../lib/telemetry";
 
 type FieldDef = {
   id: string;
@@ -158,6 +159,10 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
   const [savedNote, setSavedNote] = useState("");
   const [storageOk, setStorageOk] = useState(true);
   const privacyAckRef = useRef(false);
+  const taskStartedRef = useRef(false);
+  const taskCompletedRef = useRef(false);
+  const hadFieldsRef = useRef(false);
+  const adjustedRef = useRef(false);
 
   useEffect(() => {
     let ack = false;
@@ -214,6 +219,21 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
   };
 
   const generate = (vals: Record<string, string>) => {
+    // 出结果后的第一次再生成：先上报上一个 job 的去向（adjust/retry）。
+    if (hadFieldsRef.current) sendJob(adjustedRef.current ? "adjust" : "retry");
+    // 站点事件记录：task_start / task_complete 各在事情发生的那一刻上报一次，
+    // 绝不在页面加载时触发。
+    if (!taskStartedRef.current) {
+      taskStartedRef.current = true;
+      track("task_start");
+    }
+    if (!taskCompletedRef.current) {
+      taskCompletedRef.current = true;
+      track("task_complete");
+      hadFieldsRef.current = true;
+      adjustedRef.current = false;
+      endJob({ outcome: "ok" });
+    }
     setFields(
       FIELD_DEFS.map((def) => ({
         id: def.id,
@@ -249,12 +269,15 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
     generate(sampleValues);
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<Element>) => {
     event.preventDefault();
     const qishi = (values.qishi ?? "").trim();
     if (!qishi) {
       setState("error");
       setErrorText("请先填写「症状起止时间」，这是摘要单的第一项；其余各项可以留空。");
+      // 核心动作失败：上报一次 task_error（短码，不含任何输入内容）。
+      track("task_error", { reason: "invalid_input" });
+      endJob({ outcome: "error", reason: "invalid_input" });
       return;
     }
     if (!storageOk) {
@@ -292,6 +315,9 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
   // 触发真实下载（不经过任何服务器）。
   const exportImageNow = () => {
     if (!fields) return;
+    // 导出事件在图片真正开始下载的那一刻上报。
+    track("export", { format: "png" });
+    sendJob("download");
     const dataUrl = renderSummaryPng(fields, generatedAt, brandName);
     if (!dataUrl) {
       setSavedNote("导出图片失败：这台设备的画布不可用，可改用「打印摘要单」。");
@@ -317,6 +343,8 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
     if (modal === "save") {
       setModal(null);
       setSavedNote("本次未保存到本机存储；已按「不保存，仅本次查看」直接打开打印。");
+      track("export", { format: "print" });
+      sendJob("download");
       window.print();
       return;
     }
@@ -325,6 +353,8 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
 
   const doPrint = () => {
     setModal(null);
+    track("export", { format: "print" });
+    sendJob("download");
     window.print();
   };
 
@@ -375,9 +405,9 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
       data-capability="mianzhen-summary"
       data-operation="tool-spec"
       data-state={state}
-      className="rounded-panel border border-line bg-surface p-5 text-foreground sm:p-6"
+      className="relative rounded-panel border border-line bg-surface p-5 text-foreground sm:p-6"
     >
-      <form noValidate onSubmit={handleSubmit} className={styles.noPrint}>
+      <div className={styles.noPrint}>
         <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
           {FIELD_DEFS.map((def) => (
             <div key={def.id}>
@@ -390,7 +420,10 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
                 type="text"
                 data-tool-input={def.id}
                 value={values[def.id] ?? ""}
-                onChange={handleChange}
+                onChange={(event) => {
+                  handleChange(event);
+                  adjustedRef.current = true;
+                }}
                 placeholder={def.placeholder}
                 className="w-full rounded-control border border-line bg-surface px-3 py-2.5 text-base text-foreground placeholder:text-muted"
               />
@@ -403,13 +436,13 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
           </p>
         ) : null}
         <div className="capability-actions mt-4 flex flex-wrap items-center gap-3">
-          <button type="submit" data-jtbd-action="generate-summary" className="btn btn-primary primary">
+          <button type="button" onClick={handleSubmit} data-jtbd-action="generate-summary" className="btn btn-primary primary">
             生成面诊摘要单
           </button>
           <button
             type="button"
             onClick={openClear}
-            className="rounded-control border border-line px-4 py-3 text-sm font-bold text-foreground"
+            className="rounded-control w-full border border-line px-4 py-3 text-sm font-bold text-foreground"
           >
             一键清空本机记录
           </button>
@@ -437,7 +470,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
             示例为本站编写并按 CC0（公有领域，可自由使用与改编）释出的虚构典型病例（慢性胃炎复诊），仅演示工具用法；记录真实症状时请逐项替换为你自己的情况。
           </p>
         </div>
-      </form>
+      </div>
 
       <div data-tool-output className="mt-4">
         {!fields ? (
@@ -494,7 +527,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
       </p>
 
       {modal !== null && modalCopy ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 p-4">
+        <div className="absolute inset-0 z-50 flex items-center justify-center overflow-y-auto rounded-panel bg-background/90 p-4">
           <div
             role="dialog"
             aria-modal="true"

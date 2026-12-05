@@ -20,6 +20,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import styles from "./hongqi-scan.module.css";
+import { track, endJob, sendJob } from "../../lib/telemetry";
 
 // 其他页面（如 /hongqi-zhengzhuang/）也嵌入这个组件，props 保持宽松。
 type HongqiScanProps = { [key: string]: unknown };
@@ -132,6 +133,11 @@ if (typeof document !== "undefined") {
 
 export default function HongqiScan(_props: HongqiScanProps) {
   const formRef = useRef<HTMLFormElement>(null);
+  const startedRef = useRef(false);
+  const completedRef = useRef(false);
+  const alertedRef = useRef<Set<string>>(new Set());
+  const hadOutcomeRef = useRef(false);
+  const adjustedRef = useRef(false);
   // 结论状态：null = 尚未出结果（显示提示行）。分级与命中清单从 DOM 现值
   // 推导，出结果后每改一项，结论即时重算（页面承诺「每改一项，即时更新」）。
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -140,12 +146,33 @@ export default function HongqiScan(_props: HongqiScanProps) {
   function runNow() {
     const form = formRef.current;
     if (!form) return;
+    // 出结果后的第一个访客动作（再按按钮或改一项）上报一次 tool_job。
+    if (hadOutcomeRef.current) sendJob(adjustedRef.current ? "adjust" : "retry");
+    const startedAt = Date.now();
     const answers: Record<string, string> = {};
     form.querySelectorAll<HTMLSelectElement>("select[data-tool-input]").forEach((node) => {
       const key = node.getAttribute("data-tool-input");
       if (key) answers[key] = node.value;
     });
-    setOutcome(computeOutcome(answers));
+    const next = computeOutcome(answers);
+    setOutcome(next);
+    // 站点事件记录：task_start / task_complete / red_flag_alert 各在事情发生的
+    // 那一刻上报一次，绝不在页面加载时触发。
+    if (!startedRef.current) {
+      startedRef.current = true;
+      track("task_start");
+    }
+    if (!completedRef.current && next) {
+      completedRef.current = true;
+      track("task_complete");
+    }
+    if (next && next.level !== "routine" && !alertedRef.current.has(next.level)) {
+      alertedRef.current.add(next.level);
+      track("red_flag_alert", { level: next.level });
+    }
+    hadOutcomeRef.current = Boolean(next);
+    adjustedRef.current = false;
+    if (next) endJob({ outcome: "ok", ms: Date.now() - startedAt });
   }
 
   // 水合完成：抬起兜底闸门，补跑水合窗口里落下的主按钮点击。
@@ -192,6 +219,7 @@ export default function HongqiScan(_props: HongqiScanProps) {
                 defaultValue={INITIAL_VALUES[item.id]}
                 onChange={() => {
                   // 出结果后每改一项，结论即时重算；首次作答仍由主按钮开始。
+                  adjustedRef.current = true;
                   if (outcome) runNow();
                 }}
               >
