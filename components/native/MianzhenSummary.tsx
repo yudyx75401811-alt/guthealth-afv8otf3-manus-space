@@ -148,7 +148,7 @@ function renderSummaryPng(fields: SheetField[], dateLabel: string, brandName: st
   return canvas.toDataURL("image/png");
 }
 
-export default function MianzhenSummary({ brandName }: { brandName: string }) {
+export default function MianzhenSummary({ brandName, splitResult = false }: { brandName: string; splitResult?: boolean }) {
   const [values, setValues] = useState<Record<string, string>>(DEFAULT_VALUES);
   const [state, setState] = useState<ToolState>("idle");
   const [errorText, setErrorText] = useState("");
@@ -405,10 +405,10 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
       data-capability="mianzhen-summary"
       data-operation="tool-spec"
       data-state={state}
-      className="relative rounded-panel border border-line bg-surface p-5 text-foreground sm:p-6"
+      className={`relative rounded-panel border border-line bg-surface p-5 text-foreground sm:p-6${splitResult ? " lg:grid lg:grid-cols-2 lg:items-start lg:gap-4" : ""}`}
     >
       <div className={styles.noPrint}>
-        <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
+        <div className={splitResult ? "grid gap-y-2" : "grid gap-x-4 gap-y-2 sm:grid-cols-2"}>
           {FIELD_DEFS.map((def) => (
             <div key={def.id}>
               <label htmlFor={`mz-field-${def.id}`} className="mb-1 block text-sm font-bold">
@@ -435,14 +435,14 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
             {errorText}
           </p>
         ) : null}
-        <div className="capability-actions mt-4 flex flex-wrap items-center gap-3">
+        <div className="capability-actions mt-3 flex flex-wrap items-center gap-3">
           <button type="button" onClick={handleSubmit} data-jtbd-action="generate-summary" className="btn btn-primary primary">
             生成面诊摘要单
           </button>
           <button
             type="button"
             onClick={openClear}
-            className="rounded-control w-full border border-line px-4 py-3 text-sm font-bold text-foreground"
+            className="rounded-control border border-line px-4 py-3 text-sm font-bold text-foreground"
           >
             一键清空本机记录
           </button>
@@ -472,7 +472,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
         </div>
       </div>
 
-      <div data-tool-output className="mt-4">
+      <div data-tool-output className={splitResult ? "mt-3 lg:mt-0" : "mt-3"}>
         {!fields ? (
           <p className="text-sm text-muted">
             逐项核对上面的六项信息，点「生成面诊摘要单」，工具会在这台设备上整理出一份可打印、可导出图片的摘要单。
@@ -483,19 +483,19 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
             <p className="mt-1 text-sm text-muted">
               生成日期：{generatedAt} · {brandName}
             </p>
-            <dl className="mt-3 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+            <dl className={splitResult ? "mt-2 grid gap-y-2" : "mt-2 grid gap-x-6 gap-y-2 sm:grid-cols-2"}>
               {fields.map((field) => (
                 <div key={field.id} className="grid gap-1">
                   <dt className="text-sm font-bold">{field.label}</dt>
-                  <dd className="text-base leading-relaxed">{field.value ? field.value : "（未填写）"}</dd>
+                  <dd className="text-sm leading-relaxed">{field.value ? field.value : "（未填写）"}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-3 text-sm text-muted">
+            <p className="mt-2 text-sm text-muted">
               本摘要单由本人填写，供面诊沟通参考，不构成病历或诊断依据；就诊时请同时出示既往检查报告原件。
             </p>
             <div
-              className={`mt-4 grid gap-3 sm:grid-cols-2${
+              className={`mt-3 grid gap-3 sm:grid-cols-2${
                 modal !== null ? ` ${styles.actionsRaised}` : ""
               }`}
             >
@@ -522,7 +522,7 @@ export default function MianzhenSummary({ brandName }: { brandName: string }) {
         )}
       </div>
 
-      <p className={`${styles.noPrint} mt-4 text-xs leading-relaxed text-muted`}>
+      <p className={`${styles.noPrint} mt-3 text-xs leading-relaxed text-muted${splitResult ? " lg:col-span-2" : ""}`}>
         隐私说明：摘要单内容只写入这台设备的浏览器本地存储，不上传服务器；首次保存与每次打印、导出前都会弹出明文提示，也可以随时一键彻底清空本机记录。
       </p>
 

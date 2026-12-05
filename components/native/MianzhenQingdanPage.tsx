@@ -110,7 +110,7 @@ export default function MianzhenQingdanPage({ route, content, config }: NativeRo
       <main id="main">
         <div className="band">
           <div className="container">
-            <div className="band-grid">
+            <div className="band-grid band-grid--even">
               <div className="lead-col">
                 <h1>{content.h1}</h1>
                 <p className="band-lede"><RichText text={content.heroText} /></p>
@@ -124,7 +124,7 @@ export default function MianzhenQingdanPage({ route, content, config }: NativeRo
                 <PageUpdated date={content.dateModified} />
               </div>
               <div className="case-wrap case-wrap case-wrap--wide">
-                <MianzhenSummary brandName={config.brandName} />
+                <MianzhenSummary brandName={config.brandName} splitResult />
               </div>
             </div>
           </div>
