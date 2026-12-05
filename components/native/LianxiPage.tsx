@@ -7,6 +7,7 @@ import ContactForm from "../site/ContactForm";
 import { RichText } from "../../lib/rich-text";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import PageUpdated from "./PageUpdated";
 
 export default function LianxiPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -100,6 +101,7 @@ export default function LianxiPage({ route, content, config }: NativeRouteProps)
                     </li>
                   ))}
                 </ul>
+                <PageUpdated date={content.dateModified} />
               </div>
               <div className="case-wrap case-wrap case-wrap--wide">
                 <ContactForm t={t} defaultPage="/lianxi/" />

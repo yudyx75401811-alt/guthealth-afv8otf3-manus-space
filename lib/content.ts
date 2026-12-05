@@ -74,6 +74,9 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** The page's own last substantive revision date (YYYY-MM-DD). Rendered as
+   *  a visible <time> marker and fed into the page's JSON-LD dateModified. */
+  dateModified?: string;
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];

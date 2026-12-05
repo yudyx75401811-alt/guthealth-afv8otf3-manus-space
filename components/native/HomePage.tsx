@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import CheckPrep from "./CheckPrep";
 import HongqiScan from "./HongqiScan";
 import MianzhenSummary from "./MianzhenSummary";
+import PageUpdated from "./PageUpdated";
 import { RichText } from "../../lib/rich-text";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -36,6 +37,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                     </li>
                   ))}
                 </ul>
+                <PageUpdated date={content.dateModified} />
               </div>
               <figure className="media">
                 <img src="/images/shouye-dengji.png" alt={t.homeHeroAlt} loading="eager" />

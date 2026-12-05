@@ -8,6 +8,7 @@ import MianzhenSummary from "./MianzhenSummary";
 import { RichText } from "../../lib/rich-text";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import PageUpdated from "./PageUpdated";
 import type { ReactNode } from "react";
 
 export default function MianzhenQingdanPage({ route, content, config }: NativeRouteProps) {
@@ -120,6 +121,7 @@ export default function MianzhenQingdanPage({ route, content, config }: NativeRo
                     </li>
                   ))}
                 </ul>
+                <PageUpdated date={content.dateModified} />
               </div>
               <div className="case-wrap case-wrap case-wrap--wide">
                 <MianzhenSummary brandName={config.brandName} />

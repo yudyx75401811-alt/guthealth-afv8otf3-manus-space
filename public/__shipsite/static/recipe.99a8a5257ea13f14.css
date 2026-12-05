@@ -30,6 +30,8 @@ main{display:block}
 .lead-col > p{color:var(--band-soft)}
 .band .band-lede a{color:#ffffff;text-decoration:underline;text-underline-offset:.22em}
 .band .band-lede a:hover{text-decoration-thickness:2px}
+.band-updated{margin:0;font-size:13px;line-height:1.5;color:var(--band-ink);opacity:.8}
+.page-head .band-updated{color:var(--muted);opacity:1}
 .band-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);align-items:stretch}
 .lead-col{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
 .card,.tool-card{background:var(--surface);color:var(--text);border-radius:var(--radius);padding:var(--sp-3)}

@@ -4,6 +4,7 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { RichText } from "../../lib/rich-text";
 import type { NativeRouteProps } from "./registry";
+import PageUpdated from "./PageUpdated";
 
 const LEFT_A = new Set(["gongshi-xingzhi", "zhiye-jigou"]);
 const RIGHT_A = new Set(["guanfang-jiansuo"]);
@@ -43,6 +44,7 @@ export default function ZhiyeXinxiPage({ route, content, config }: NativeRoutePr
                 ))}
               </p>
             ) : null}
+            <PageUpdated date={content.dateModified} />
           </div>
         </div>
         <div className="section">
