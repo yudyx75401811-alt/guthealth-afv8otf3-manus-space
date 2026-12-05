@@ -1,5 +1,12 @@
 /* 面诊摘要单工具的打印辅助样式：打印时隐藏输入与操作区，只保留摘要单纸面。
    CSS Modules 纯选择器要求：每个选择器都带本地类。 */
+/* 隐私弹窗打开时，摘要单的打印／导出按钮行仍要可点：把这一行抬到
+   遮罩之上（弹窗不得挡死导出；弹窗上的确认选项继续有效）。 */
+.actionsRaised {
+  position: relative;
+  z-index: 60;
+}
+
 @media print {
   .noPrint {
     display: none !important;

@@ -194,12 +194,152 @@ async function handleContactRoute(request, env) {
   }
 }
 
+// Site event record (POST /api/_site/events): rows for the five event names
+// the site reports (page_view, task_start, task_complete, export,
+// red_flag_alert). Anonymous counts only — runtimePrivacy mode is
+// "aggregate", so sid is stored NULL. A lost row must never disturb the
+// visitor: insert failures still answer ok.
+const EVENT_NAMES = new Set(["page_view", "task_start", "task_complete", "export", "red_flag_alert"]);
+const EVENTS_MAX_BATCH = 50;
+const EVENTS_PROPS_MAX = 2000;
+const EVENTS_RATE_LIMIT = 100;
+const EVENTS_RATE_WINDOW_MS = 60_000;
+const eventsRateBuckets = new Map();
+
+function evtId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return "evt_" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function eventsRateBucketKey(request) {
+  const qaVisit = request.headers.get("x-shipsite-qa-visit");
+  return qaVisit ? "qa:" + qaVisit : "ip:" + (request.headers.get("CF-Connecting-IP") ?? "unknown");
+}
+
+function eventsRateLimited(request) {
+  const key = eventsRateBucketKey(request);
+  const now = Date.now();
+  const bucket = eventsRateBuckets.get(key);
+  if (!bucket || now - bucket.start >= EVENTS_RATE_WINDOW_MS) {
+    eventsRateBuckets.set(key, { start: now, count: 1 });
+    if (eventsRateBuckets.size > 5000) {
+      for (const [k, b] of eventsRateBuckets) if (now - b.start >= EVENTS_RATE_WINDOW_MS) eventsRateBuckets.delete(k);
+    }
+    return false;
+  }
+  bucket.count += 1;
+  return bucket.count > EVENTS_RATE_LIMIT;
+}
+
+async function handleEventsRoute(request, env) {
+  if (request.method !== "POST") return contactJson({ error: "method_not_allowed" }, 405);
+  if (eventsRateLimited(request)) return contactJson({ error: "rate_limited" }, 429);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return contactJson({ error: "invalid_json" }, 400);
+  }
+  const list = Array.isArray(body?.events) ? body.events : null;
+  if (!list || list.length === 0 || list.length > EVENTS_MAX_BATCH) {
+    return contactJson({ error: "invalid_input", field: "events" }, 400);
+  }
+  const rows = [];
+  for (const entry of list) {
+    const name = typeof entry?.name === "string" ? entry.name : "";
+    if (!EVENT_NAMES.has(name)) return contactJson({ error: "unknown_event", name }, 400);
+    const props = entry?.props;
+    if (props === null || typeof props !== "object" || Array.isArray(props)) {
+      return contactJson({ error: "invalid_input", field: "props" }, 400);
+    }
+    let propsJson;
+    try {
+      propsJson = JSON.stringify(props);
+    } catch {
+      return contactJson({ error: "invalid_input", field: "props" }, 400);
+    }
+    if (propsJson.length > EVENTS_PROPS_MAX) return contactJson({ error: "invalid_input", field: "props" }, 400);
+    const path = typeof entry?.path === "string" && entry.path.length <= 200 ? entry.path : null;
+    const occurred =
+      typeof entry?.occurred_at === "string" && !Number.isNaN(Date.parse(entry.occurred_at))
+        ? entry.occurred_at
+        : new Date().toISOString();
+    rows.push([evtId(), name, path, propsJson, occurred]);
+  }
+  if (!env.DB) return contactJson({ error: "storage_unavailable" }, 503);
+  try {
+    await env.DB
+      .prepare(
+        `INSERT INTO shipsite_events (id, sid, name, path, props, occurred_at) VALUES ${rows
+          .map(() => "(?, NULL, ?, ?, ?, ?)")
+          .join(", ")}`,
+      )
+      .bind(...rows.flat())
+      .run();
+    return contactJson({ ok: true, stored: rows.length }, 200);
+  } catch {
+    // The visitor's action already happened; never surface storage trouble.
+    return contactJson({ ok: true }, 200);
+  }
+}
+
+// Occasionally (about 1 request in 50) drop rows older than 90 days without
+// delaying the response.
+function maybePruneEvents(env) {
+  if (Math.random() >= 0.02) return;
+  try {
+    env.DB?.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+      .bind(new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString())
+      .run();
+  } catch {
+    // Best effort.
+  }
+}
+
+// The workers.dev host is temporary: once NEXT_PUBLIC_SITE_URL is the site's
+// own domain, every hit on a workers.dev host in production moves to the same
+// path and query there (GET/HEAD 301, other methods 308 so a POST keeps its
+// body). Returns null when there is nothing to move.
+export function domainRedirectFor(requestUrl, siteUrl) {
+  let url;
+  let site;
+  try {
+    url = new URL(requestUrl);
+    site = siteUrl ? new URL(siteUrl) : null;
+  } catch {
+    return null;
+  }
+  if (!site || site.protocol !== "https:") return null;
+  const host = url.hostname.toLowerCase();
+  const siteHost = site.hostname.toLowerCase();
+  if (!host.endsWith(".workers.dev") || host === siteHost) return null;
+  url.protocol = "https:";
+  url.hostname = siteHost;
+  url.port = "";
+  url.hash = "";
+  return url.toString();
+}
+
 export default {
   async fetch(request, env) {
+    // Production only: the workers.dev host redirects to the site's own
+    // domain once NEXT_PUBLIC_SITE_URL names it. It runs before the http
+    // redirect, so even a plain-http hit on a workers.dev host lands on the
+    // domain's https URL directly instead of the workers.dev https one. The
+    // preview never redirects.
+    if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
+      const siteUrl = domainRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL);
+      if (siteUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: siteUrl } });
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    if (new URL(request.url).pathname === "/api/_site/contact") {
+    const pathname = new URL(request.url).pathname;
+    if (pathname === "/api/_site/contact") {
       return handleContactRoute(request, env);
+    }
+    if (pathname === "/api/_site/events") {
+      maybePruneEvents(env);
+      return handleEventsRoute(request, env);
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

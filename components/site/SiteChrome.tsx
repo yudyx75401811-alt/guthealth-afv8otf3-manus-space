@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 
@@ -56,6 +57,7 @@ export function SiteHeader({
 }) {
   const t = uiStringsFor(config.language);
   const pathname = usePathname();
+  const [navOpen, setNavOpen] = useState(false);
   const current = normalizeRoutePath(pathname ?? currentPath ?? routePath ?? "/");
   return (
     <>
@@ -74,8 +76,17 @@ export function SiteHeader({
             )}
             <span>{config.brandName}</span>
           </Link>
-          <nav aria-label={t.navAriaLabel}>
-            <ul>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={navOpen ? "true" : "false"}
+            aria-controls="site-nav-list"
+            onClick={() => setNavOpen((v) => !v)}
+          >
+            菜单
+          </button>
+          <nav className={navOpen ? "site-nav open" : "site-nav"} aria-label={t.navAriaLabel}>
+            <ul id="site-nav-list">
               {(config.nav ?? []).map((item) => {
                 const active = normalizeRoutePath(item.href) === current;
                 return (
@@ -139,6 +150,11 @@ export function SiteFooter({ config, routePath }: { config: SiteConfig; routePat
             </div>
           )}
         </div>
+        {config.contactEmail && (
+          <p className="foot-note">
+            站长联系邮箱：<a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+          </p>
+        )}
         <p className="foot-note">{t.disclaimerLong}</p>
         {config.footerNote && <p className="foot-note">{config.footerNote}</p>}
         <p className="foot-small">

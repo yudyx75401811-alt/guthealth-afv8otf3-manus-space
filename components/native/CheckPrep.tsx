@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   PREP_EXAMS,
   buildPrepSchedule,
@@ -10,6 +10,7 @@ import {
 } from "../../lib/health-tools";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import LocalPrivacyModal from "../site/LocalPrivacyModal";
+import { track, endJob, sendJob } from "../../lib/telemetry";
 
 // 检查准备分日清单 (check-prep). The visitor picks the exam and the date; the
 // tool lays out 检查前一周／前三天／前一天／当天 with real prep items, a
@@ -31,6 +32,10 @@ export default function CheckPrep({ t, defaultExam }: { t: UiStrings; defaultExa
   const [exam, setExam] = useState<PrepExam>(defaultExam ?? PREP_EXAMS[0]);
   const [dateText, setDateText] = useState("2026-01-20");
   const [shown, setShown] = useState(false);
+  const startedRef = useRef(false);
+  const completedRef = useRef(false);
+  const hadScheduleRef = useRef(false);
+  const adjustedRef = useRef(false);
   const [status, setStatus] = useState<string | null>(null);
   const [doneIds, setDoneIds] = useState<Set<string>>(new Set());
   const [modal, setModal] = useState<"local" | "export" | null>(null);
@@ -106,13 +111,49 @@ export default function CheckPrep({ t, defaultExam }: { t: UiStrings; defaultExa
     if (checked) next.add(itemKey);
     else next.delete(itemKey);
     setDoneIds(next);
+    // 勾选是出结果后最常见的动作：上报上一个 job 的去向（无待报 job 时静默）。
+    sendJob("adjust");
     withGate(() => persist(next));
   }
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function beginRun() {
     setShown(true);
+    if (!parsed.ok) {
+      // 核心动作失败：上报一次 task_error（短码，不含日期内容）。
+      track("task_error", { reason: "invalid_date" });
+      endJob({ outcome: "error", reason: "invalid_date" });
+      return;
+    }
+    // 出结果后的第一次再生成：先上报上一个 job 的去向（adjust/retry）。
+    if (hadScheduleRef.current) sendJob(adjustedRef.current ? "adjust" : "retry");
+    // 站点事件记录：task_start / task_complete 各在事情发生的那一刻上报一次。
+    if (!startedRef.current) {
+      startedRef.current = true;
+      track("task_start");
+    }
+    if (!completedRef.current) {
+      completedRef.current = true;
+      track("task_complete");
+    }
+    hadScheduleRef.current = true;
+    adjustedRef.current = false;
+    endJob({ outcome: "ok" });
     setStatus(null);
+  }
+
+  /** 示例：填一次常规检查预约（本页默认检查、约三周后的日期）并直接出清单。 */
+  function fillExample() {
+    const target = new Date(Date.now() + 18 * 86400000);
+    const mm = `${target.getMonth() + 1}`.padStart(2, "0");
+    const dd = `${target.getDate()}`.padStart(2, "0");
+    setExam(defaultExam ?? PREP_EXAMS[0]);
+    setDateText(`${target.getFullYear()}-${mm}-${dd}`);
+    beginRun();
+  }
+
+  function onSubmit(event: FormEvent<Element>) {
+    event.preventDefault();
+    beginRun();
   }
 
   function onWipe() {
@@ -139,18 +180,21 @@ export default function CheckPrep({ t, defaultExam }: { t: UiStrings; defaultExa
 
   return (
     <section className="tool-card" data-capability="check-prep" data-operation="tool-spec" data-state={state}>
-      <h2 className="tool-head">
+      <h2 className="case-head">
         {t.cpHeadTitle}
         <span>{t.cpHeadNote}</span>
       </h2>
-      <form className="tool-form" noValidate onSubmit={onSubmit}>
+      <div className="case-form">
         <div className="tool-grid">
           <label className="field">
             <span>{t.cpLabelExam}</span>
             <select
               data-tool-input="exam"
               value={exam}
-              onChange={(event) => setExam(event.target.value as PrepExam)}
+              onChange={(event) => {
+                setExam(event.target.value as PrepExam);
+                adjustedRef.current = true;
+              }}
             >
               {PREP_EXAMS.map((option) => (
                 <option key={option} value={option}>
@@ -168,13 +212,29 @@ export default function CheckPrep({ t, defaultExam }: { t: UiStrings; defaultExa
               autoComplete="off"
               placeholder={t.cpPhDate}
               value={dateText}
-              onChange={(event) => setDateText(event.target.value)}
+              onChange={(event) => {
+                setDateText(event.target.value);
+                adjustedRef.current = true;
+              }}
             />
           </label>
         </div>
-        <button type="submit" className="btn btn-primary" data-jtbd-action>
+        <button type="button" onClick={onSubmit} className="btn btn-primary" data-jtbd-action>
           {t.cpPrimary}
         </button>
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <button
+            type="button"
+            data-shipsite-example="check-prep"
+            onClick={fillExample}
+            className="rounded-control px-1 py-3 text-sm font-bold text-foreground underline underline-offset-4"
+          >
+            填入示例
+          </button>
+          <p data-shipsite-example-credit className="text-xs leading-relaxed text-muted">
+            示例（约三周后的演示日期）为本站编写并按 CC0（公有领域，可自由使用与改编）释出的演示数据，清单条目按常见检查前准备说明编写；实际准备以你的医院书面须知为准。
+          </p>
+        </div>
         <div data-tool-output aria-live="polite">
           {schedule ? (
             <div className="result show">
@@ -232,7 +292,7 @@ export default function CheckPrep({ t, defaultExam }: { t: UiStrings; defaultExa
                   {wipeArmed ? t.wipeConfirm : t.wipeLabel}
                 </button>
               </div>
-              <p className="tool-note">{t.cpPrivacyNote}</p>
+              <p className="case-note">{t.cpPrivacyNote}</p>
               {status && <p className="hint">{status}</p>}
             </div>
           ) : shown && !parsed.ok ? (
@@ -243,7 +303,7 @@ export default function CheckPrep({ t, defaultExam }: { t: UiStrings; defaultExa
             <p className="hint">{t.cpIntro}</p>
           )}
         </div>
-      </form>
+      </div>
       {modal && <LocalPrivacyModal t={t} kind={modal} onContinue={onModalContinue} onCancel={onModalCancel} />}
     </section>
   );

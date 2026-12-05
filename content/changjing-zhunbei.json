@@ -152,6 +152,11 @@
       "id": "faq",
       "title": "常见问题",
       "body": "以下问题在本页其他小节没有展开，逐条作答。"
+    },
+    {
+      "id": "sources",
+      "title": "参考来源与更新日期",
+      "body": "本页分日条目与肠道准备注意事项参考 [NHS：Colonoscopy（2026-09-29 审阅）](https://www.nhs.uk/conditions/colonoscopy/) 与 [MedlinePlus：Colonoscopy（2025-08-12 更新）](https://medlineplus.gov/ency/article/003886.htm) 整理。本页最近更新：2026-11-28。"
     }
   ]
 }

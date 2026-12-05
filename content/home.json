@@ -32,6 +32,16 @@
       ]
     },
     {
+      "id": "mianzhen-tool",
+      "title": "面诊摘要单：在这里直接生成",
+      "body": "不必跳转页面：下面的工具就是[面诊准备清单](/mianzhen-qingdan/)页的同款，逐项填写后当场在本机生成结构化摘要单，可打印或导出图片，首次保存与导出前会先弹出明文导出提示。"
+    },
+    {
+      "id": "checkprep-tool",
+      "title": "检查准备清单：从今天到检查日",
+      "body": "选择胃镜或肠镜并填入检查日期，下面当场生成分日清单并显示倒计时进度，涵盖饮食过渡与用药间隔的通用参考条目，逐项勾选即可；更完整的说明见[胃镜检查前准备](/weijing-zhunbei/)与[肠镜检查前准备](/changjing-zhunbei/)。"
+    },
+    {
       "id": "faq",
       "title": "常见问题",
       "body": "以下回答三个工具页之外、就医前最常见的疑问。"
@@ -57,7 +67,12 @@
       {
         "@type": "Organization",
         "name": "胃肠道健康知识",
-        "url": "https://guthealth-afv8otf3.manus.space/"
+        "url": "https://guthealth-afv8otf3.manus.space/",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "hello@weichangbaoweizhang.com",
+          "contactType": "customer support"
+        }
       },
       {
         "@type": "WebSite",
@@ -78,7 +93,12 @@
         },
         "publisher": {
           "@type": "Organization",
-          "name": "胃肠道健康知识"
+          "name": "胃肠道健康知识",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "hello@weichangbaoweizhang.com",
+            "contactType": "customer support"
+          }
         }
       }
     ]

@@ -79,6 +79,11 @@
       "id": "faq",
       "title": "常见问题",
       "body": "关于无痛与普通胃镜的差别、取活检、停药和本地隐私，下面几条是问得最多的。"
+    },
+    {
+      "id": "sources",
+      "title": "参考来源与更新日期",
+      "body": "本页分日条目与注意事项参考 [NHS：Gastroscopy（2026-09-29 审阅）](https://www.nhs.uk/conditions/gastroscopy/) 整理。本页最近更新：2026-11-28。"
     }
   ],
   "faq": [
@@ -117,7 +122,12 @@
         },
         "publisher": {
           "@type": "Organization",
-          "name": "胃肠道健康知识"
+          "name": "胃肠道健康知识",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "hello@weichangbaoweizhang.com",
+            "contactType": "customer support"
+          }
         },
         "url": "https://guthealth-afv8otf3.manus.space/weijing-zhunbei/"
       },

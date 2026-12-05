@@ -62,7 +62,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
                   ))}
                 </ul>
               </div>
-              <div className="tool-wrap tool-wrap--wide">
+              <div className="case-wrap case-wrap case-wrap--wide">
                 <ContactForm t={t} defaultPage="/contact/" />
               </div>
             </div>
