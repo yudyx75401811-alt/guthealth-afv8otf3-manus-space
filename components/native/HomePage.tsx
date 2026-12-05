@@ -16,7 +16,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} routePath={route.path} />
-      <main id="main">
+      <main id="main" className="page-home">
         <div className="band">
           <div className="container">
             <div className="band-grid">
