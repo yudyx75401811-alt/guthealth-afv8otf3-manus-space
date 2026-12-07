@@ -14,6 +14,7 @@ import MianzePage from "./MianzePage";
 import MianzhenQingdanPage from "./MianzhenQingdanPage";
 import WeijingZhunbeiPage from "./WeijingZhunbeiPage";
 import YinsiPage from "./YinsiPage";
+import YoumenluoganYangxingPage from "./YoumenluoganYangxingPage";
 import ZhiyeXinxiPage from "./ZhiyeXinxiPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -37,6 +38,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/mianzhen-qingdan/": MianzhenQingdanPage,
   "/weijing-zhunbei/": WeijingZhunbeiPage,
   "/yinsi/": YinsiPage,
+  "/youmenluoganjun/": YoumenluoganYangxingPage,
   "/zhiye-xinxi/": ZhiyeXinxiPage,
 };
 
