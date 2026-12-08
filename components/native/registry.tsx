@@ -39,7 +39,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/mianzhen-qingdan/": MianzhenQingdanPage,
   "/weijing-zhunbei/": WeijingZhunbeiPage,
   "/weiyan/": WeiyanPage,
-  "/yinsi/": YinsiPage;
+  "/yinsi/": YinsiPage,
   "/youmenluoganjun/": YoumenluoganYangxingPage,
   "/zhiye-xinxi/": ZhiyeXinxiPage,
 };
