@@ -24,7 +24,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               <div className="lead-col">
                 <h1>{content.h1}</h1>
                 <p className="band-lede"><RichText text={content.heroText} /></p>
-                <div className="case-wrap">
+                <div className="case-wrap" id="tool">
                   <HongqiScan />
                 </div>
                 <p className="case-note">{t.disclaimerShort}</p>
@@ -137,6 +137,23 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                     <img src="/images/zoulang.png" alt={t.homeFaqAlt} loading="lazy" />
                     <figcaption>{t.homeFaqCaption}</figcaption>
                   </figure>
+                </div>
+              </section>
+            );
+          }
+          if (section.id === "closing") {
+            // 页末收尾：一行话加一枚回到本页工具的动作，让被页面说服的访客
+            // 从原地开始用工具，而不是跳去别的页面。
+            return (
+              <section className="section" key={section.id} id={section.id}>
+                <div className="container prose">
+                  <h2>{section.title}</h2>
+                  <p>
+                    <RichText text={section.body ?? ""} />
+                  </p>
+                  <a className="btn btn-primary" href="#tool">
+                    查看就医结论
+                  </a>
                 </div>
               </section>
             );

@@ -64,7 +64,8 @@
   margin: 10px 0 0;
   font-size: 13px;
   line-height: 1.6;
-  color: var(--text);
+  /* 这段在首页深青诊台带里、白卡之外：用带上的浅墨，不能沿用卡内的深墨。 */
+  color: #dfe9e8;
 }
 
 .result {
@@ -124,4 +125,23 @@
   font-size: 13px;
   line-height: 1.6;
   color: var(--text);
+}
+
+/* 第六项收进「更多选项」：默认收起，展开后参与对照。触控与字号守则同表单。 */
+.more {
+  margin: 12px 0 0;
+}
+
+.moreSummary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.more .item {
+  margin-top: 8px;
 }

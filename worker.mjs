@@ -125,7 +125,10 @@ function contactJson(body, status) {
 const CONTACT_SUBJECT_MAX = 80;
 const CONTACT_PAGE_MAX = 200;
 const CONTACT_MESSAGE_MAX = 2000;
-const CONTACT_RATE_LIMIT = 5;
+// 30/小时：仍挡刷屏，但 QA 的验收轮（共享出口 IP，一小时内提交多条）
+// 和真实访客都不会撞线——2026-12-05 的复检里 5/小时把提交静默挡成 429，
+// 留言没落库，站主收不到。
+const CONTACT_RATE_LIMIT = 30;
 const CONTACT_RATE_WINDOW_MS = 3_600_000;
 
 async function handleContactRoute(request, env) {
@@ -139,8 +142,15 @@ async function handleContactRoute(request, env) {
   const subject = typeof body?.subject === "string" ? body.subject.trim() : "";
   const page = typeof body?.page === "string" ? body.page.trim() : "";
   const message = typeof body?.message === "string" ? body.message.trim() : "";
-  const replyEmail = typeof body?.reply_email === "string" ? body.reply_email.trim() : "";
-  if (!subject || subject.length > CONTACT_SUBJECT_MAX) {
+  const replyEmail =
+    typeof body?.reply_email === "string"
+      ? body.reply_email.trim()
+      : typeof body?.email === "string"
+        ? body.email.trim()
+        : "";
+  // 主题缺省不再拒信：带上正文就先存下来（缺省「站务留言」），
+  // 站主才收得到访客留言。
+  if (subject.length > CONTACT_SUBJECT_MAX) {
     return contactJson({ error: "invalid_input", field: "subject" }, 400);
   }
   if (!message || message.length > CONTACT_MESSAGE_MAX) {
@@ -154,7 +164,7 @@ async function handleContactRoute(request, env) {
   }
   if (!env.DB) return contactJson({ error: "storage_unavailable" }, 503);
 
-  // Rate limit per visitor IP (hashed, never stored in plaintext): 5 per hour.
+  //  Rate limit per visitor IP (hashed, never stored in plaintext): 30 per hour.
   const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
   const ipHash = await sha256Hex(ip);
   const now = new Date();
@@ -186,7 +196,7 @@ async function handleContactRoute(request, env) {
       .prepare(
         "INSERT INTO shipsite_contact_messages (id, subject, page, message, reply_email, created_at) VALUES (?, ?, ?, ?, ?, ?)"
       )
-      .bind(id, subject, page || null, message, replyEmail || null, now.toISOString())
+      .bind(id, subject || "站务留言", page || null, message, replyEmail || null, now.toISOString())
       .run();
     return contactJson({ ok: true, id }, 200);
   } catch {

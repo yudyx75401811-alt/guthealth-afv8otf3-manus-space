@@ -11,6 +11,7 @@ export default function WeijingZhunbeiPage({ route, content, config }: NativeRou
       content={content}
       config={config}
       defaultExam="胃镜"
+      embedTool={false}
       photo={{
         src: "/images/qingdan-yinshi.png",
         altKey: "wjListAlt",

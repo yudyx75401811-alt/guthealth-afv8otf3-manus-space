@@ -22,29 +22,45 @@ export default function PrepPageLayout({
   config,
   defaultExam,
   photo,
+  embedTool = true,
 }: NativeRouteProps & {
   defaultExam: PrepExam;
   photo: PrepPhoto;
+  /** 指南页（如胃镜准备页）只讲方法、把读者引到工具自己的页面；
+   *  肠镜页仍是工具页，embedTool 保持 true。 */
+  embedTool?: boolean;
 }) {
   const t = uiStringsFor(config.language);
   // 胃镜页首屏：要点 6 | 工具 6；肠镜页首屏：要点 5 | 工具 7（图纸的两处栏差）。
+  // embedTool=false 时带里不再放工具卡，导语独占整行。
   const weijing = defaultExam === "胃镜";
-  const bandGrid = weijing ? "band-grid band-grid--even" : "band-grid band-grid--tool-wide";
+  const bandGrid = embedTool
+    ? weijing
+      ? "band-grid band-grid--even"
+      : "band-grid band-grid--tool-wide"
+    : undefined;
   const sections = content.sections ?? [];
   const flags = sections.find((s) => s.id === "red-flags");
   const faq = content.faq ?? [];
 
-  // 首屏只有一条主路：工具卡里的「生成清单」是唯一实心按钮；页面级入口
-  // （互跳到面诊清单等）一律作安静链接排在导语下，不与工具争主路径。
   const ctas = content.ctas ?? [];
+  // 指南页（embedTool=false）：第一条入口升级为页面的实心主按钮，把准备好
+  // 动手的读者直接送到工具所在处；其余仍是安静链接。工具页（true）维持原样：
+  // 首屏唯一实心按钮是工具卡里的「生成清单」，页面级入口一律安静链接。
   const ctaRow =
     ctas.length > 0 ? (
       <nav className="link-row" aria-label={t.ariaQuickLinks}>
-        {ctas.map((cta) => (
-          <a key={`${cta.href}-${cta.label}`} className="link-quiet" href={cta.href}>
-            {cta.label}
-          </a>
-        ))}
+        {ctas.map((cta, i) =>
+          !embedTool && i === 0 ? (
+            <a key={`${cta.href}-${cta.label}`} className="btn btn-primary" href={cta.href}>
+              {cta.label}
+            </a>
+          ) : (
+            <a key={`${cta.href}-${cta.label}`} className="link-quiet" href={cta.href}>
+              {cta.label}
+            </a>
+          ),
+        )}
       </nav>
     ) : null;
 
@@ -176,7 +192,7 @@ export default function PrepPageLayout({
                 {ctaRow}
                 <p className="case-note">{t.disclaimerShort}</p>
               </div>
-              <CheckPrep t={t} defaultExam={defaultExam} />
+              {embedTool ? <CheckPrep t={t} defaultExam={defaultExam} /> : null}
             </div>
           </div>
         </div>

@@ -189,9 +189,35 @@ export default function HongqiScan(_props: HongqiScanProps) {
     runNow();
   }
 
+  function renderSelect(item: FlagItem) {
+    const inputId = `${baseId}-${item.id}`;
+    return (
+      <div className={styles.item} key={item.id}>
+        <label className={styles.label} htmlFor={inputId}>
+          {item.label}
+        </label>
+        <select
+          id={inputId}
+          className={styles.select}
+          data-tool-input={item.id}
+          defaultValue={INITIAL_VALUES[item.id]}
+          onChange={() => {
+            // 出结果后每改一项，结论即时重算；首次作答仍由主按钮开始。
+            adjustedRef.current = true;
+            if (outcome) runNow();
+          }}
+        >
+          <option value="有">有</option>
+          <option value="没有">没有</option>
+        </select>
+      </div>
+    );
+  }
+
   const conclusion = CONCLUSIONS[outcome ? outcome.level : "routine"];
 
   return (
+    <>
     <form
       ref={formRef}
       noValidate
@@ -205,38 +231,19 @@ export default function HongqiScan(_props: HongqiScanProps) {
     >
       <h2 className={styles.toolTitle}>红旗症状自查</h2>
       <div className={styles.grid}>
-        {FLAG_ITEMS.map((item) => {
-          const inputId = `${baseId}-${item.id}`;
-          return (
-            <div className={styles.item} key={item.id}>
-              <label className={styles.label} htmlFor={inputId}>
-                {item.label}
-              </label>
-              <select
-                id={inputId}
-                className={styles.select}
-                data-tool-input={item.id}
-                defaultValue={INITIAL_VALUES[item.id]}
-                onChange={() => {
-                  // 出结果后每改一项，结论即时重算；首次作答仍由主按钮开始。
-                  adjustedRef.current = true;
-                  if (outcome) runNow();
-                }}
-              >
-                <option value="有">有</option>
-                <option value="没有">没有</option>
-              </select>
-            </div>
-          );
-        })}
+        {FLAG_ITEMS.filter((item) => item.id !== "tuoshui").map(renderSelect)}
       </div>
+      {/* 第六项（反复呕吐伴脱水）收进「更多选项」：首屏只保留五项「有／没有」
+          选择和主按钮，降低首屏要做的决定数；这一项默认仍是「没有」，展开后
+          照常参与对照与结论重算。 */}
+      <details className={styles.more}>
+        <summary className={styles.moreSummary}>更多选项</summary>
+        {FLAG_ITEMS.filter((item) => item.id === "tuoshui").map(renderSelect)}
+      </details>
       <div className={styles.actions}>
         <button type="button" className="btn btn-primary" data-jtbd-action onClick={runNow}>
           查看就医结论
         </button>
-        <p className={styles.privacy}>
-          六项对照只在当前页面的内存里计算，不写入存储、不上传服务器；刷新页面即清空。
-        </p>
       </div>
       <div className={styles.result} data-tool-output aria-live="polite">
         {outcome ? (
@@ -265,5 +272,10 @@ export default function HongqiScan(_props: HongqiScanProps) {
         )}
       </div>
     </form>
+    {/* 隐私说明放在工具卡下方（不再占首屏工具上方的说明额度）。 */}
+    <p className={styles.privacy}>
+      六项对照只在当前页面的内存里计算，不写入存储、不上传服务器；刷新页面即清空。
+    </p>
+    </>
   );
 }

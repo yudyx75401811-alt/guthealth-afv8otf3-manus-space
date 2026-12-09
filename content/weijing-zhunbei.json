@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "生成分日准备清单",
-      "href": "/",
+      "href": "/#checkprep-tool",
       "primary": true
     }
   ],
