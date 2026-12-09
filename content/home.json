@@ -23,6 +23,11 @@
       "label": "胃炎症状识别与就医指引",
       "href": "/weiyan/",
       "primary": false
+    },
+    {
+      "label": "胃食管反流症状识别与缓解",
+      "href": "/weishiguan-fanliu/",
+      "primary": false
     }
   ],
   "sections": [
