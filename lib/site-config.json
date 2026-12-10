@@ -157,6 +157,90 @@
       "lastModified": "2026-11-28"
     },
     {
+      "path": "/youmenluoganjun/",
+      "contentKey": "youmenluoganjun",
+      "title": "幽门螺杆菌阳性怎么办：确认感染、根除治疗与复查科普",
+      "description": "幽门螺杆菌阳性后该怎么办？本页由消化专科医师何亮署名核准，讲解感染意味着什么、阳性后第一步做什么、什么情况需要根除治疗、四联疗法流程与注意事项、家人是否需要筛查、停药后如何复查。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/youmenluoganjun/",
+      "navLabel": "幽门螺杆菌",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/youmenluoganjun/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b47e21a9c8d35f06e2a7b94c1d8f3a605e9c2b74d8a13f6e0b5c9d24a7f1836e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e5a92c7b1d8f360a4b9c2e7f5d1038a6b4e9c2f7a5d8b104e6c9a3f7d2b58ec0",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/weiyan/",
+      "contentKey": "weiyan",
+      "title": "胃炎症状识别与就医指引：上腹痛、腹胀、反酸怎么办",
+      "description": "胃炎有哪些症状？本页由消化专科医师何亮署名核准，讲解上腹痛、腹胀、恶心、反酸、食欲差等常见表现，急性与慢性胃炎的区别，什么情况必须就医，胃镜与幽门螺杆菌检测怎么做，以及饮食生活注意。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/weiyan/",
+      "navLabel": "胃炎",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/weiyan/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3f8d6c2e91b7a4f058dc2e6b9a1f7c43d05e8b2a6f9c14708b3d6f2a9e4c7b15",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f18c4b7e2a6d0935c8e1f4b7a2d6c9053e8f1b4a7c2d6e9f058a3c6d9e2b4f17",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/weishiguan-fanliu/",
+      "contentKey": "weishiguan-fanliu",
+      "title": "胃食管反流症状识别与缓解：烧心、反酸、胸骨后不适怎么办",
+      "description": "胃食管反流有哪些症状？本页由消化专科医师何亮署名核准，讲解烧心、反酸、胸骨后不适、夜间呛咳等常见表现，与心绞痛等心脏疾病的区别，什么情况必须就医，胃镜与24小时pH监测等检查、抑酸药物概述，以及生活饮食与体位管理。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/weishiguan-fanliu/",
+      "navLabel": "胃食管反流",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/weishiguan-fanliu/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7a2c9f41b8e6d3059c4f8b2a6e1d7c3058a9e2f4b6d8c0a24e6f9b3d7c1a5e8f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9d3e6a1c48f7b205e9a3c6d18f4b7e2a05c9d6e3f1a8b4c7d2e5f9a06b3c8d41",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
       "path": "/lianxi/",
       "contentKey": "lianxi",
       "title": "胃肠道健康知识 | 联系我们：留言、纠错与隐私请求",
