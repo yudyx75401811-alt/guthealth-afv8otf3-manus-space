@@ -19,6 +19,11 @@
       "label": "胃肠健康常识",
       "href": "/changshi/",
       "primary": false
+    },
+    {
+      "label": "肠胃不好挂什么科",
+      "href": "/guake/",
+      "primary": false
     }
   ],
   "sections": [
