@@ -17,6 +17,7 @@ import MianzhenQingdanPage from "./MianzhenQingdanPage";
 import WeijingZhunbeiPage from "./WeijingZhunbeiPage";
 import WeishiguanFanliuPage from "./WeishiguanFanliuPage";
 import WeiyanPage from "./WeiyanPage";
+import WeiyanZhengzhuangPage from "./WeiyanZhengzhuangPage";
 import YinsiPage from "./YinsiPage";
 import YoumenluoganYangxingPage from "./YoumenluoganYangxingPage";
 import ZhiyeXinxiPage from "./ZhiyeXinxiPage";
@@ -45,6 +46,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/weijing-zhunbei/": WeijingZhunbeiPage,
   "/weishiguan-fanliu/": WeishiguanFanliuPage,
   "/weiyan/": WeiyanPage,
+  "/weiyan-zhengzhuang/": WeiyanZhengzhuangPage,
   "/yinsi/": YinsiPage,
   "/youmenluoganjun/": YoumenluoganYangxingPage,
   "/zhiye-xinxi/": ZhiyeXinxiPage,
