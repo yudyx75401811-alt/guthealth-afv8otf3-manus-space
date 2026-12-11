@@ -1,6 +1,6 @@
 // /weiyan-zhengzhuang/ — 胃炎症状指南页：面向怀疑胃炎的读者，分清常见症状
 // 与危险信号，说明何时就医、医生可能安排的检查（胃镜、幽门螺杆菌检测），
-// 并互链首页、红旗症状自查、胃镜检查前准备与联系页。全部文案来自
+// 并互链首页、红旗症状自查、面诊问题清单、胃镜检查前准备与联系页。全部文案来自
 // content/weiyan-zhengzhuang.json；结构与 WeiyanPage 一致，纯服务端渲染。
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { RichText } from "../../lib/rich-text";

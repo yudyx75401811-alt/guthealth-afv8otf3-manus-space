@@ -1,7 +1,7 @@
 // /youmenluoganjun/ — 幽门螺杆菌阳性怎么办科普页：感染意味着什么、阳性后第一步、
 // 根除指征、四联疗法流程与注意事项、家人筛查、停药后复查，最后是常见问题列。
 // 全部文案来自 content/youmenluoganjun.json；页内通过快捷入口与正文链接指向
-// 首页、红旗症状自查页与肠镜检查前准备页。纯服务端渲染，无客户端脚本。
+// 首页、红旗症状自查页与面诊问题清单页。纯服务端渲染，无客户端脚本。
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { RichText } from "../../lib/rich-text";
 import { uiStringsFor } from "../../lib/ui-strings";

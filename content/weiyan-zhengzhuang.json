@@ -11,6 +11,11 @@
       "primary": true
     },
     {
+      "label": "就诊前生成面诊摘要单",
+      "href": "/mianzhen-qingdan/",
+      "primary": false
+    },
+    {
       "label": "医生建议做胃镜？看检查前准备",
       "href": "/weijing-zhunbei/",
       "primary": false
@@ -175,4 +180,5 @@
         ]
       }
     ]
-  }\}
+  }
+}
