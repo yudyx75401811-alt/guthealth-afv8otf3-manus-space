@@ -1,13 +1,79 @@
 // The home page: the 晨间诊台 first screen — a full-width dark-teal band with
-// the approved hero copy, the hongqi self-check on its white paper card, then
-// the intro and FAQ rows, each paired with one photo from the clinic world.
+// the approved hero copy and the hongqi self-check on its white paper card,
+// then the seven chapters in order (何亮医师与本站能帮你做什么／四个自查与准备工具
+// 入口／常见胃肠问题：症状与检查／就医红旗症状提示／胃镜与肠镜准备要点／常见问题／
+// 执业信息与联系), with the mianzhen and check-prep tools embedded in the
+// conversion flow and one photo from the clinic world where the design calls
+// for it. The paid entry after the tool results is rendered from the site
+// plan contract (lib/site-config.json); no price is written in this file.
+import { Fragment } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import CheckPrep from "./CheckPrep";
 import HongqiScan from "./HongqiScan";
 import MianzhenSummary from "./MianzhenSummary";
 import { RichText } from "../../lib/rich-text";
-import { uiStringsFor } from "../../lib/ui-strings";
+import { formatPrice, uiStringsFor } from "../../lib/ui-strings";
+import type { SiteConfig } from "../../lib/site-config";
 import type { NativeRouteProps } from "./registry";
+
+/** One plan as the site plan contract records it in lib/site-config.json.
+ *  The contract owns every plan's name, price and copy; this page only
+ *  formats what is there (formatPrice from lib/ui-strings) and renders
+ *  nothing when the contract allows no sales or lists no plans. */
+type PlanContractEntry = {
+  name?: string;
+  price?: number;
+  currency?: string;
+  period?: string;
+  description?: string;
+  href?: string;
+};
+
+function contractPlans(config: SiteConfig): PlanContractEntry[] {
+  if (config.publicSalesAllowed !== true) return [];
+  const plans = (config as SiteConfig & { plans?: PlanContractEntry[] }).plans ?? [];
+  return plans.filter((plan) => typeof plan.price === "number" && typeof plan.currency === "string");
+}
+
+/** The paid entry the conversion path shows after a tool result. Fully
+ *  data-driven: under today's contract (publicSalesAllowed false, no plans)
+ *  it renders nothing; the moment the contract carries plans and allows
+ *  sales, the section appears with prices formatted from the contract. */
+function PaidEntry({ config }: { config: SiteConfig }) {
+  const t = uiStringsFor(config.language);
+  const plans = contractPlans(config);
+  if (!plans.length) return null;
+  return (
+    <section className="section" id="paid-entry">
+      <div className="container prose">
+        <h2>{t.plansHeading}</h2>
+        <p>{t.plansIntro}</p>
+        <div className="cards">
+          {plans.map((plan, index) => (
+            <div className="card" key={plan.name ?? `plan-${index}`}>
+              {plan.name ? <h3>{plan.name}</h3> : null}
+              <p>
+                <strong>{formatPrice(plan.price as number, plan.currency as string, config.language)}</strong>
+              </p>
+              {plan.period ? <p className="case-note">{plan.period}</p> : null}
+              {plan.description ? (
+                <p>
+                  <RichText text={plan.description} />
+                </p>
+              ) : null}
+              {plan.href ? (
+                <p>
+                  <a href={plan.href}>{t.planCta}</a>
+                </p>
+              ) : null}
+            </div>
+          ))}
+        </div>
+        <p className="case-note">{t.disclaimerShort}</p>
+      </div>
+    </section>
+  );
+}
 
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -94,19 +160,23 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           }
           if (section.id === "checkprep-tool") {
             return (
-              <section className="section" key={section.id} id={section.id}>
-                <div className="container">
-                  <div className="read-col">
-                    <h2>{section.title}</h2>
-                    <p>
-                      <RichText text={section.body ?? ""} />
-                    </p>
+              <Fragment key={section.id}>
+                <section className="section" id={section.id}>
+                  <div className="container">
+                    <div className="read-col">
+                      <h2>{section.title}</h2>
+                      <p>
+                        <RichText text={section.body ?? ""} />
+                      </p>
+                    </div>
+                    <div className="mx-auto w-full max-w-3xl">
+                      <CheckPrep t={t} />
+                    </div>
                   </div>
-                  <div className="mx-auto w-full max-w-3xl">
-                    <CheckPrep t={t} />
-                  </div>
-                </div>
-              </section>
+                </section>
+                {/* 工具结果之后：付费入口，价格与文案全部来自 plan contract */}
+                <PaidEntry config={config} />
+              </Fragment>
             );
           }
           if (section.id === "faq") {
@@ -146,6 +216,18 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 <p>
                   <RichText text={section.body ?? ""} />
                 </p>
+                {section.items ? (
+                  <div className="cards">
+                    {section.items.map((item) => (
+                      <div className="card" key={item.title}>
+                        <h3>{item.title}</h3>
+                        <p>
+                          <RichText text={item.body} />
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
               </div>
             </section>
           );
