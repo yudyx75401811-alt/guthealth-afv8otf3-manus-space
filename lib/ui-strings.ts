@@ -129,6 +129,13 @@ const primary = {
   homeFaqAlt: "医院门诊走廊，指示牌指向各科室",
   homeFaqCaption: "门诊与检查动线：多数胃肠不适的首诊在消化内科。",
 
+  // 首页付费方案：方案与价格数据全部来自站点 plan contract（lib/site-config.json），
+  // 这里只有骨架措辞；合约未开启销售（publicSalesAllowed 为 false）时整块不渲染。
+  plansHeading: "结果之后：付费方案",
+  plansIntro:
+    "以下方案与价格由站点合约设定，最终以结算页为准；免费自查工具与全部科普内容不受影响。",
+  planCta: "查看此方案",
+
   // 红旗自查页
   faqTitle: "常见问题",
   hongqiListAlt: "医院急诊等候区，座位上的人在等叫号",
