@@ -1,6 +1,7 @@
 // /mianzhen-qingdan/ — 面诊问题清单与面诊摘要单工具页。
-// 晨间诊台的变体：hero 与工具同排（hero 6 | 工具 6），下面是清单指南（7 | 照片 5）、
-// 就诊路径与常见问题（8 | 4）。文案全部来自 content/mianzhen-qingdan.json；
+// hero 通栏在上、面诊摘要单工具通栏在下（工具面板内部桌面端表单在左、摘要单在右，
+// 输入区、生成按钮、结果与打印／导出同屏；手机端上下自然顺序），下面是
+// 清单指南（7 | 照片 5）、就诊路径与常见问题（8 | 4）。文案全部来自 content/mianzhen-qingdan.json；
 // 冻结散文（heroText、步骤正文等）一律经 RichText 渲染，行内 [label](/path/) 链接
 // 输出为真实 <a>，绝不把方括号原文打印成可见文字。
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
@@ -109,7 +110,11 @@ export default function MianzhenQingdanPage({ route, content, config }: NativeRo
       <main id="main">
         <div className="band">
           <div className="container">
-            <div className="band-grid">
+            {/* 就诊准备页桌面布局：hero 通栏在上、工具通栏在下；工具面板内部
+                lg 起表单在左、摘要单在右，打印和导出按钮紧邻结果，1440×900
+                下输入区、生成按钮、结果与两个输出按钮同屏。手机端保持上下
+                自然阅读与操作顺序。 */}
+            <div className="grid gap-6">
               <div className="lead-col">
                 <h1>{content.h1}</h1>
                 <p className="band-lede"><RichText text={content.heroText} /></p>
@@ -121,8 +126,8 @@ export default function MianzhenQingdanPage({ route, content, config }: NativeRo
                   ))}
                 </ul>
               </div>
-              <div className="case-wrap case-wrap case-wrap--wide">
-                <MianzhenSummary brandName={config.brandName} />
+              <div className="case-wrap case-wrap--wide">
+                <MianzhenSummary brandName={config.brandName} layoutWide />
               </div>
             </div>
           </div>
