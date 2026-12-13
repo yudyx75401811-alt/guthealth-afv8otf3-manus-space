@@ -1,15 +1,22 @@
 import type { MetadataRoute } from "next";
 import { absoluteSiteUrl, localePublicPath, normalizeRoutePath, siteConfig } from "../lib/site-config";
+import { loadPageContent } from "../lib/content-loader";
 
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const primary: MetadataRoute.Sitemap = siteConfig.routes.filter((route) => route.index !== false).map((route) => ({
-    url: absoluteSiteUrl(route.path === "/" ? "/" : route.path),
-    // The page's own last content change (written when its words are), never the build time.
-    ...(route.lastModified ? { lastModified: route.lastModified } : {}),
-    changeFrequency: route.path === "/" ? "weekly" : "monthly",
-    priority: route.path === "/" ? 1 : 0.7,
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const primary: MetadataRoute.Sitemap = await Promise.all(siteConfig.routes.filter((route) => route.index !== false).map(async (route): Promise<MetadataRoute.Sitemap[number]> => {
+    // The page's own last content change (written when its words are), never
+    // the build time: prefer the updatedAt the content JSON records, falling
+    // back to the route contract's lastModified.
+    const content = await loadPageContent(route.contentKey ?? route.path, route);
+    const updatedAt = (content as { updatedAt?: string }).updatedAt;
+    return {
+      url: absoluteSiteUrl(route.path === "/" ? "/" : route.path),
+      ...(updatedAt ? { lastModified: updatedAt } : route.lastModified ? { lastModified: route.lastModified } : {}),
+      changeFrequency: route.path === "/" ? "weekly" : "monthly",
+      priority: route.path === "/" ? 1 : 0.7,
+    };
   }));
   // Locale pages ship in the same sitemap under their public /{code}/ paths;
   // a site without locales contributes nothing here.

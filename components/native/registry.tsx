@@ -6,14 +6,20 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import ChangjingZhunbeiPage from "./ChangjingZhunbeiPage";
+import ChangshiPage from "./ChangshiPage";
 import ContactPage from "./ContactPage";
 import GengxinPage from "./GengxinPage";
+import GuakePage from "./GuakePage";
 import HongqiZhengzhuangPage from "./HongqiZhengzhuangPage";
 import LianxiPage from "./LianxiPage";
 import MianzePage from "./MianzePage";
 import MianzhenQingdanPage from "./MianzhenQingdanPage";
 import WeijingZhunbeiPage from "./WeijingZhunbeiPage";
+import WeishiguanFanliuPage from "./WeishiguanFanliuPage";
+import WeiyanPage from "./WeiyanPage";
+import WeiyanZhengzhuangPage from "./WeiyanZhengzhuangPage";
 import YinsiPage from "./YinsiPage";
+import YoumenluoganYangxingPage from "./YoumenluoganYangxingPage";
 import ZhiyeXinxiPage from "./ZhiyeXinxiPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -29,14 +35,20 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/changjing-zhunbei/": ChangjingZhunbeiPage,
+  "/changshi/": ChangshiPage,
   "/contact/": ContactPage,
   "/gengxin/": GengxinPage,
+  "/guake/": GuakePage,
   "/hongqi-zhengzhuang/": HongqiZhengzhuangPage,
   "/lianxi/": LianxiPage,
   "/mianze/": MianzePage,
   "/mianzhen-qingdan/": MianzhenQingdanPage,
   "/weijing-zhunbei/": WeijingZhunbeiPage,
+  "/weishiguan-fanliu/": WeishiguanFanliuPage,
+  "/weiyan/": WeiyanPage,
+  "/weiyan-zhengzhuang/": WeiyanZhengzhuangPage,
   "/yinsi/": YinsiPage,
+  "/youmenluoganjun/": YoumenluoganYangxingPage,
   "/zhiye-xinxi/": ZhiyeXinxiPage,
 };
 
