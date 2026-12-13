@@ -185,90 +185,6 @@
       "lastModified": "2026-11-28"
     },
     {
-      "path": "/changshi/",
-      "contentKey": "changshi",
-      "title": "胃肠健康常识：常见误区与正解汇总",
-      "description": "胃肠健康有哪些常见误区？本页由消化专科医师何亮署名核准，按主题汇总饮食、幽门螺杆菌、胃炎、胃食管反流、胃镜肠镜检查准备与就医时机的常见误区与正解。仅供科普，不构成诊断。",
-      "index": true,
-      "canonical": "/changshi/",
-      "navLabel": "胃肠健康常识",
-      "role": "detail",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/changshi/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "3f8edcbe7e831deb098675b9374f831ddde778faae3dd4e6a636447001598c62",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:3f8edcbe7e831deb098675b9374f831ddde778faae3dd4e6a636447001598c62",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/guake/",
-      "contentKey": "guake",
-      "title": "肠胃不好挂什么科：按症状部位选科室与就医指引",
-      "description": "肠胃不好到底挂什么科？本页由消化专科医师何亮署名核准，按症状部位（胃部不适、肠道问题、肝胆相关、全身症状）讲清该挂哪个科，什么情况直接去急诊，挂号前如何准备，胃镜、肠镜、幽门螺杆菌检测等常见检查对应科室。仅供科普，不构成诊断。",
-      "index": true,
-      "canonical": "/guake/",
-      "navLabel": "挂什么科",
-      "role": "detail",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/guake/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "ea7288927f9f1946a91c6614e2fd3626caa7ce94686b53d2c4d15ea33fc90d30",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:ea7288927f9f1946a91c6614e2fd3626caa7ce94686b53d2c4d15ea33fc90d30",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/weiyan-zhengzhuang/",
-      "contentKey": "weiyan-zhengzhuang",
-      "title": "胃炎症状：常见表现、危险信号与就医检查指引",
-      "description": "怀疑胃炎？本页由消化专科医师何亮署名核准，帮你分清胃炎的常见症状与危险信号：上腹痛、腹胀、恶心、反酸各是什么感受，出现哪些表现要立即就医，医生可能安排胃镜和幽门螺杆菌检测，以及就医前怎么准备。仅供科普，不构成诊断。",
-      "index": true,
-      "canonical": "/weiyan-zhengzhuang/",
-      "navLabel": "胃炎症状",
-      "role": "detail",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/weiyan-zhengzhuang/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "f740b9eaae117832c2ef63961dd69374644f084cb32be5285bbf6dcd62809caf",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:f740b9eaae117832c2ef63961dd69374644f084cb32be5285bbf6dcd62809caf",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
       "path": "/weiyan/",
       "contentKey": "weiyan",
       "title": "胃炎症状识别与就医指引：上腹痛、腹胀、反酸怎么办",
@@ -2325,7 +2241,7 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap"
+    "/fonts/noto-sans-sc.css"
   ],
   "ogImage": "/images/shouye-dengji.png",
   "brandLogo": "/brand/logo.svg",
