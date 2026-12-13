@@ -2325,7 +2325,7 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap"
+    "/fonts/noto-sans-sc.css"
   ],
   "ogImage": "/images/shouye-dengji.png",
   "brandLogo": "/brand/logo.svg",
