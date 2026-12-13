@@ -12,6 +12,11 @@
     display: none !important;
   }
 
+  /* 就诊准备页的双栏面板（表单｜摘要单）：打印时回到单栏，摘要单占满纸面。 */
+  .paneGrid {
+    display: block !important;
+  }
+
   .sheet {
     border: none !important;
     border-radius: 0 !important;
