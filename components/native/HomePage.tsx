@@ -1,11 +1,12 @@
 // The home page: the 晨间诊台 first screen — a full-width dark-teal band with
 // the approved hero copy and the hongqi self-check on its white paper card,
-// then the seven chapters in order (何亮医师与本站能帮你做什么／四个自查与准备工具
-// 入口／常见胃肠问题：症状与检查／就医红旗症状提示／胃镜与肠镜准备要点／常见问题／
-// 执业信息与联系), with the mianzhen and check-prep tools embedded in the
-// conversion flow and one photo from the clinic world where the design calls
-// for it. The paid entry after the tool results is rendered from the site
-// plan contract (lib/site-config.json); no price is written in this file.
+// then the seven science chapters in order (本站定位与免责声明／胃肠健康常见问题
+// 一览／红旗症状自查工具（第一入口）／胃镜/肠镜检查准备工具（第二入口）／规范就医
+// 指引：肠胃不适该挂什么科／关于医师与执业信息公示页指引／常见问题), with the
+// hongqi, mianzhen and check-prep tools embedded in the reading flow and one
+// photo from the clinic world where the design calls for it. The paid entry
+// after the tool results is rendered from the site plan contract
+// (lib/site-config.json); no price is written in this file.
 import { Fragment } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import CheckPrep from "./CheckPrep";
@@ -141,15 +142,18 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               </section>
             );
           }
-          if (section.id === "mianzhen-tool") {
+          if (section.id === "hongqi-tool") {
             return (
-              <section className="section" key={section.id} id={section.id}>
+              <section className="section section--tint" key={section.id} id={section.id}>
                 <div className="container">
                   <div className="read-col">
                     <h2>{section.title}</h2>
                     <p>
                       <RichText text={section.body ?? ""} />
                     </p>
+                  </div>
+                  <div className="mx-auto w-full max-w-3xl">
+                    <HongqiScan />
                   </div>
                   <div className="mx-auto w-full max-w-3xl">
                     <MianzhenSummary brandName={config.brandName} />
