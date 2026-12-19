@@ -20,6 +20,11 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
             <div className="band-grid">
               <div className="lead-col">
                 <h1>{content.h1}</h1>
+                <div className="case-wrap">
+                  <HongqiScan t={t} />
+                </div>
+                <PageUpdated date={content.dateModified} />
+                {/* 快捷链接移到工具下方：首屏只留下标题与自查卡，次要入口不抢首屏 */}
                 <ul className="link-row" aria-label={t.ariaQuickLinks}>
                   {(content.ctas ?? []).map((cta) => (
                     <li key={cta.href}>
@@ -27,10 +32,6 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
                     </li>
                   ))}
                 </ul>
-                <PageUpdated date={content.dateModified} />
-              </div>
-              <div className="case-wrap">
-                <HongqiScan t={t} />
               </div>
             </div>
             <p className="band-lede"><RichText text={content.heroText} /></p>

@@ -131,6 +131,34 @@ if (typeof document !== "undefined") {
   );
 }
 
+function FlagField({
+  item,
+  inputId,
+  onAdjust,
+}: {
+  item: FlagItem;
+  inputId: string;
+  onAdjust: () => void;
+}) {
+  return (
+    <div className={styles.item}>
+      <label className={styles.label} htmlFor={inputId}>
+        {item.label}
+      </label>
+      <select
+        id={inputId}
+        className={styles.select}
+        data-tool-input={item.id}
+        defaultValue={INITIAL_VALUES[item.id]}
+        onChange={onAdjust}
+      >
+        <option value="有">有</option>
+        <option value="没有">没有</option>
+      </select>
+    </div>
+  );
+}
+
 export default function HongqiScan(_props: HongqiScanProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const startedRef = useRef(false);
@@ -205,31 +233,37 @@ export default function HongqiScan(_props: HongqiScanProps) {
     >
       <h2 className={styles.toolTitle}>红旗症状自查</h2>
       <div className={styles.grid}>
-        {FLAG_ITEMS.map((item) => {
-          const inputId = `${baseId}-${item.id}`;
-          return (
-            <div className={styles.item} key={item.id}>
-              <label className={styles.label} htmlFor={inputId}>
-                {item.label}
-              </label>
-              <select
-                id={inputId}
-                className={styles.select}
-                data-tool-input={item.id}
-                defaultValue={INITIAL_VALUES[item.id]}
-                onChange={() => {
-                  // 出结果后每改一项，结论即时重算；首次作答仍由主按钮开始。
-                  adjustedRef.current = true;
-                  if (outcome) runNow();
-                }}
-              >
-                <option value="有">有</option>
-                <option value="没有">没有</option>
-              </select>
-            </div>
-          );
-        })}
+        {FLAG_ITEMS.filter((item) => item.level === "emergency").map((item) => (
+          <FlagField
+            key={item.id}
+            item={item}
+            inputId={`${baseId}-${item.id}`}
+            onAdjust={() => {
+              // 出结果后每改一项，结论即时重算；首次作答仍由主按钮开始。
+              adjustedRef.current = true;
+              if (outcome) runNow();
+            }}
+          />
+        ))}
       </div>
+      {/* 尽快就诊级的三项是次要筛查项，按首屏精简原则收进「更多选项」折层；
+          折层收起时选择值仍在 DOM 里（defaultValue 预填），结论照常从现值现算。 */}
+      <details className={`ss-tool-more ${styles.more}`}>
+        <summary>更多选项</summary>
+        <div className={styles.grid}>
+          {FLAG_ITEMS.filter((item) => item.level === "soon").map((item) => (
+            <FlagField
+              key={item.id}
+              item={item}
+              inputId={`${baseId}-${item.id}`}
+              onAdjust={() => {
+                adjustedRef.current = true;
+                if (outcome) runNow();
+              }}
+            />
+          ))}
+        </div>
+      </details>
       <div className={styles.actions}>
         <button type="button" className="btn btn-primary" data-jtbd-action onClick={runNow}>
           查看就医结论

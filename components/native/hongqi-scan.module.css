@@ -125,3 +125,17 @@
   line-height: 1.6;
   color: var(--text);
 }
+
+/* 「更多选项」折层：次要筛查项收在这里（折层样式取共享布局组件的 ss-tool-more） */
+.more {
+  margin: 12px 0 0;
+}
+
+.more > summary {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.more[open] {
+  margin-bottom: 4px;
+}
