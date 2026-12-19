@@ -235,7 +235,7 @@ export default function HongqiScan(_props: HongqiScanProps) {
           查看就医结论
         </button>
         <p className={styles.privacy}>
-          六项对照只在当前页面的内存里计算，不写入存储、不上传服务器；刷新页面即清空。
+          对照只在本地内存计算，不上传，刷新即清空。
         </p>
       </div>
       <div className={styles.result} data-tool-output aria-live="polite">

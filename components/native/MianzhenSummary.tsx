@@ -465,7 +465,7 @@ export default function MianzhenSummary({
             填入示例并生成
           </button>
           <p data-shipsite-example-credit className="text-xs leading-relaxed text-muted">
-            示例为本站编写并按 CC0（公有领域，可自由使用与改编）释出的虚构典型病例（慢性胃炎复诊），仅演示工具用法；记录真实症状时请逐项替换为你自己的情况。
+            示例为虚构典型病例（CC0 释出，非真实病历），仅演示工具用法。
           </p>
         </div>
       </div>

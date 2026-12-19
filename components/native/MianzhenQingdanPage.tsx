@@ -117,7 +117,6 @@ export default function MianzhenQingdanPage({ route, content, config }: NativeRo
             <div className="grid gap-6">
               <div className="lead-col">
                 <h1>{content.h1}</h1>
-                <p className="band-lede"><RichText text={content.heroText} /></p>
                 <ul className="link-row" aria-label={t.ariaQuickLinks}>
                   {(content.ctas ?? []).map((cta) => (
                     <li key={cta.href}>
@@ -129,6 +128,7 @@ export default function MianzhenQingdanPage({ route, content, config }: NativeRo
               <div className="case-wrap case-wrap--wide">
                 <MianzhenSummary brandName={config.brandName} layoutWide />
               </div>
+              <p className="band-lede"><RichText text={content.heroText} /></p>
             </div>
           </div>
         </div>

@@ -86,6 +86,12 @@
       "id": "sources",
       "title": "参考来源与更新日期",
       "body": "本页六条自查条目按公开的患者科普与急症描述整理：[MedlinePlus：Vomiting blood（2026-11-28 读取）](https://medlineplus.gov/ency/article/003118.htm)、[MedlinePlus：Bloody or tarry stools（2026-11-28 读取）](https://medlineplus.gov/ency/article/003130.htm)、[NHS：Vomiting blood（2026-11-28 读取）](https://www.nhs.uk/conditions/vomiting-blood/)。本页最近更新：2026-11-28。"
+    },
+    {
+      "id": "closing",
+      "title": "",
+      "body": "自查只是就医节奏参考，最终判断以面诊医生为准；症状有变化时，回到上方工具重新逐项对照，当场得到三级就医结论。",
+      "cta": { "label": "查看就医结论", "href": "#tool" }
     }
   ],
   "faq": [
