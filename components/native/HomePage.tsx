@@ -12,6 +12,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import CheckPrep from "./CheckPrep";
 import HongqiScan from "./HongqiScan";
 import MianzhenSummary from "./MianzhenSummary";
+import PageUpdated from "./PageUpdated";
 import { RichText } from "../../lib/rich-text";
 import { formatPrice, uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
@@ -89,6 +90,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <div className="band-grid">
               <div className="lead-col">
                 <h1>{content.h1}</h1>
+                <PageUpdated date={content.dateModified} />
                 <div className="case-wrap" id="tool">
                   <HongqiScan />
                 </div>
