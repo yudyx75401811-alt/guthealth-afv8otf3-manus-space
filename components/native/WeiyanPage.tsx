@@ -26,7 +26,7 @@ export default function WeiyanPage({ route, content, config }: NativeRouteProps)
             <div className="band-grid">
               <div className="lead-col">
                 <h1>{content.h1}</h1>
-                <p className="mt-2 text-sm text-muted">先对照危险信号，再用下方三个本机工具自查并整理就诊材料；工具结论不构成诊断。</p>
+                <p className="mt-2 text-sm text-muted">先对照「红旗症状自查」分级，再用下方本机工具生成胃炎面诊摘要单与检查清单；工具结论不构成诊断。</p>
                 <p className="band-lede"><RichText text={content.heroText} /></p>
                 <ul className="link-row" aria-label={t.ariaQuickLinks}>
                   {(content.ctas ?? []).map((cta) => (
