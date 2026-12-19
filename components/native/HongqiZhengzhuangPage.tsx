@@ -5,6 +5,7 @@ import HongqiScan from "./HongqiScan";
 import { RichText } from "../../lib/rich-text";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import PageUpdated from "./PageUpdated";
 
 export default function HongqiZhengzhuangPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -19,7 +20,6 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
             <div className="band-grid">
               <div className="lead-col">
                 <h1>{content.h1}</h1>
-                <p className="band-lede"><RichText text={content.heroText} /></p>
                 <ul className="link-row" aria-label={t.ariaQuickLinks}>
                   {(content.ctas ?? []).map((cta) => (
                     <li key={cta.href}>
@@ -27,11 +27,13 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
                     </li>
                   ))}
                 </ul>
+                <PageUpdated date={content.dateModified} />
               </div>
               <div className="case-wrap">
                 <HongqiScan t={t} />
               </div>
             </div>
+            <p className="band-lede"><RichText text={content.heroText} /></p>
           </div>
         </div>
 
@@ -107,6 +109,18 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
                       ))}
                     </div>
                   </div>
+                </div>
+              </section>
+            );
+          }
+          if (section.id === "closing") {
+            return (
+              <section className="section" id={section.id} key={section.id}>
+                <div className="container prose closing">
+                  <p><RichText text={section.body ?? ""} /></p>
+                  <a className="btn btn-primary" href={section.cta?.href ?? "#tool"}>
+                    {section.cta?.label ?? "查看就医结论"}
+                  </a>
                 </div>
               </section>
             );
