@@ -538,12 +538,12 @@ export default function MianzhenSummary({
       </p>
 
       {modal !== null && modalCopy ? (
-        <div className="absolute inset-0 z-50 flex items-center justify-center overflow-y-auto rounded-panel bg-background/90 p-4">
+        <div className="pointer-events-none absolute inset-0 z-50 flex items-center justify-center overflow-y-auto rounded-panel bg-background/90 p-4">
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="mz-modal-title"
-            className="w-full max-w-md rounded-panel border border-line bg-surface p-6"
+            className="pointer-events-auto w-full max-w-md rounded-panel border border-line bg-surface p-6"
           >
             <p id="mz-modal-title" className="text-lg font-bold">
               {modalCopy.title}
