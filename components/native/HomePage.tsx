@@ -89,6 +89,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <div className="band-grid">
               <div className="lead-col">
                 <h1>{content.h1}</h1>
+                <p className="case-note">不知道眼前的症状要不要紧？先用下方红旗自查工具逐项对照判断轻重，再按下方三步路径与示例安排就医。</p>
                 <div className="case-wrap" id="tool">
                   <HongqiScan />
                 </div>
