@@ -510,32 +510,6 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/weiyan-zhengzhuang/",
-      "contentKey": "weiyan-zhengzhuang",
-      "title": "胃炎症状：常见表现、危险信号与就医检查指引",
-      "description": "怀疑胃炎？本页由消化专科医师何亮署名核准，帮你分清胃炎的常见症状与危险信号：上腹痛、腹胀、恶心、反酸各是什么感受，出现哪些表现要立即就医，医生可能安排胃镜和幽门螺杆菌检测，以及就医前怎么准备。仅供科普，不构成诊断。",
-      "index": true,
-      "canonical": "/weiyan-zhengzhuang/",
-      "navLabel": "胃炎症状",
-      "role": "detail",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/weiyan-zhengzhuang/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
     }
   ],
   "nav": [
@@ -2411,10 +2385,6 @@
         {
           "label": "挂什么科",
           "href": "/guake/"
-        },
-        {
-          "label": "胃炎症状",
-          "href": "/weiyan-zhengzhuang/"
         },
         {
           "label": "胃炎",

@@ -334,6 +334,16 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const pathname = new URL(request.url).pathname;
+    // /weiyan-zhengzhuang was merged into /weiyan and the old page deleted
+    // from the static export. The export is static, so this worker is the
+    // redirect surface: the old path, with or without its trailing slash,
+    // answers 301 to /weiyan/ before the asset fallback can answer 404.
+    if (pathname === "/weiyan-zhengzhuang" || pathname === "/weiyan-zhengzhuang/") {
+      return new Response(null, {
+        status: 301,
+        headers: { Location: "/weiyan/", "Cache-Control": "public, max-age=3600" },
+      });
+    }
     if (pathname === "/api/_site/contact") {
       return handleContactRoute(request, env);
     }
