@@ -89,10 +89,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <div className="band-grid">
               <div className="lead-col">
                 <h1>{content.h1}</h1>
-                <p className="band-lede"><RichText text={content.heroText} /></p>
-                <div className="case-wrap">
+                <div className="case-wrap" id="tool">
                   <HongqiScan />
                 </div>
+                <p className="band-lede"><RichText text={content.heroText} /></p>
                 <p className="case-note">{t.disclaimerShort}</p>
                 <ul className="link-row" aria-label={t.ariaQuickLinks}>
                   {ctas.map((cta) => (
@@ -152,12 +152,49 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                       <RichText text={section.body ?? ""} />
                     </p>
                   </div>
-                  <div className="mx-auto w-full max-w-3xl">
-                    <HongqiScan />
+                </div>
+              </section>
+            );
+          }
+          if (section.id === "mianzhen-prep") {
+            return (
+              <section className="section section--tint" key={section.id} id={section.id}>
+                <div className="container">
+                  <div className="read-col">
+                    <h2>{section.title}</h2>
+                    <p>
+                      <RichText text={section.body ?? ""} />
+                    </p>
+                    {section.items ? (
+                      <div className="cards">
+                        {section.items.map((item) => (
+                          <div className="card" key={item.title}>
+                            <h3>{item.title}</h3>
+                            <p>
+                              <RichText text={item.body} />
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
                   <div className="mx-auto w-full max-w-3xl">
                     <MianzhenSummary brandName={config.brandName} />
                   </div>
+                </div>
+              </section>
+            );
+          }
+          if (section.id === "closing") {
+            return (
+              <section className="section section--tint" key={section.id} id={section.id}>
+                <div className="container prose closing">
+                  <p>
+                    <RichText text={section.body ?? ""} />
+                  </p>
+                  <a className="btn btn-primary" href={section.cta?.href ?? "#tool"}>
+                    {section.cta?.label ?? "查看就医结论"}
+                  </a>
                 </div>
               </section>
             );
