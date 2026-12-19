@@ -41,14 +41,17 @@ const RECORD_KEY = "mianzhen-summary:record";
 const ACK_KEY = "mianzhen-summary:privacy-ack";
 
 type SheetField = { id: string; label: string; value: string };
-type ModalKind = "save" | "export-print" | "export-image" | "clear";
+type ModalKind = "export-print" | "export-image" | "clear";
 type ToolState = "idle" | "working" | "success" | "error";
 
+// 首次写入本地存储前的明文提示：在工具面板内就地弹出（不遮罩工具本身），
+// 输入、生成、结果与打印／导出按钮在它显示时都保持可用；确认后才写入。
+const SAVE_PROMPT_COPY = {
+  title: "保存前的明文提示",
+  body: "摘要单内容只保存在这台设备的浏览器本地存储里，不上传到任何服务器；本站没有账号系统，其他设备看不到这份记录。确认后才会写入，之后你随时可以一键彻底清空本机记录。",
+};
+
 const MODAL_COPY: Record<ModalKind, { title: string; body: string }> = {
-  save: {
-    title: "保存前的明文提示",
-    body: "摘要单内容只保存在这台设备的浏览器本地存储里，不上传到任何服务器；本站没有账号系统，其他设备看不到这份记录。确认后才会写入，之后你随时可以一键彻底清空本机记录。",
-  },
   "export-print": {
     title: "打印前的明文提示",
     body: "打印会把摘要单内容带出浏览器，落在纸面上；离开浏览器之后，本站无法控制它的去向。请在合适的环境再继续。",
@@ -162,6 +165,7 @@ export default function MianzhenSummary({
   const [fields, setFields] = useState<SheetField[] | null>(null);
   const [generatedAt, setGeneratedAt] = useState("");
   const [modal, setModal] = useState<ModalKind | null>(null);
+  const [savePrompt, setSavePrompt] = useState(false);
   const [pngUrl, setPngUrl] = useState<string | null>(null);
   const [savedNote, setSavedNote] = useState("");
   const [storageOk, setStorageOk] = useState(true);
@@ -293,9 +297,11 @@ export default function MianzhenSummary({
       return;
     }
     if (!privacyAckRef.current) {
-      // 先在本机生成结果；写入本地存储之前弹明文提示，确认后才保存。
+      // 先在本机生成结果；首次写入本地存储之前，在工具面板内就地弹出明文
+      // 提示，确认后才写入。提示不遮罩工具：生成按钮、结果与打印／导出在
+      // 它显示时都保持可用，访客随时可以「不保存，仅本次查看」继续操作。
       generate(values);
-      setModal("save");
+      setSavePrompt(true);
       return;
     }
     generate(values);
@@ -310,12 +316,12 @@ export default function MianzhenSummary({
       setStorageOk(false);
     }
     persistRecord(values);
-    setModal(null);
+    setSavePrompt(false);
   };
 
   const skipSave = () => {
     setSavedNote("本次未保存：内容只显示在页面上，关闭页面后不会留存。");
-    setModal(null);
+    setSavePrompt(false);
   };
 
   // 导出图片：在本机画布上生成 PNG，转成 Blob 后用一次程序化 <a download>
@@ -344,17 +350,6 @@ export default function MianzhenSummary({
   };
 
   const openPrint = () => {
-    // 首存隐私弹窗还开着时按「打印摘要单」：这一按就是「不保存，仅本次
-    // 查看」的确认——明文提示已经显示、访客选择继续，因此不写入本机
-    // 存储，并立即打开打印（弹窗不得挡死打印）。
-    if (modal === "save") {
-      setModal(null);
-      setSavedNote("本次未保存到本机存储；已按「不保存，仅本次查看」直接打开打印。");
-      track("export", { format: "print" });
-      sendJob("download");
-      window.print();
-      return;
-    }
     setModal("export-print");
   };
 
@@ -367,15 +362,6 @@ export default function MianzhenSummary({
 
   const openExportImage = () => {
     if (!fields) return;
-    // 首存隐私弹窗还开着时按「导出图片」：这一按就是「不保存，仅本次
-    // 查看」的确认——明文提示已经显示、访客选择继续，因此不写入本机
-    // 存储，并立即真正触发图片下载（弹窗不得挡死导出）。
-    if (modal === "save") {
-      setModal(null);
-      setSavedNote("本次未保存到本机存储；已按「不保存，仅本次查看」直接导出图片。");
-      exportImageNow();
-      return;
-    }
     setPngUrl(renderSummaryPng(fields, generatedAt, brandName));
     setModal("export-image");
   };
@@ -403,6 +389,7 @@ export default function MianzhenSummary({
     setState("idle");
     setSavedNote("已清空本机保存的面诊摘要单记录。");
     setModal(null);
+    setSavePrompt(false);
   };
 
   const modalCopy = modal ? MODAL_COPY[modal] : null;
@@ -513,11 +500,7 @@ export default function MianzhenSummary({
               <button
                 type="button"
                 onClick={openPrint}
-                className={
-                  modal === "save"
-                    ? "rounded-control border border-line bg-surface px-4 py-3 text-sm font-bold text-foreground"
-                    : "btn btn-primary"
-                }
+                className="btn btn-primary"
               >
                 打印摘要单
               </button>
@@ -537,6 +520,28 @@ export default function MianzhenSummary({
         隐私说明：摘要单内容只写入这台设备的浏览器本地存储，不上传服务器；首次保存与每次打印、导出前都会弹出明文提示，也可以随时一键彻底清空本机记录。
       </p>
 
+      {savePrompt ? (
+        <div
+          role="status"
+          className={`${styles.noPrint} mt-4 rounded-panel border border-accent-line bg-surface p-4${layoutWide ? " lg:col-span-2" : ""}`}
+        >
+          <p className="font-bold">{SAVE_PROMPT_COPY.title}</p>
+          <p className="mt-2 text-sm leading-relaxed">{SAVE_PROMPT_COPY.body}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button type="button" onClick={confirmSave} className="btn btn-primary">
+              保存到本机并生成
+            </button>
+            <button
+              type="button"
+              onClick={skipSave}
+              className="rounded-control border border-line px-4 py-3 text-sm font-bold text-foreground"
+            >
+              不保存，仅本次查看
+            </button>
+          </div>
+        </div>
+      ) : null}
+
       {modal !== null && modalCopy ? (
         <div className="absolute inset-0 z-50 flex items-center justify-center overflow-y-auto rounded-panel bg-background/90 p-4">
           <div
@@ -550,20 +555,6 @@ export default function MianzhenSummary({
             </p>
             <p className="mt-2 text-sm leading-relaxed">{modalCopy.body}</p>
             <div className="mt-5 flex flex-wrap gap-3">
-              {modal === "save" ? (
-                <>
-                  <button type="button" onClick={confirmSave} className="btn btn-primary">
-                    保存到本机并生成
-                  </button>
-                  <button
-                    type="button"
-                    onClick={skipSave}
-                    className="rounded-control border border-line px-4 py-3 text-sm font-bold text-foreground"
-                  >
-                    不保存，仅本次查看
-                  </button>
-                </>
-              ) : null}
               {modal === "export-print" ? (
                 <>
                   <button type="button" onClick={doPrint} className="btn btn-primary">
