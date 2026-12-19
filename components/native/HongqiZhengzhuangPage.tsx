@@ -5,6 +5,7 @@ import HongqiScan from "./HongqiScan";
 import { RichText } from "../../lib/rich-text";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import PageUpdated from "./PageUpdated";
 
 export default function HongqiZhengzhuangPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -27,6 +28,7 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
                     </li>
                   ))}
                 </ul>
+                <PageUpdated date={content.dateModified} />
               </div>
               <div className="case-wrap">
                 <HongqiScan t={t} />
