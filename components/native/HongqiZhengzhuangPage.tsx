@@ -1,5 +1,7 @@
-// /hongqi-zhengzhuang/ — 红旗症状自查页：晨间诊台带里的自查卡 + 五条红旗条目释义
-// + 三级结论去向卡（每张顶上一段迷你刻度带，只填落点那格）+ 右侧常见问题列。
+// /hongqi-zhengzhuang/ — 红旗症状自查页：晨间诊台带里的自查卡（H1 之后只保留
+// 一句短提示，快捷链接与导语移到卡下方）+ 六条红旗条目释义 + 三级结论去向卡
+// + 专名小节（红旗自查问答、本页参考来源与更新日期、表现对照、黑便辨析等），
+// 全部小节按 content JSON 的记录顺序渲染。
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import HongqiScan from "./HongqiScan";
 import { RichText } from "../../lib/rich-text";
@@ -20,19 +22,22 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
             <div className="band-grid">
               <div className="lead-col">
                 <h1>{content.h1}</h1>
-                <ul className="link-row" aria-label={t.ariaQuickLinks}>
-                  {(content.ctas ?? []).map((cta) => (
-                    <li key={cta.href}>
-                      <a className="link-quiet" href={cta.href}>{cta.label}</a>
-                    </li>
-                  ))}
-                </ul>
+                <p className="band-lede">
+                  浏览器本地红旗症状自查：在下方逐项勾选六条警示条目，即时得出三级就医结论，不上传任何信息。
+                </p>
                 <PageUpdated date={content.dateModified} />
               </div>
               <div className="case-wrap">
                 <HongqiScan t={t} />
               </div>
             </div>
+            <ul className="link-row" aria-label={t.ariaQuickLinks}>
+              {(content.ctas ?? []).map((cta) => (
+                <li key={cta.href}>
+                  <a className="link-quiet" href={cta.href}>{cta.label}</a>
+                </li>
+              ))}
+            </ul>
             <p className="band-lede"><RichText text={content.heroText} /></p>
           </div>
         </div>
@@ -77,8 +82,8 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
           if (section.id === "care-path") {
             return (
               <section className="section" id={section.id} key={section.id}>
-                <div className="container two-col two-col--wide">
-                  <div className="prose">
+                <div className="container">
+                  <div className="read-col">
                     <h2>{section.title}</h2>
                     <p><RichText text={section.body ?? ""} /></p>
                     <div className="steps">
@@ -98,17 +103,6 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
                       })}
                     </div>
                   </div>
-                  <div className="prose">
-                    <h2>{t.faqTitle}</h2>
-                    <div className="faq-list">
-                      {faq.map((item) => (
-                        <div className="faq-item" key={item.question}>
-                          <h3>{item.question}</h3>
-                          <p><RichText text={item.answer} /></p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
                 </div>
               </section>
             );
@@ -125,12 +119,42 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
               </section>
             );
           }
+          if (section.id === "faq") {
+            return (
+              <section className="section" id={section.id} key={section.id}>
+                <div className="container">
+                  <div className="read-col">
+                    <h2>{section.title}</h2>
+                    <p><RichText text={section.body ?? ""} /></p>
+                    <div className="faq-list">
+                      {faq.map((item) => (
+                        <div className="faq-item" key={item.question}>
+                          <h3>{item.question}</h3>
+                          <p><RichText text={item.answer} /></p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            );
+          }
           return (
             <section className="section" id={section.id} key={section.id}>
               <div className="container">
                 <div className="read-col">
                   <h2>{section.title}</h2>
                   <p><RichText text={section.body ?? ""} /></p>
+                  {(section.items ?? []).length > 0 && (
+                    <div className="stack">
+                      {(section.items ?? []).map((item) => (
+                        <div className="stack-item" key={item.title}>
+                          <h3>{item.title}</h3>
+                          <p><RichText text={item.body} /></p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             </section>
