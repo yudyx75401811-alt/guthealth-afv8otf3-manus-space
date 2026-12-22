@@ -2,7 +2,7 @@
 
 ## 一、今日改动：二环补词条与互链
 
-收录已到 2 页但点击仍为 0，二环待补词条是当前最大的真实缺口。今天新建直答型词条页「胃镜检查前禁食禁水时间」（/changshi/jinshijinshui/），与既有胃镜检查前准备页互补不重名：准备页讲总览与分日清单，词条页直答「检查前几小时禁食、能不能喝水」这类具体问题，并给就医提醒。内容与路由注册走既有 content JSON + native registry 体系。
+收录已到 2 页但点击仍为 0，二环待补词条是当前最大的真实缺口。今天新建直答型词条页「胃镜检查前禁食禁水时间」（/changshi/jinshijinshui/），与既有胃镜检查前准备页互补不重名：准备页讲总览与分日清单，词条页直答「检查前几小时禁食、能不能喝水」这类具体问题，并给就医提醒。内容与路由注册走既有体系：正文来自 content/changshi-jinshi.json，组件经 components/native/registry.tsx 注册，路由契约登记在 lib/site-config.json 的 routes 数组（/changshi/jinshijinshui/，canonical 指向同路径），generateStaticParams 与 resolveRoute 由此产出并解析该页，站点地图与 llms 清单随常规 routes 自动收录。
 
 互链三处已补齐，指向 /changshi/jinshijinshui/：
 
