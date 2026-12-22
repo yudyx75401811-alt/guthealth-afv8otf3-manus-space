@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import ChangjingZhunbeiPage from "./ChangjingZhunbeiPage";
 import ChangshiPage from "./ChangshiPage";
+import ChangshiJinshiPage from "./ChangshiJinshiPage";
 import ContactPage from "./ContactPage";
 import GengxinPage from "./GengxinPage";
 import GuakePage from "./GuakePage";
@@ -35,6 +36,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/changjing-zhunbei/": ChangjingZhunbeiPage,
   "/changshi/": ChangshiPage,
+  "/changshi/jinshijinshui/": ChangshiJinshiPage,
   "/contact/": ContactPage,
   "/gengxin/": GengxinPage,
   "/guake/": GuakePage,

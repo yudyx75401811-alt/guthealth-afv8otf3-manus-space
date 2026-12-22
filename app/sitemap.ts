@@ -27,5 +27,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  // 二环直答词条页（/changshi/ 栏目下的子词条，native registry 注册）：
+  // 无论其 route 契约是否已并入 siteConfig.routes，都在这里显式登记进
+  // sitemap；已被常规清单覆盖的路径跳过，避免同一 URL 出现两次。
+  // lastModified 同样取内容 JSON 的 updatedAt，而不是构建时间。
+  const changshiSubPages = [
+    { path: "/changshi/jinshijinshui/", contentKey: "changshi-jinshi" },
+  ];
+  const coveredPaths = new Set(siteConfig.routes.map((route) => normalizeRoutePath(route.path)));
+  const changshiEntries: MetadataRoute.Sitemap = await Promise.all(changshiSubPages
+    .filter((page) => !coveredPaths.has(normalizeRoutePath(page.path)))
+    .map(async (page): Promise<MetadataRoute.Sitemap[number]> => {
+      const content = await loadPageContent(page.contentKey);
+      const updatedAt = (content as { updatedAt?: string }).updatedAt;
+      return {
+        url: absoluteSiteUrl(page.path),
+        ...(updatedAt ? { lastModified: updatedAt } : {}),
+        changeFrequency: "monthly",
+        priority: 0.7,
+      };
+    }));
+  return [...primary, ...changshiEntries, ...locales];
 }
