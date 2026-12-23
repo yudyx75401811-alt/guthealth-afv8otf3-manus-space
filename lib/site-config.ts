@@ -226,15 +226,15 @@ export function findRoute(path: string): Route | undefined {
   return siteConfig.routes.find((route) => normalizeRoutePath(route.path) === target);
 }
 
+// The one origin every generated URL names: the contract's apex domain, with
+// no build-time override. Canonical tags, the sitemap, hreflang alternates,
+// og:url and the JSON-LD ids must all spell exactly this host — the home page
+// was excluded as "Duplicate, Google chose different canonical than user"
+// while two spellings of the site resolved (2026-12) — and an environment
+// override could put a www or a preview host back into published tags.
+// Preview builds are noindex either way (isPreviewDeployment), so their tags
+// name production too.
 export function siteOrigin(): string {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (configured) {
-    try {
-      return new URL(configured).origin;
-    } catch {
-      // Fall through to the contract domain when the build-time override is invalid.
-    }
-  }
   return `https://${siteConfig.domain}`;
 }
 
