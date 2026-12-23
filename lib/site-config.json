@@ -458,58 +458,6 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/changshi/",
-      "contentKey": "changshi",
-      "title": "胃肠健康常识：常见误区与正解汇总",
-      "description": "胃肠健康有哪些常见误区？本页由消化专科医师何亮署名核准，按主题汇总饮食、幽门螺杆菌、胃炎、胃食管反流、胃镜肠镜检查准备与就医时机的常见误区与正解。仅供科普，不构成诊断。",
-      "index": true,
-      "canonical": "/changshi/",
-      "navLabel": "胃肠健康常识",
-      "role": "detail",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/changshi/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/guake/",
-      "contentKey": "guake",
-      "title": "肠胃不好挂什么科：按症状部位选科室与就医指引",
-      "description": "肠胃不好到底挂什么科？本页由消化专科医师何亮署名核准，按症状部位（胃部不适、肠道问题、肝胆相关、全身症状）讲清该挂哪个科，什么情况直接去急诊，挂号前如何准备，胃镜、肠镜、幽门螺杆菌检测等常见检查对应科室。仅供科普，不构成诊断。",
-      "index": true,
-      "canonical": "/guake/",
-      "navLabel": "肠胃不好挂什么科",
-      "role": "detail",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/guake/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
     }
   ],
   "nav": [
