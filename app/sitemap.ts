@@ -11,11 +11,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // back to the route contract's lastModified.
     const content = await loadPageContent(route.contentKey ?? route.path, route);
     const updatedAt = (content as { updatedAt?: string }).updatedAt;
+    // One URL spelling for the whole sitemap: the apex origin siteOrigin()
+    // pins, and a trailing slash on every path (home included), matching the
+    // canonical tags and the serving redirects — a slashless spelling here
+    // would hand crawlers a second, redirecting form of every address.
+    const path = normalizeRoutePath(route.path);
     return {
-      url: absoluteSiteUrl(route.path === "/" ? "/" : route.path),
+      url: absoluteSiteUrl(path === "/" ? "/" : `${path}/`),
       ...(updatedAt ? { lastModified: updatedAt } : route.lastModified ? { lastModified: route.lastModified } : {}),
-      changeFrequency: route.path === "/" ? "weekly" : "monthly",
-      priority: route.path === "/" ? 1 : 0.7,
+      changeFrequency: path === "/" ? "weekly" : "monthly",
+      priority: path === "/" ? 1 : 0.7,
     };
   }));
   // Locale pages ship in the same sitemap under their public /{code}/ paths;
