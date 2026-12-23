@@ -320,6 +320,27 @@ export function domainRedirectFor(requestUrl, siteUrl) {
   return url.toString();
 }
 
+// The one host every generated URL names (lib/site-config.json "domain", the
+// same origin siteOrigin() pins): the production Worker binds it and its www
+// name as two custom domains (wrangler.toml routes), so both resolve. Serving
+// content on both is how the home page was excluded as "Duplicate, Google
+// chose different canonical than user" — two live spellings let the crawler
+// prefer the www one (2026-12). The www name therefore never serves: it moves
+// to the apex with a permanent redirect carrying the same path and query
+// (GET/HEAD 301, other methods 308 so a POST keeps its body).
+const SITE_APEX_HOST = "weichangbaoweizhang.com";
+
+export function wwwRedirectFor(requestUrl, siteDomain) {
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  if (url.hostname.toLowerCase() !== `www.${siteDomain}`) return null;
+  url.protocol = "https:";
+  url.hostname = siteDomain;
+  url.port = "";
+  url.hash = "";
+  return url.toString();
+}
+
 export default {
   async fetch(request, env) {
     // Production only: the workers.dev host redirects to the site's own
@@ -331,9 +352,27 @@ export default {
       const siteUrl = domainRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL);
       if (siteUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: siteUrl } });
     }
+    // Also production only: the site's own www name never serves, it moves to
+    // the apex origin the canonical tags name (wwwRedirectFor above), so
+    // exactly one spelling of the site answers 200. The preview never
+    // redirects.
+    if (env.SHIPSITE_ENVIRONMENT === "production") {
+      const apexUrl = wwwRedirectFor(request.url, SITE_APEX_HOST);
+      if (apexUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: apexUrl, "Cache-Control": "public, max-age=3600" } });
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const pathname = new URL(request.url).pathname;
+    // /weiyan-zhengzhuang was merged into /weiyan and the old page deleted
+    // from the static export. The export is static, so this worker is the
+    // redirect surface: the old path, with or without its trailing slash,
+    // answers 301 to /weiyan/ before the asset fallback can answer 404.
+    if (pathname === "/weiyan-zhengzhuang" || pathname === "/weiyan-zhengzhuang/") {
+      return new Response(null, {
+        status: 301,
+        headers: { Location: "/weiyan/", "Cache-Control": "public, max-age=3600" },
+      });
+    }
     if (pathname === "/api/_site/contact") {
       return handleContactRoute(request, env);
     }

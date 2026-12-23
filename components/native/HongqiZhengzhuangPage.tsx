@@ -20,6 +20,9 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
             <div className="band-grid">
               <div className="lead-col">
                 <h1>{content.h1}</h1>
+                <p className="band-lede">
+                  先用下方工具逐项勾选自查，三级就医结论会显示在工具下方；再按本文逐条对照，并带走面诊摘要单与检查清单。
+                </p>
                 <ul className="link-row" aria-label={t.ariaQuickLinks}>
                   {(content.ctas ?? []).map((cta) => (
                     <li key={cta.href}>

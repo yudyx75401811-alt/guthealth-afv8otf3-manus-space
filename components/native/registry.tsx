@@ -5,6 +5,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
+import ChangjingYinshiPage from "./ChangjingYinshiPage";
 import ChangjingZhunbeiPage from "./ChangjingZhunbeiPage";
 import ChangshiPage from "./ChangshiPage";
 import ContactPage from "./ContactPage";
@@ -17,7 +18,6 @@ import MianzhenQingdanPage from "./MianzhenQingdanPage";
 import WeijingZhunbeiPage from "./WeijingZhunbeiPage";
 import WeishiguanFanliuPage from "./WeishiguanFanliuPage";
 import WeiyanPage from "./WeiyanPage";
-import WeiyanZhengzhuangPage from "./WeiyanZhengzhuangPage";
 import YinsiPage from "./YinsiPage";
 import YoumenluoganYangxingPage from "./YoumenluoganYangxingPage";
 import ZhiyeXinxiPage from "./ZhiyeXinxiPage";
@@ -34,6 +34,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/changjing-yinshi/": ChangjingYinshiPage,
   "/changjing-zhunbei/": ChangjingZhunbeiPage,
   "/changshi/": ChangshiPage,
   "/contact/": ContactPage,
@@ -46,7 +47,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/weijing-zhunbei/": WeijingZhunbeiPage,
   "/weishiguan-fanliu/": WeishiguanFanliuPage,
   "/weiyan/": WeiyanPage,
-  "/weiyan-zhengzhuang/": WeiyanZhengzhuangPage,
   "/yinsi/": YinsiPage,
   "/youmenluoganjun/": YoumenluoganYangxingPage,
   "/zhiye-xinxi/": ZhiyeXinxiPage,

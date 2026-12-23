@@ -157,6 +157,21 @@
       "lastModified": "2026-11-28"
     },
     {
+      "path": "/changjing-yinshi/",
+      "contentKey": "changjing-yinshi",
+      "title": "肠镜检查后饮食：检查后逐日饮食恢复安排",
+      "description": "肠镜检查后多久能吃饭？普通肠镜清醒无不适后当天即可从温水、清淡少渣食物逐步恢复；无痛麻醉约2小时后试水进食；活检或息肉切除后以医生交代为准。含逐日饮食时间线。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/changjing-yinshi/",
+      "navLabel": "肠镜检查后饮食",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changjing-yinshi/",
+      "publicExposure": true,
+      "lastModified": "2026-12-23"
+    },
+    {
       "path": "/youmenluoganjun/",
       "contentKey": "youmenluoganjun",
       "title": "幽门螺杆菌阳性怎么办：确认感染、根除治疗与复查科普",
@@ -239,6 +254,58 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/changshi/",
+      "contentKey": "changshi",
+      "title": "胃肠健康常识：常见误区与正解汇总",
+      "description": "胃肠健康有哪些常见误区？本页由消化专科医师何亮署名核准，按主题汇总饮食、幽门螺杆菌、胃炎、胃食管反流、胃镜肠镜检查准备与就医时机的常见误区与正解。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/changshi/",
+      "navLabel": "胃肠健康常识",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/guake/",
+      "contentKey": "guake",
+      "title": "肠胃不好挂什么科：按症状部位选科室与就医指引",
+      "description": "肠胃不好到底挂什么科？本页由消化专科医师何亮署名核准，按症状部位（胃部不适、肠道问题、肝胆相关、全身症状）讲清该挂哪个科，什么情况直接去急诊，挂号前如何准备，胃镜、肠镜、幽门螺杆菌检测等常见检查对应科室。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/guake/",
+      "navLabel": "肠胃不好挂什么科",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/guake/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/lianxi/",
@@ -406,84 +473,6 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/changshi/",
-      "contentKey": "changshi",
-      "title": "胃肠健康常识：常见误区与正解汇总",
-      "description": "胃肠健康有哪些常见误区？本页由消化专科医师何亮署名核准，按主题汇总饮食、幽门螺杆菌、胃炎、胃食管反流、胃镜肠镜检查准备与就医时机的常见误区与正解。仅供科普，不构成诊断。",
-      "index": true,
-      "canonical": "/changshi/",
-      "navLabel": "胃肠健康常识",
-      "role": "detail",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/changshi/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/guake/",
-      "contentKey": "guake",
-      "title": "肠胃不好挂什么科：按症状部位选科室与就医指引",
-      "description": "肠胃不好到底挂什么科？本页由消化专科医师何亮署名核准，按症状部位（胃部不适、肠道问题、肝胆相关、全身症状）讲清该挂哪个科，什么情况直接去急诊，挂号前如何准备，胃镜、肠镜、幽门螺杆菌检测等常见检查对应科室。仅供科普，不构成诊断。",
-      "index": true,
-      "canonical": "/guake/",
-      "navLabel": "肠胃不好挂什么科",
-      "role": "detail",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/guake/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/weiyan-zhengzhuang/",
-      "contentKey": "weiyan-zhengzhuang",
-      "title": "胃炎症状：常见表现、危险信号与就医检查指引",
-      "description": "怀疑胃炎？本页由消化专科医师何亮署名核准，帮你分清胃炎的常见症状与危险信号：上腹痛、腹胀、恶心、反酸各是什么感受，出现哪些表现要立即就医，医生可能安排胃镜和幽门螺杆菌检测，以及就医前怎么准备。仅供科普，不构成诊断。",
-      "index": true,
-      "canonical": "/weiyan-zhengzhuang/",
-      "navLabel": "胃炎症状",
-      "role": "detail",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/weiyan-zhengzhuang/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
     }
   ],
   "nav": [
@@ -2353,16 +2342,16 @@
           "href": "/youmenluoganjun/"
         },
         {
+          "label": "肠镜检查后饮食",
+          "href": "/changjing-yinshi/"
+        },
+        {
           "label": "胃肠健康常识",
           "href": "/changshi/"
         },
         {
           "label": "挂什么科",
           "href": "/guake/"
-        },
-        {
-          "label": "胃炎症状",
-          "href": "/weiyan-zhengzhuang/"
         },
         {
           "label": "胃炎",
@@ -2413,6 +2402,8 @@
   "contactEmail": "hello@weichangbaoweizhang.com",
   "analyticsTags": {
     "ga4": "G-NT4210Y9LP",
+    "clarity": "zwlzqa4xxg",
+    "gtm": "GTM-N27JBKQP",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "weichangbaoweizhang.com"
