@@ -19,6 +19,11 @@
       "label": "肠镜检查前准备分日清单",
       "href": "/changjing-zhunbei/",
       "primary": false
+    },
+    {
+      "label": "面诊问题清单",
+      "href": "/mianzhen-qingdan/",
+      "primary": false
     }
   ],
   "sections": [
