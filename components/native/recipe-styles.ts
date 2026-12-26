@@ -32,7 +32,7 @@ main{display:block}
 .head-in nav a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px}
 .band{background:var(--band);color:var(--band-ink);padding:var(--sp-4) 0 var(--sp-5)}
 .band h1{color:#ffffff}
-.lead-col > p{color:var(--band-soft)}
+.lead-col > p{color:var(--band-soft);text-wrap:balance}
 .band .band-lede a{color:#ffffff;text-decoration:underline;text-underline-offset:.22em}
 .band .band-lede a:hover{text-decoration-thickness:2px}
 .band-updated{margin:0;font-size:13px;line-height:1.5;color:var(--band-ink);opacity:.8}

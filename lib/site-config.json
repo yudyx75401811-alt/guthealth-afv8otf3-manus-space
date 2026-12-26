@@ -1866,7 +1866,7 @@
           "id": "bianhua",
           "kind": "text",
           "label": "持续时间与变化",
-          "placeholder": "如：持续至今／间歇发作每次约半小时"
+          "placeholder": "如：间歇发作，每次约半小时"
         },
         {
           "id": "youyin",
