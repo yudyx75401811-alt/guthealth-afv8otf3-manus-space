@@ -282,6 +282,32 @@
       "lastModified": "2026-12-10"
     },
     {
+      "path": "/changshi/jinshijinshui/",
+      "contentKey": "changshi-jinshi",
+      "title": "胃镜检查前禁食禁水时间：直接答案与当天执行细节",
+      "description": "胃镜检查前禁食禁水多久？固体食物一般禁食 6-8 小时、清流质禁水 2 小时以上，无痛胃镜按麻醉要求更严；本页直答时长、当天服药能不能喝水、什么时候必须提前就医，以预约医院书面通知为准。",
+      "index": true,
+      "canonical": "/changshi/jinshijinshui/",
+      "navLabel": "禁食禁水时间",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/jinshijinshui/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-22"
+    },
+    {
       "path": "/guake/",
       "contentKey": "guake",
       "title": "肠胃不好挂什么科：按症状部位选科室与就医指引",
