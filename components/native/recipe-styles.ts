@@ -69,6 +69,8 @@ main{display:block}
 .case-note{margin:0;font-size:var(--step-1);color:var(--muted);max-width:none}
 /* Any muted text that lands directly on the dark band must take the band's soft ink: #4e6165 on #0e3b45 is 1.86:1. */
 .band :where(.case-note,.hint,figcaption,.scale-cap,.meter-label){color:var(--band-soft)}
+/* 亮色卡面（白纸工具卡）里的弱化文字仍用页面墨色：带墨 #dbe6e4 落在 #ffffff 上只有 1.27:1。 */
+.band :where(.card,.tool-card) :where(.case-note,.hint,figcaption,.scale-cap,.meter-label){color:var(--muted)}
 .result{display:none;background:var(--tint);border-radius:var(--radius-ctl);padding:14px 16px 16px}
 .result.show{display:block;animation:rise-in .28s ease}
 @keyframes rise-in{from{opacity:0;transform:translateY(6px)}}
