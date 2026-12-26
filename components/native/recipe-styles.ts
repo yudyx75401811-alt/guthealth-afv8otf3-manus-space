@@ -67,6 +67,8 @@ main{display:block}
 .band .link-quiet{color:#ffffff}
 .hint{margin:0;font-size:var(--step-1);color:var(--muted);max-width:none}
 .case-note{margin:0;font-size:var(--step-1);color:var(--muted);max-width:none}
+/* Any muted text that lands directly on the dark band must take the band's soft ink: #4e6165 on #0e3b45 is 1.86:1. */
+.band :where(.case-note,.hint,figcaption,.scale-cap,.meter-label){color:var(--band-soft)}
 .result{display:none;background:var(--tint);border-radius:var(--radius-ctl);padding:14px 16px 16px}
 .result.show{display:block;animation:rise-in .28s ease}
 @keyframes rise-in{from{opacity:0;transform:translateY(6px)}}

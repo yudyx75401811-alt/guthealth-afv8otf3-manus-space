@@ -47,8 +47,9 @@ export default function AnalyticsTags() {
     // GA4: the gtag.js bootstrap queues into dataLayer, then the loader.
     if (tags.ga4) {
       window.dataLayer = window.dataLayer || [];
-      window.gtag = function gtag(...args: unknown[]) {
-        window.dataLayer!.push(args);
+      window.gtag = function gtag() {
+        // gtag.js processes arguments objects, not plain arrays.
+        window.dataLayer!.push(arguments as unknown);
       };
       window.gtag!("js", new Date());
       window.gtag!("config", tags.ga4);
@@ -80,13 +81,20 @@ export default function AnalyticsTags() {
     }
 
     // Plausible: src and data-domain come from the config (self-hosted proxy
-    // or plausible.io), never written here.
+    // or plausible.io), never written here. An unparsable or non-https src is
+    // skipped, the rest of the tags still load.
     if (tags.plausible?.src) {
-      appendScript(
-        tags.plausible.src,
-        tags.plausible.domain ? { "data-domain": tags.plausible.domain } : {},
-        "defer",
-      );
+      try {
+        if (new URL(tags.plausible.src).protocol === "https:") {
+          appendScript(
+            tags.plausible.src,
+            tags.plausible.domain ? { "data-domain": tags.plausible.domain } : {},
+            "defer",
+          );
+        }
+      } catch {
+        // Skip an unparsable src.
+      }
     }
   }, []);
 

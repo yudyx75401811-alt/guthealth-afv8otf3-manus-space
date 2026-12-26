@@ -194,12 +194,12 @@ async function handleContactRoute(request, env) {
   }
 }
 
-// Site event record (POST /api/_site/events): rows for the six event names
-// the site reports (page_view, task_start, task_complete, task_error,
-// export, red_flag_alert). Anonymous counts only — runtimePrivacy mode is
+// Site event record (POST /api/_site/events): rows for the event names the
+// site reports (page_view, task_start, task_complete, task_error, export,
+// red_flag_alert, tool_job). Anonymous counts only — runtimePrivacy mode is
 // "aggregate", so sid is stored NULL. A lost row must never disturb the
 // visitor: insert failures still answer ok.
-const EVENT_NAMES = new Set(["page_view", "task_start", "task_complete", "task_error", "export", "red_flag_alert"]);
+const EVENT_NAMES = new Set(["page_view", "task_start", "task_complete", "task_error", "export", "red_flag_alert", "tool_job"]);
 const EVENTS_MAX_BATCH = 50;
 const EVENTS_PROPS_MAX = 2000;
 const EVENTS_RATE_LIMIT = 100;
