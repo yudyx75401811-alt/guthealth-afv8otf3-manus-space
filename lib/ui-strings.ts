@@ -63,7 +63,7 @@ const primary = {
   mzLabelQishi: "症状起止时间",
   mzPhQishi: "如：3天前／2024-05-01 晚餐后",
   mzLabelBianhua: "持续时间与变化",
-  mzPhBianhua: "如：持续至今／间歇发作每次约半小时",
+  mzPhBianhua: "如：间歇发作，每次约半小时",
   mzLabelYouyin: "可能的诱因",
   mzPhYouyin: "如：进食辛辣、饮酒、情绪紧张",
   mzLabelJiqing: "加重与缓解因素",
