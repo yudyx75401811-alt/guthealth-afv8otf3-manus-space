@@ -199,7 +199,13 @@ async function handleContactRoute(request, env) {
 // red_flag_alert, tool_job). Anonymous counts only — runtimePrivacy mode is
 // "aggregate", so sid is stored NULL. A lost row must never disturb the
 // visitor: insert failures still answer ok.
-const EVENT_NAMES = new Set(["page_view", "task_start", "task_complete", "task_error", "export", "red_flag_alert", "tool_job"]);
+const EVENT_NAMES = new Set([
+  "page_view", "task_start", "task_complete", "task_error", "export", "red_flag_alert", "tool_job",
+  // The measurement kit's own names (lib/shipsite-events.ts, rewritten each build).
+  "paywall_shown", "cta_click", "file_selected", "login_start",
+  "sample_share_created", "sample_share_available", "sample_share_opened",
+  "stylesheet_error", "stylesheet_recovered",
+]);
 const EVENTS_MAX_BATCH = 50;
 const EVENTS_PROPS_MAX = 2000;
 const EVENTS_RATE_LIMIT = 100;
@@ -240,8 +246,19 @@ async function handleEventsRoute(request, env) {
   } catch {
     return contactJson({ error: "invalid_json" }, 400);
   }
-  const list = Array.isArray(body?.events) ? body.events : null;
-  if (!list || list.length === 0 || list.length > EVENTS_MAX_BATCH) {
+  // Two shapes reach this route: the site's helper posts {events: [...]},
+  // the platform kit (lib/shipsite-events.ts) posts one event object
+  // {name, path, props, sid}. Accept both — the kit's single-object shape is
+  // what carries page_view on every real visit.
+  let list;
+  if (Array.isArray(body?.events)) {
+    list = body.events;
+  } else if (body && typeof body === "object" && !Array.isArray(body) && typeof body.name === "string") {
+    list = [body];
+  } else {
+    return contactJson({ error: "invalid_input", field: "events" }, 400);
+  }
+  if (list.length === 0 || list.length > EVENTS_MAX_BATCH) {
     return contactJson({ error: "invalid_input", field: "events" }, 400);
   }
   const rows = [];
@@ -260,18 +277,22 @@ async function handleEventsRoute(request, env) {
     }
     if (propsJson.length > EVENTS_PROPS_MAX) return contactJson({ error: "invalid_input", field: "props" }, 400);
     const path = typeof entry?.path === "string" && entry.path.length <= 200 ? entry.path : null;
+    // sid arrives only in "session" mode (16 hex, sessionStorage); empty or
+    // absent means aggregate, and stays NULL in the table.
+    const sid =
+      typeof entry?.sid === "string" && /^[0-9a-f]{16}$/.test(entry.sid) ? entry.sid : null;
     const occurred =
       typeof entry?.occurred_at === "string" && !Number.isNaN(Date.parse(entry.occurred_at))
         ? entry.occurred_at
         : new Date().toISOString();
-    rows.push([evtId(), name, path, propsJson, occurred]);
+    rows.push([evtId(), sid, name, path, propsJson, occurred]);
   }
   if (!env.DB) return contactJson({ error: "storage_unavailable" }, 503);
   try {
     await env.DB
       .prepare(
         `INSERT INTO shipsite_events (id, sid, name, path, props, occurred_at) VALUES ${rows
-          .map(() => "(?, NULL, ?, ?, ?, ?)")
+          .map(() => "(?, ?, ?, ?, ?, ?)")
           .join(", ")}`,
       )
       .bind(...rows.flat())
