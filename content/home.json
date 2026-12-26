@@ -56,6 +56,11 @@
       "primary": false
     },
     {
+      "label": "面诊问题清单",
+      "href": "/mianzhen-qingdan/",
+      "primary": false
+    },
+    {
       "label": "胃食管反流症状：判断与就医节奏",
       "href": "/weishiguan-fanliu/",
       "primary": false
