@@ -52,7 +52,7 @@ function forwardToAnalytics(name: ShipsiteEventName, props: Record<string, unkno
     if (tags.plausible && typeof window.plausible === "function") {
       window.plausible(name, { props });
     }
-    if ((tags.googleAnalytics || tags.gtag) && typeof window.gtag === "function") {
+    if ((tags.ga4 || tags.gtag) && typeof window.gtag === "function") {
       window.gtag("event", name, props);
     }
   } catch {
