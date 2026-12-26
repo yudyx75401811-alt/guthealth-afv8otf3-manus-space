@@ -157,6 +157,21 @@
       "lastModified": "2026-11-28"
     },
     {
+      "path": "/changjing-yinshi/",
+      "contentKey": "changjing-yinshi",
+      "title": "肠镜检查后饮食：检查后逐日饮食恢复安排",
+      "description": "肠镜检查后多久能吃饭？普通肠镜清醒无不适后当天即可从温水、清淡少渣食物逐步恢复；无痛麻醉约2小时后试水进食；活检或息肉切除后以医生交代为准。含逐日饮食时间线。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/changjing-yinshi/",
+      "navLabel": "肠镜检查后饮食",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changjing-yinshi/",
+      "publicExposure": true,
+      "lastModified": "2026-12-23"
+    },
+    {
       "path": "/youmenluoganjun/",
       "contentKey": "youmenluoganjun",
       "title": "幽门螺杆菌阳性怎么办：确认感染、根除治疗与复查科普",
@@ -2327,6 +2342,10 @@
           "href": "/youmenluoganjun/"
         },
         {
+          "label": "肠镜检查后饮食",
+          "href": "/changjing-yinshi/"
+        },
+        {
           "label": "胃肠健康常识",
           "href": "/changshi/"
         },
@@ -2383,6 +2402,8 @@
   "contactEmail": "hello@weichangbaoweizhang.com",
   "analyticsTags": {
     "ga4": "G-NT4210Y9LP",
+    "clarity": "zwlzqa4xxg",
+    "gtm": "GTM-N27JBKQP",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "weichangbaoweizhang.com"
