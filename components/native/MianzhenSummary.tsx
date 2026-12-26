@@ -24,7 +24,7 @@ type FieldDef = {
 // 示例病史绝不作为初值或空值回退混进访客自己的摘要单。acceptance 样例只是测试数据，不参与任何运行时逻辑。
 const FIELD_DEFS: FieldDef[] = [
   { id: "qishi", label: "症状起止时间", sheetLabel: "症状起止", placeholder: "如：3天前／2024-05-01 晚餐后", required: true, sample: "3天前，晚饭后开始" },
-  { id: "bianhua", label: "持续时间与变化", sheetLabel: "持续时间与变化", placeholder: "如：持续至今／间歇发作每次约半小时", required: false, sample: "持续至今，间歇发作每次约半小时" },
+  { id: "bianhua", label: "持续时间与变化", sheetLabel: "持续时间与变化", placeholder: "如：间歇发作，每次约半小时", required: false, sample: "持续至今，间歇发作每次约半小时" },
   { id: "youyin", label: "可能的诱因", sheetLabel: "诱因", placeholder: "如：进食辛辣、饮酒、情绪紧张", required: false, sample: "进食辛辣、饮酒" },
   { id: "jiqing", label: "加重与缓解因素", sheetLabel: "加重与缓解因素", placeholder: "如：进食后加重，坐起后减轻", required: false, sample: "进食后加重，坐起后减轻" },
   { id: "jiancha", label: "既往检查", sheetLabel: "既往检查", placeholder: "如：2024年胃镜：慢性胃炎", required: false, sample: "2024年胃镜：慢性胃炎" },
