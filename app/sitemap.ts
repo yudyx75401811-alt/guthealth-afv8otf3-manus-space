@@ -35,21 +35,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 直答型词条子页（/changshi/<slug>/，如胃镜检查前禁食禁水时间）与主路由
   // 表共用同一套 URL 拼写：apex 域名 + trailing slash，与 canonical 一致。
   // 主列表已覆盖的地址不再补，保证每个 URL 在 sitemap 里只出现一次。
-  const changshiEntryPaths = ["/changshi/jinshijinshui/"];
+  const changshiEntryPaths: { path: string; contentKey: string }[] = [
+    { path: "/changshi/jinshijinshui/", contentKey: "changshi-jinshi" },
+    { path: "/changshi/xirou-qiechu-yinshi/", contentKey: "xirou-qiechu-yinshi" },
+  ];
   const primaryUrls = new Set(primary.map((entry) => entry.url));
-  const changshiEntries: MetadataRoute.Sitemap = await Promise.all(
+  // 每条直答词条读自己的 content JSON，lastmod 跟着真正改动的那一页走，
+  // 而不是兄弟页的 updatedAt。
+  const changshiExtra: MetadataRoute.Sitemap = await Promise.all(
     changshiEntryPaths
-      .filter((entryPath) => !primaryUrls.has(absoluteSiteUrl(entryPath)))
-      .map(async (entryPath): Promise<MetadataRoute.Sitemap[number]> => {
-        const content = await loadPageContent("changshi-jinshi");
+      .filter((entry) => !primaryUrls.has(absoluteSiteUrl(entry.path)))
+      .map(async (entry): Promise<MetadataRoute.Sitemap[number]> => {
+        const content = await loadPageContent(entry.contentKey);
         const updatedAt = (content as { updatedAt?: string }).updatedAt;
         return {
-          url: absoluteSiteUrl(entryPath),
+          url: absoluteSiteUrl(entry.path),
           ...(updatedAt ? { lastModified: updatedAt } : {}),
           changeFrequency: "monthly",
           priority: 0.7,
         };
       }),
   );
-  return [...primary, ...changshiEntries, ...locales];
+  return [...primary, ...changshiExtra, ...locales];
 }
