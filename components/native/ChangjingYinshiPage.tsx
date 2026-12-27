@@ -59,6 +59,10 @@ export default function ChangjingYinshiPage({ route, content, config }: NativeRo
                   </li>
                 ))}
               </ol>
+              {/* 词条互链：息肉切除后的直答词条入口，与 JSON 正文同走 RichText 内联链接。 */}
+              <p>
+                <RichText text="做了息肉切除的人，恢复节奏整体更保守：切除后多久能吃饭、能吃什么、忌口清单与出血就医红旗，见词条[肠息肉切除后饮食](/changshi/xirou-qiechu-yinshi/)。" />
+              </p>
             </div>
           </section>
         );
