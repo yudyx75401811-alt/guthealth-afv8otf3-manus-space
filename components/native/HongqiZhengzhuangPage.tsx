@@ -1,5 +1,9 @@
-// /hongqi-zhengzhuang/ — 红旗症状自查页：晨间诊台带里的自查卡 + 五条红旗条目释义
-// + 三级结论去向卡（每张顶上一段迷你刻度带，只填落点那格）+ 右侧常见问题列。
+// /hongqi-zhengzhuang/ — 红旗症状自查页：晨间诊台带里的自查卡 + 六条红旗条目释义
+// + 红旗页专属问答 + 本页参考来源 + 表现对照／黑便易混淆辨析／鲜红便血处置／
+// 服抗凝药人群等专名小节 + 三级结论去向卡（每张顶上一段迷你刻度带，只填落点那格）。
+// 版式契约：自查工具保持首屏，H1 之后只跟一句短提示；六项输入在 320×568
+// 与桌面端都完整可见；三级结论渲染在工具下方；小节按内容数组的记录顺序
+// 渲染，不再出现与其他页同名的「常见问题」模板列。
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import HongqiScan from "./HongqiScan";
 import { RichText } from "../../lib/rich-text";
@@ -21,7 +25,7 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
               <div className="lead-col">
                 <h1>{content.h1}</h1>
                 <p className="band-lede">
-                  先用下方工具逐项勾选自查，三级就医结论会显示在工具下方；再按本文逐条对照，并带走面诊摘要单与检查清单。
+                  在下方工具逐项勾选六条警示条目，即时得出急诊、尽快就诊消化科、常规门诊三级结论。
                 </p>
                 <ul className="link-row" aria-label={t.ariaQuickLinks}>
                   {(content.ctas ?? []).map((cta) => (
@@ -77,11 +81,33 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
               </section>
             );
           }
+          // 红旗页专属问答：小节标题取自本页内容数组（专名），问答条目来自
+          // content.faq；不再使用与其他页同名的「常见问题」模板标题。
+          if (section.id === "faq") {
+            return (
+              <section className="section" id={section.id} key={section.id}>
+                <div className="container">
+                  <div className="read-col">
+                    <h2>{section.title}</h2>
+                    <p><RichText text={section.body ?? ""} /></p>
+                    <div className="faq-list">
+                      {faq.map((item) => (
+                        <div className="faq-item" key={item.question}>
+                          <h3>{item.question}</h3>
+                          <p><RichText text={item.answer} /></p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            );
+          }
           if (section.id === "care-path") {
             return (
               <section className="section" id={section.id} key={section.id}>
-                <div className="container two-col two-col--wide">
-                  <div className="prose">
+                <div className="container">
+                  <div className="read-col">
                     <h2>{section.title}</h2>
                     <p><RichText text={section.body ?? ""} /></p>
                     <div className="steps">
@@ -101,17 +127,6 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
                       })}
                     </div>
                   </div>
-                  <div className="prose">
-                    <h2>{t.faqTitle}</h2>
-                    <div className="faq-list">
-                      {faq.map((item) => (
-                        <div className="faq-item" key={item.question}>
-                          <h3>{item.question}</h3>
-                          <p><RichText text={item.answer} /></p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
                 </div>
               </section>
             );
@@ -128,12 +143,25 @@ export default function HongqiZhengzhuangPage({ route, content, config }: Native
               </section>
             );
           }
+          // 其余专名小节（本页参考来源、表现对照、黑便易混淆辨析、鲜红便血
+          // 处置、服抗凝药人群、复发重新自查）：按内容数组的记录顺序原样
+          // 渲染；带条目的小节以 stack 列出，层级保持 h2 小节、h3 条目。
           return (
             <section className="section" id={section.id} key={section.id}>
               <div className="container">
                 <div className="read-col">
                   <h2>{section.title}</h2>
                   <p><RichText text={section.body ?? ""} /></p>
+                  {(section.items ?? []).length > 0 && (
+                    <div className="stack">
+                      {(section.items ?? []).map((item) => (
+                        <div className="stack-item" key={item.title}>
+                          <h3>{item.title}</h3>
+                          <p><RichText text={item.body} /></p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             </section>

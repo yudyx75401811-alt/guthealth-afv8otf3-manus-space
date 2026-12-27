@@ -164,10 +164,21 @@
       "index": true,
       "canonical": "/changjing-yinshi/",
       "navLabel": "肠镜检查后饮食",
+      "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/changjing-yinshi/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-23"
     },
