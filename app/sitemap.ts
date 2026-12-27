@@ -32,5 +32,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  // 直答型词条子页（/changshi/<slug>/，如胃镜检查前禁食禁水时间）与主路由
+  // 表共用同一套 URL 拼写：apex 域名 + trailing slash，与 canonical 一致。
+  // 主列表已覆盖的地址不再补，保证每个 URL 在 sitemap 里只出现一次。
+  const changshiEntryPaths = ["/changshi/jinshijinshui/"];
+  const primaryUrls = new Set(primary.map((entry) => entry.url));
+  const changshiEntries: MetadataRoute.Sitemap = await Promise.all(
+    changshiEntryPaths
+      .filter((entryPath) => !primaryUrls.has(absoluteSiteUrl(entryPath)))
+      .map(async (entryPath): Promise<MetadataRoute.Sitemap[number]> => {
+        const content = await loadPageContent("changshi-jinshi");
+        const updatedAt = (content as { updatedAt?: string }).updatedAt;
+        return {
+          url: absoluteSiteUrl(entryPath),
+          ...(updatedAt ? { lastModified: updatedAt } : {}),
+          changeFrequency: "monthly",
+          priority: 0.7,
+        };
+      }),
+  );
+  return [...primary, ...changshiEntries, ...locales];
 }
