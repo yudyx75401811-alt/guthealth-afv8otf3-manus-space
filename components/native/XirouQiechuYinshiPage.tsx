@@ -4,7 +4,10 @@
 // 能吃什么、不能吃什么、什么情况提示出血要立即就医」这一件事。正文、
 // 时间线、禁食清单、出血红旗与医师署名全部来自
 // content/xirou-qiechu-yinshi.json（catch-all 页按 contentKey 读入后经
-// content prop 传入）。版式沿用 ChangshiJinshiPage 的栏目约定：band 头部 +
+// content prop 传入）。唯一例外是页尾「相关阅读」块：指向直答词条
+// /changshi/changshi-chifan/ 的互链链接按互链任务要求写在本组件内
+// （对方词条页的速读入口已指向本页，两页互为相关阅读）。版式沿用
+// ChangshiJinshiPage 的栏目约定：band 头部 +
 // read-col 阅读栏 + steps-list 时间线 + flag-band 红旗带 + 常见问题，纯
 // 服务端渲染，无客户端脚本。
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
@@ -103,6 +106,20 @@ export default function XirouQiechuYinshiPage({ route, content, config }: Native
             </div>
           </section>
         ))}
+        {/* 相关阅读：与直答词条「肠息肉切除后多久能吃饭」双向互链——对方页
+            的速读入口已指向本页，本块回指对方；链接按互链任务要求写在本
+            组件内（内容 JSON 不在本任务可写范围），沿用 read-col 既有版式，
+            不新增样式、不改路由与统计埋点。 */}
+        <section className="section" id="related-reading">
+          <div className="container read-col">
+            <h2>相关阅读</h2>
+            <p>
+              只想知道「切除后多久能吃饭、按什么节奏从流食过渡回普食」？见直答词条
+              <a href="/changshi/changshi-chifan/">肠息肉切除后多久能吃饭</a>
+              ：术后禁食 6–24 小时后的分日过渡表、忌口要点与就医警示，与本页互补不重复。
+            </p>
+          </div>
+        </section>
         {reviewedBy ? (
           <section className="section" id="reviewed-by">
             <div className="container read-col">
