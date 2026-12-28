@@ -319,6 +319,32 @@
       "lastModified": "2026-12-22"
     },
     {
+      "path": "/changshi/xirou-qiechu-yinshi/",
+      "contentKey": "xirou-qiechu-yinshi",
+      "title": "肠息肉切除后饮食：多久能吃饭、能吃什么、忌口清单",
+      "description": "肠息肉切除后多久能吃饭？小息肉切除当天清醒后多可从温凉流质起步，较大息肉或EMR/ESD切除常需禁食至术后24小时左右；3天内流质半流质、1周内低渣软食。含能吃与禁食清单、出血就医红旗，消化专科医师何亮署名。仅供科普，以医嘱为准。",
+      "index": true,
+      "canonical": "https://weichangbaoweizhang.com/changshi/xirou-qiechu-yinshi/",
+      "navLabel": "肠息肉切除后饮食",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/xirou-qiechu-yinshi/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-27"
+    },
+    {
       "path": "/guake/",
       "contentKey": "guake",
       "title": "肠胃不好挂什么科：按症状部位选科室与就医指引",
