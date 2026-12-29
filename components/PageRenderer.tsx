@@ -9,7 +9,7 @@ import { shareCard } from "../lib/share-card";
 // default), so a static export can resolve it at build time. The native
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
-import { nativeRoutes } from "./native/registry";
+import { nativeRoutes, retiredNativeRoutes } from "./native/registry";
 import Telemetry from "./site/Telemetry";
 
 function isPlaceholderHost(host: string): boolean {
@@ -270,9 +270,32 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // link is stamped here (owner 2026-11-20): the site's own code adds each
   // with the owner's connected accounts (.shipsite/plan/owner-accounts.md),
   // and QA measures the outcome.
-  const NativeInterior = nativeRoutes[normalizeRoutePath(route.path)] ?? nativeRoutes[route.path];
-  if (route.coverageMode !== "redirect" && !NativeInterior) {
+  const normalizedRoutePath = normalizeRoutePath(route.path);
+  const NativeInterior = nativeRoutes[normalizedRoutePath] ?? nativeRoutes[route.path];
+  // A retired route (its page merged into another one) has no native component
+  // on purpose: worker.mjs answers the old path with a 301, and the static
+  // export renders a noindex meta-refresh stub pointing at the replacement
+  // page, so prerendering never dies on native_route_missing.
+  const retiredRedirect = retiredNativeRoutes[normalizedRoutePath] ?? retiredNativeRoutes[route.path];
+  if (route.coverageMode !== "redirect" && !NativeInterior && !retiredRedirect) {
     throw new Error(`native_route_missing:${route.path}`);
+  }
+  if (!NativeInterior && retiredRedirect) {
+    return (
+      <html lang={pageLanguage}>
+        <head>
+          <meta name="robots" content="noindex, follow" />
+          <meta httpEquiv="refresh" content={`0; url=${retiredRedirect}`} />
+          <link rel="canonical" href={absoluteSiteUrl(retiredRedirect)} />
+        </head>
+        <body data-composition="native-authored">
+          <p>
+            本页内容已并入新的专页，正在为你跳转；
+            <a href={retiredRedirect}>如未自动跳转请点这里继续阅读</a>。
+          </p>
+        </body>
+      </html>
+    );
   }
   // No platform "Sources" strip under the page. It listed every link in the
   // copy under every page (Beat Maker: Soundation and Soundtrap under each
