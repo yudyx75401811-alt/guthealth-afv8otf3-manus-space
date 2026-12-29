@@ -6,7 +6,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import AnalyticsTags from "@/components/AnalyticsTags";
-import { siteOrigin } from "@/lib/site-config";
+import { siteConfig, siteOrigin } from "@/lib/site-config";
 
 // The one origin Next's own metadata pipeline resolves URLs against: the
 // apex contract domain siteOrigin() pins (no build-time override, no www),
@@ -22,7 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       {children}
-      <AnalyticsTags />
+      {/* The tags are read on the server and handed to the client component
+          as one small prop, so no client bundle imports the site config. */}
+      <AnalyticsTags analyticsTags={siteConfig.analyticsTags} />
     </>
   );
 }

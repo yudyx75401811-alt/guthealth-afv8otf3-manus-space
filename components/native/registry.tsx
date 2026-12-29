@@ -1,4 +1,7 @@
 import type { ComponentType } from "react";
+import Link from "next/link";
+
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 
 import type { Route, SiteConfig } from "../../lib/site-config";
 
@@ -36,6 +39,94 @@ export type NativeRouteProps = {
   config: SiteConfig;
 };
 
+/**
+ * Shared pure-SSR renderer for the site's trust-basis pages (/guanyu/ and
+ * /fangfa-laiyuan/). Both pages are static prose plus one comparison table:
+ * no tool and no client island, so one server component renders each page
+ * straight out of its content JSON. They are registered inline because the
+ * two routes share identical markup; a per-route authoring pass may split
+ * them into their own components later. No "use client" here: the page is
+ * fully prerendered, and the client chrome comes from SiteHeader/SiteFooter.
+ */
+function StaticArticlePage({ route, content, config }: NativeRouteProps) {
+  return (
+    <>
+      <SiteHeader config={config} routePath={route.path} />
+      <main id="main">
+        <header className="section">
+          <div className="container">
+            <h1>{content.h1}</h1>
+            <p>{content.heroText}</p>
+            {content.ctas.map((cta) => (
+              <p key={cta.href}>
+                <Link href={cta.href}>{cta.label}</Link>
+              </p>
+            ))}
+          </div>
+        </header>
+        {content.sections.map((section) => (
+          <section key={section.id} className="section">
+            <div className="container">
+              <h2>{section.title}</h2>
+              {section.body ? <p>{section.body}</p> : null}
+              {section.items?.map((item) => (
+                <article key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </article>
+              ))}
+              {section.table ? (
+                <table>
+                  {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                  <thead>
+                    <tr>
+                      {section.table.columns.map((column) => (
+                        <th key={column} scope="col">{column}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row) => (
+                      <tr key={row.cells.join("｜")}>
+                        {row.cells.map((cell, cellIndex) => (
+                          <td key={`${cellIndex}-${cell}`}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
+            </div>
+          </section>
+        ))}
+        {content.faq?.length ? (
+          <section className="section">
+            <div className="container">
+              <h2>常见问答</h2>
+              <dl>
+                {content.faq.map((entry) => (
+                  <div key={entry.question}>
+                    <dt>{entry.question}</dt>
+                    <dd>{entry.answer}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        ) : null}
+        {content.dateModified ? (
+          <div className="container">
+            <p>
+              <time dateTime={content.dateModified}>内容核准日期：{content.dateModified}</time>
+            </p>
+          </div>
+        ) : null}
+      </main>
+      <SiteFooter config={config} routePath={route.path} />
+    </>
+  );
+}
+
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/changjing-yinshi/": ChangjingYinshiPage,
@@ -44,9 +135,11 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/changshi/jinshijinshui/": ChangshiJinshiPage,
   "/changshi/xirou-qiechu-yinshi/": XirouQiechuYinshiPage,
   "/contact/": ContactPage,
+  "/fangfa-laiyuan/": StaticArticlePage,
   "/fuwutiaokuan/": FuwuTiaokuanPage,
   "/gengxin/": GengxinPage,
   "/guake/": GuakePage,
+  "/guanyu/": StaticArticlePage,
   "/hongqi-zhengzhuang/": HongqiZhengzhuangPage,
   "/lianxi/": LianxiPage,
   "/mianze/": MianzePage,

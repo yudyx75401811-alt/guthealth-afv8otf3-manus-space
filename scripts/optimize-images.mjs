@@ -223,12 +223,44 @@ async function cutShareCard(src, background, previous) {
   return { card, reused: false };
 }
 
+// The iOS home-screen icon (public/apple-touch-icon.png, linked from every
+// page's <head>): cut 180x180 from the site's own SVG favicon, because a
+// touch icon must be a raster — iOS and Safari draw nothing for an SVG
+// apple-touch-icon link, which left /apple-touch-icon.png a 404. The mark's
+// transparent corners are flattened onto the site's background colour (iOS
+// composites black behind any transparent pixel). One small render per
+// prebuild, fail-open like every other step here; the favicon itself is
+// never rewritten.
+const TOUCH_ICON_PATH = join("public", "apple-touch-icon.png");
+const TOUCH_ICON = { width: 180, height: 180 };
+
+async function cutTouchIcon(background) {
+  let bytes;
+  try {
+    bytes = await readFile(join("public", "favicon.svg"));
+  } catch (error) {
+    console.warn(`optimize-images: no apple-touch-icon (favicon.svg unreadable: ${error?.message ?? error})`);
+    return;
+  }
+  try {
+    await sharp(bytes, { density: 384 })
+      .resize(TOUCH_ICON.width, TOUCH_ICON.height, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .flatten({ background })
+      .png()
+      .toFile(TOUCH_ICON_PATH);
+    console.log(`optimize-images: apple-touch-icon ${TOUCH_ICON.width}x${TOUCH_ICON.height} from public/favicon.svg`);
+  } catch (error) {
+    console.warn(`optimize-images: no apple-touch-icon (${error?.message ?? error})`);
+  }
+}
+
 const shareCards = {};
 if (sharp) {
   const config = await readJson(join("lib", "site-config.json"));
   const previous = await readJson(SHARE_CARDS_PATH);
   const declared = typeof config?.design?.background === "string" ? config.design.background.trim() : "";
   const background = /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(declared) ? declared : "#ffffff";
+  await cutTouchIcon(background);
   // The share image first; the logo only when the site has no usable one.
   for (const src of [config?.ogImage, config?.brandLogo]) {
     if (typeof src !== "string" || !src) continue;

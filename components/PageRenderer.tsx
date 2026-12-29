@@ -231,19 +231,32 @@ function completeJsonLd(
 // metadata, the inlined stylesheet, the skip link and the runtime client.
 // Luban writes the visible page. There is no composition fallback.
 /**
- * The config a page component receives. A page holding a client component puts
- * every prop it passes into the visitor's HTML, so the whole config shipped on
- * every page: a tool's work order in the studio's language failed "no cjk
- * characters" on Pomodoro's English site, its acceptance answers went with it,
- * and the home weighed 630KB (2026-11-05). Pages render tools from their
- * inputs and output; the work order and samples stay in lib/site-config.json.
+ * The config a page component receives, stripped to the fields the rendered
+ * page's components actually read. A page holding a client component puts
+ * every prop it passes into the visitor's HTML: untrimmed, the whole site
+ * config rode the RSC payload of every page (about 63KB duplicated per
+ * route). Pages render tools from their inputs and output; the work order,
+ * the acceptance samples, the recipe CSS (components/native/recipe-styles is
+ * compiled in at build time), the composition trees, the asset plan and the
+ * visual system stay in lib/site-config.json on the server. routes keeps
+ * only the three fields the chrome and the pages resolve links and
+ * aria-current against: path, index and navLabel.
  */
 function pageConfig(config: SiteConfig): SiteConfig {
+  const {
+    routeCompositions: _routeCompositions,
+    assetPlan: _assetPlan,
+    toolSpecs: _toolSpecs,
+    recipeCss: _recipeCss,
+    visual: _visual,
+    composition: _composition,
+    runtimeRequirements: _runtimeRequirements,
+    ...rest
+  } = config as SiteConfig & { recipeCss?: string };
   return {
-    ...config,
-    toolSpecs: config.toolSpecs?.map((spec) => ({ ...spec, jtbd: spec.title, acceptance: [] })),
-    ...(config.runtimeRequirements ? { runtimeRequirements: { ...config.runtimeRequirements, toolPromises: [] } as SiteConfig["runtimeRequirements"] } : {}),
-  };
+    ...rest,
+    routes: config.routes.map((route) => ({ path: route.path, index: route.index, navLabel: route.navLabel })),
+  } as SiteConfig;
 }
 
 export function PageRenderer({ route, content, config, locale }: { route: Route; content: PageContent; config: SiteConfig; locale?: SiteLocale }) {
