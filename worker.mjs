@@ -277,8 +277,11 @@ async function handleEventsRoute(request, env) {
       .bind(...rows.flat())
       .run();
     return contactJson({ ok: true, stored: rows.length }, 200);
-  } catch {
-    // The visitor's action already happened; never surface storage trouble.
+  } catch (error) {
+    // The visitor's action already happened; never surface storage trouble
+    // to the page — but a dropped batch must be observable: print it to the
+    // Worker logs (console.error) instead of being swallowed silently.
+    console.error(`events-write-failed: dropped ${rows.length} event(s): ${error?.message ?? error}`);
     return contactJson({ ok: true }, 200);
   }
 }
@@ -371,6 +374,17 @@ export default {
       return new Response(null, {
         status: 301,
         headers: { Location: "/weiyan/", "Cache-Control": "public, max-age=3600" },
+      });
+    }
+    // /changshi/changshi-chifan was merged into /changshi/xirou-qiechu-yinshi
+    // (its day-by-day transition table now lives on the merged page) and its
+    // native route entry was removed. Same pattern as the weiyan merge above:
+    // the old path, with or without its trailing slash, answers 301 before
+    // the asset layer can serve whatever remains for it.
+    if (pathname === "/changshi/changshi-chifan" || pathname === "/changshi/changshi-chifan/") {
+      return new Response(null, {
+        status: 301,
+        headers: { Location: "/changshi/xirou-qiechu-yinshi/", "Cache-Control": "public, max-age=3600" },
       });
     }
     if (pathname === "/api/_site/contact") {
