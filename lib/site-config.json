@@ -425,6 +425,58 @@
       "lastModified": "2026-11-28"
     },
     {
+      "path": "/yinsizhengce/",
+      "contentKey": "yinsizhengce",
+      "title": "隐私政策 | 胃肠道健康知识",
+      "description": "胃肠道健康知识的隐私政策：说明工具数据如何只留在你的浏览器本地、留言表单收集哪些信息及如何使用与删除、统计分析的处理方式，以及提出隐私请求与联系站长。",
+      "index": true,
+      "canonical": "/yinsizhengce/",
+      "navLabel": "隐私政策",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/yinsizhengce/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/fuwutiaokuan/",
+      "contentKey": "fuwutiaokuan",
+      "title": "服务条款 | 胃肠道健康知识",
+      "description": "胃肠道健康知识的服务条款：说明本站的科普性质与内容使用范围、工具输出的参考边界、内容知识产权与责任限制，以及联系方式与条款变更记录。",
+      "index": true,
+      "canonical": "/fuwutiaokuan/",
+      "navLabel": "服务条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/fuwutiaokuan/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-29"
+    },
+    {
       "path": "/yinsi/",
       "contentKey": "yinsi",
       "title": "隐私说明 | 胃肠道健康知识",
@@ -1362,6 +1414,138 @@
                     "type": "cards",
                     "variant": "三条边界，左对齐小卡",
                     "source": "wufa-bangzhu"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/yinsizhengce/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "xinxi-shouji"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "gongju-bendi"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "liuyan-biaodan"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "安静的小字注，贴在右栏",
+                    "source": "tongji-fenxi"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "yinsi-qingqiu"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/fuwutiaokuan/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "fuwu-fanwei"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "gongju-bianjie"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "zhishi-chanquan"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "安静的小字注，贴在右栏",
+                    "source": "zeren-xianzhi"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "tiaokuan-biangeng"
                   }
                 ]
               }
@@ -2476,6 +2660,14 @@
     {
       "title": "法律",
       "links": [
+        {
+          "label": "隐私政策",
+          "href": "/yinsizhengce/"
+        },
+        {
+          "label": "服务条款",
+          "href": "/fuwutiaokuan/"
+        },
         {
           "label": "隐私说明",
           "href": "/yinsi/"

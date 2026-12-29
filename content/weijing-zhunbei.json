@@ -119,7 +119,7 @@
           "@type": "Organization",
           "name": "胃肠道健康知识"
         },
-        "url": "https://guthealth-afv8otf3.manus.space/weijing-zhunbei/"
+        "url": "https://weichangbaoweizhang.com/weijing-zhunbei/"
       },
       {
         "@type": "BreadcrumbList",
@@ -128,13 +128,13 @@
             "@type": "ListItem",
             "position": 1,
             "name": "首页",
-            "item": "https://guthealth-afv8otf3.manus.space/"
+            "item": "https://weichangbaoweizhang.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "胃镜检查前准备",
-            "item": "https://guthealth-afv8otf3.manus.space/weijing-zhunbei/"
+            "item": "https://weichangbaoweizhang.com/weijing-zhunbei/"
           }
         ]
       }
