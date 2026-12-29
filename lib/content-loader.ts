@@ -19,13 +19,22 @@ export async function loadPageContent(key: string, route?: Route): Promise<PageC
   const candidates = [key, normalizeRoutePath(route?.path ?? "/").slice(1) || "home"];
   for (const candidate of candidates) {
     if (!candidate) continue;
+    let raw: string;
     try {
-      const raw = await fs.readFile(path.join(process.cwd(), "content", `${candidate}.json`), "utf-8");
-      const parsed = JSON.parse(raw) as PageContent;
-      if (parsed && typeof parsed.h1 === "string") return sanitizePageContent(parsed);
+      raw = await fs.readFile(path.join(process.cwd(), "content", `${candidate}.json`), "utf-8");
     } catch {
+      // The content file simply does not exist — try the next candidate, and
+      // fall back to the route contract only when no content file is present.
       continue;
     }
+    // Corrupt JSON must fail the build loudly, never degrade the page into a
+    // silent empty shell (P0: hongqi-zhengzhuang.json's trailing `}\}` was
+    // swallowed here and shipped an empty page).
+    const parsed = JSON.parse(raw) as PageContent;
+    if (!(parsed && typeof parsed.h1 === "string")) {
+      throw new Error(`content_invalid:${candidate}: parsed content has no string h1`);
+    }
+    return sanitizePageContent(parsed);
   }
   return contentFromRoute(route);
 }
