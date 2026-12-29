@@ -1,13 +1,14 @@
 // Pure logic for the site's three tools. No React, no browser APIs —
 // every function here is directly testable and shared by the client tool
 // components. The hongqi-scan conclusion follows the ToolSpec's acceptance
-// contract: 呕血 or 黑便 alone is an immediate-emergency flag; any two
-// further flags together are too; one further flag alone is 消化科 within
-// 24 hours; nothing flagged is routine follow-up.
+// contract: any of 呕血／黑便／持续剧烈腹痛 (outu / heibian / futong) is an
+// immediate-emergency flag; any two of the remaining three flags together
+// are too; a single remaining flag alone is 消化科 within 24 hours; nothing
+// flagged is routine follow-up.
 
 export type HongqiFlagId = "outu" | "heibian" | "futong" | "tunyan" | "xiaoshou" | "tuoshui";
 export const HONGQI_FLAG_IDS: HongqiFlagId[] = ["outu", "heibian", "futong", "tunyan", "xiaoshou", "tuoshui"];
-const HONGQI_CRITICAL: HongqiFlagId[] = ["outu", "heibian"];
+const HONGQI_CRITICAL: HongqiFlagId[] = ["outu", "heibian", "futong"];
 
 export type HongqiResult = {
   level: 1 | 2 | 3;
@@ -35,11 +36,16 @@ export function formatIsoDate(date: Date): string {
   return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
 }
 
-/** Parses "YYYY-MM-DD" strictly (the format the tool asks for) into a local
- * midnight date. Anything else — "下周三", "2026/01/20", "2026-1-5" — fails. */
+/** Parses the two shapes the tool accepts — "YYYY-MM-DD" and "YYYY/M/D"
+ * (month/day may be 1–2 digits) — into a local midnight date, always
+ * normalizing the result to "YYYY-MM-DD". Anything else — "下周三", mixed
+ * separators like "2026-01/20", impossible dates — fails, so the tool keeps
+ * its original invalid-date error copy. */
 export function parseExamDate(raw: string): { ok: true; date: Date; iso: string } | { ok: false } {
   const value = (raw || "").trim();
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  const match =
+    /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(value) ||
+    /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(value);
   if (!match) return { ok: false };
   const year = Number(match[1]);
   const month = Number(match[2]);
@@ -52,7 +58,7 @@ export function parseExamDate(raw: string): { ok: true; date: Date; iso: string 
   ) {
     return { ok: false };
   }
-  return { ok: true, date, iso: value };
+  return { ok: true, date, iso: `${year}-${pad2(month)}-${pad2(day)}` };
 }
 
 export function addDays(date: Date, days: number): Date {

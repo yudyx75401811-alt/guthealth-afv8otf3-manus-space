@@ -2,7 +2,9 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   PREP_EXAMS,
+  addDays,
   buildPrepSchedule,
+  formatIsoDate,
   parseExamDate,
   type PrepDayId,
   type PrepExam,
@@ -30,7 +32,14 @@ const EXPORT_KEY = "gut-export-noticed";
 
 export default function CheckPrep({ t, defaultExam }: { t: UiStrings; defaultExam?: PrepExam }) {
   const [exam, setExam] = useState<PrepExam>(defaultExam ?? PREP_EXAMS[0]);
-  const [dateText, setDateText] = useState("2026-01-20");
+  // 默认检查日期：SSR 与首帧渲染用固定的未来日期 2027-01-12（服务器与客户端
+  // 首渲染一致，避免水合不一致）；水合完成后客户端把输入自动设为「今天 + 14
+  // 天」，访客打开工具看到的就是一个未来两周的有效预约日，而不是过期示例。
+  const [dateText, setDateText] = useState("2027-01-12");
+
+  useEffect(() => {
+    setDateText(formatIsoDate(addDays(new Date(), 14)));
+  }, []);
   const [shown, setShown] = useState(false);
   const startedRef = useRef(false);
   const completedRef = useRef(false);
