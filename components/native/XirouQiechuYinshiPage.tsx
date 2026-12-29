@@ -12,6 +12,7 @@
 // 服务端渲染，无客户端脚本。
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { RichText } from "../../lib/rich-text";
+import HongqiScan from "./HongqiScan";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -55,6 +56,13 @@ export default function XirouQiechuYinshiPage({ route, content, config }: Native
                   <div className="flag-band">
                     <h2>{section.title}</h2>
                     <RichText text={section.body} />
+                    {/* 出血就医红旗接本站红旗症状自查本地工具（HongqiScan）:
+                        六项「有／没有」在浏览器本地对照，给出立即急诊／尽快
+                        就诊消化科／可安排常规门诊三级就医层级；只在内存计算，
+                        不上传、刷新即清空。沿用 case-wrap 既有版式。 */}
+                    <div className="case-wrap">
+                      <HongqiScan />
+                    </div>
                     {(section.items ?? []).length ? (
                       <div className="stack">
                         {(section.items ?? []).map((item) => (
