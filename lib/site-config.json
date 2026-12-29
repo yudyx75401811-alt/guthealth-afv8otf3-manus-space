@@ -535,6 +535,58 @@
       "lastModified": "2026-11-28"
     },
     {
+      "path": "/guanyu/",
+      "contentKey": "guanyu",
+      "title": "关于本站：何亮医师的胃肠道健康科普理念与站点定位 | 胃肠道健康知识",
+      "description": "关于胃肠道健康知识站：由消化专科医师何亮署名核准的循证胃肠科普与就医准备参考站，全部工具在浏览器本地运行、症状数据不上传。本页说明站点定位、科普理念、内容撰写与核准方式。",
+      "index": true,
+      "canonical": "/guanyu/",
+      "navLabel": "关于本站",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/guanyu/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/fangfa-laiyuan/",
+      "contentKey": "fangfa-laiyuan",
+      "title": "方法与来源：循证医学科普的写作方法与临床指南参考规范 | 胃肠道健康知识",
+      "description": "胃肠道健康知识的方法与来源页：说明本站循证科普的写作方法、各主题参考的临床指南与共识、证据表述与涉药内容的处理规范，以及内容更新与勘误流程。",
+      "index": true,
+      "canonical": "/fangfa-laiyuan/",
+      "navLabel": "方法与来源",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/fangfa-laiyuan/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-29"
+    },
+    {
       "path": "/gengxin/",
       "contentKey": "gengxin",
       "title": "胃肠道健康知识更新记录",
@@ -2613,6 +2665,14 @@
     {
       "title": "说明与信任",
       "links": [
+        {
+          "label": "关于本站",
+          "href": "/guanyu/"
+        },
+        {
+          "label": "方法与来源",
+          "href": "/fangfa-laiyuan/"
+        },
         {
           "label": "执业信息",
           "href": "/zhiye-xinxi/"
