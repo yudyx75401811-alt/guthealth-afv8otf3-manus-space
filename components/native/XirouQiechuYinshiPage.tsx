@@ -2,14 +2,14 @@
 // 与肠镜检查后饮食页（/changjing-yinshi/）、肠镜检查前准备页
 // （/changjing-zhunbei/）互补不重名：本页只直答「息肉切除后多久能吃饭、
 // 能吃什么、不能吃什么、什么情况提示出血要立即就医」这一件事。正文、
-// 时间线、禁食清单、出血红旗与医师署名全部来自
+// 分日过渡表、时间线、禁食清单、出血红旗与医师署名全部来自
 // content/xirou-qiechu-yinshi.json（catch-all 页按 contentKey 读入后经
-// content prop 传入）。唯一例外是页尾「相关阅读」块：指向直答词条
-// /changshi/changshi-chifan/ 的互链链接按互链任务要求写在本组件内
-// （对方词条页的速读入口已指向本页，两页互为相关阅读）。版式沿用
-// ChangshiJinshiPage 的栏目约定：band 头部 +
-// read-col 阅读栏 + steps-list 时间线 + flag-band 红旗带 + 常见问题，纯
-// 服务端渲染，无客户端脚本。
+// content prop 传入）。分日过渡表原属直答词条页
+// /changshi/changshi-chifan/：该页合并进本页后，旧路由条目已从
+// components/native/registry.tsx 移除，worker.mjs 对旧路径 301 到本页。
+// 版式沿用 ChangshiJinshiPage 的栏目约定：band 头部 +
+// read-col 阅读栏 + data-table 分日过渡表 + steps-list 时间线 +
+// flag-band 红旗带 + 常见问题，纯服务端渲染，无客户端脚本。
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { RichText } from "../../lib/rich-text";
 import HongqiScan from "./HongqiScan";
@@ -23,6 +23,12 @@ export default function XirouQiechuYinshiPage({ route, content, config }: Native
   // 医师署名：内容 JSON 的 reviewedBy 字段（本站署名医师：消化专科何亮），
   // 随正文一起保留，页面尾部可见渲染。
   const reviewedBy = (content as { reviewedBy?: string }).reviewedBy;
+  // transition-table 的 step.title 写成「时间：阶段」，拆成表格前两列，
+  // step.body 进第三列（与被合并的直答词条页同一拆法）。
+  const splitStepTitle = (title: string): [string, string] => {
+    const sep = title.indexOf("：");
+    return sep >= 0 ? [title.slice(0, sep), title.slice(sep + 1)] : [title, ""];
+  };
   return (
     <>
       <SiteHeader config={config} routePath={route.path} />
@@ -78,7 +84,33 @@ export default function XirouQiechuYinshiPage({ route, content, config }: Native
                   <>
                     <h2>{section.title}</h2>
                     <p><RichText text={section.body ?? ""} /></p>
-                    {(section.steps ?? []).length ? (
+                    {section.id === "transition-table" && (section.steps ?? []).length ? (
+                      <div className="table-wrap">
+                        <table className="data-table">
+                          <caption>肠息肉切除后分日饮食过渡表（通用参考，以医嘱为准）</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">时间</th>
+                              <th scope="col">饮食阶段</th>
+                              <th scope="col">怎么吃、注意什么</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {(section.steps ?? []).map((step) => {
+                              const [time, stage] = splitStepTitle(step.title);
+                              return (
+                                <tr key={step.title}>
+                                  <th scope="row">{time}</th>
+                                  <td>{stage}</td>
+                                  <td><RichText text={step.body} /></td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
+                    ) : null}
+                    {(section.steps ?? []).length > 0 && section.id !== "transition-table" ? (
                       <ol className="steps-list">
                         {(section.steps ?? []).map((step) => (
                           <li key={step.title}>
@@ -114,20 +146,6 @@ export default function XirouQiechuYinshiPage({ route, content, config }: Native
             </div>
           </section>
         ))}
-        {/* 相关阅读：与直答词条「肠息肉切除后多久能吃饭」双向互链——对方页
-            的速读入口已指向本页，本块回指对方；链接按互链任务要求写在本
-            组件内（内容 JSON 不在本任务可写范围），沿用 read-col 既有版式，
-            不新增样式、不改路由与统计埋点。 */}
-        <section className="section" id="related-reading">
-          <div className="container read-col">
-            <h2>相关阅读</h2>
-            <p>
-              只想知道「切除后多久能吃饭、按什么节奏从流食过渡回普食」？见直答词条
-              <a href="/changshi/changshi-chifan/">肠息肉切除后多久能吃饭</a>
-              ：术后禁食 6–24 小时后的分日过渡表、忌口要点与就医警示，与本页互补不重复。
-            </p>
-          </div>
-        </section>
         {reviewedBy ? (
           <section className="section" id="reviewed-by">
             <div className="container read-col">
