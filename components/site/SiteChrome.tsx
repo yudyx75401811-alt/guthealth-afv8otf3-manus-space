@@ -21,6 +21,37 @@ import { uiStringsFor } from "../../lib/ui-strings";
 // supplemental group for any published page the nav and footer groups do
 // not already reach, and the site's disclaimer smallprint.
 
+// The header nav is exactly these five high-intent entries (P1 change,
+// 2026-12): 红旗自查、面诊清单、胃镜准备、肠镜准备、胃肠常识. /contact/ and
+// /gengxin/ stay footer-only through config.footerGroups, and "/" stays
+// reachable through the brand link. Declared here instead of read from
+// config.nav so the visitor-facing header set cannot drift, and so the
+// client bundle keeps carrying no contract JSON.
+const HEADER_NAV: ReadonlyArray<{ label: string; href: string }> = [
+  { label: "红旗自查", href: "/hongqi-zhengzhuang/" },
+  { label: "面诊清单", href: "/mianzhen-qingdan/" },
+  { label: "胃镜准备", href: "/weijing-zhunbei/" },
+  { label: "肠镜准备", href: "/changjing-zhunbei/" },
+  { label: "胃肠常识", href: "/changshi/" },
+];
+
+// Component-local chrome for that nav: on desktop the five links render
+// inline and the toggle is hidden; at ≤900px the list collapses behind the
+// 菜单 button, so a 375px phone shows one header row and the first screen is
+// never squeezed by a wrapped link row. The block renders in the body, after
+// the recipe stylesheet, so these rules win cascade ties by document order.
+const NAV_CHROME_CSS = `
+.menu-toggle{display:none}
+@media (max-width:900px){
+.head-in{justify-content:space-between}
+.menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;border:1px solid var(--field,#7d8f90);border-radius:var(--radius-ctl,8px);background:var(--surface,#ffffff);color:var(--text,#14262b);font:700 var(--step-1,15px)/1 var(--font,system-ui,sans-serif);cursor:pointer}
+.site-nav{display:none;width:100%}
+.site-nav.open{display:block}
+.site-nav.open ul{flex-direction:column;align-items:stretch;gap:2px;margin-top:4px}
+.site-nav.open a{display:block;padding:12px 2px;font-size:var(--step-2,17px)}
+}
+`;
+
 /** Kept in step with normalizeRoutePath in lib/site-config.ts. Duplicated
  *  here because importing it would pull lib/site-config.json into the
  *  client bundle. */
@@ -65,6 +96,7 @@ export function SiteHeader({
         {t.skipToContent}
       </a>
       <header className="site-head">
+        <style>{NAV_CHROME_CSS}</style>
         <div className="container head-in">
           <Link className="brand" href="/" aria-label={config.brandName}>
             {/* The contract logo stays decorative: the link's aria-label and
@@ -87,7 +119,7 @@ export function SiteHeader({
           </button>
           <nav className={navOpen ? "site-nav open" : "site-nav"} aria-label={t.navAriaLabel}>
             <ul id="site-nav-list">
-              {(config.nav ?? []).map((item) => {
+              {HEADER_NAV.map((item) => {
                 const active = normalizeRoutePath(item.href) === current;
                 return (
                   <li key={item.href}>
@@ -109,6 +141,7 @@ export function SiteFooter({ config, routePath }: { config: SiteConfig; routePat
   const t = uiStringsFor(config.language);
   const current = normalizeRoutePath(routePath);
   const linked = new Set<string>();
+  for (const item of HEADER_NAV) linked.add(normalizeRoutePath(item.href));
   for (const item of config.nav ?? []) linked.add(normalizeRoutePath(item.href));
   for (const group of config.footerGroups ?? []) {
     for (const link of group.links) linked.add(normalizeRoutePath(link.href));

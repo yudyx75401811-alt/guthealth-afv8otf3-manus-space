@@ -26,53 +26,9 @@
       "primary": false
     },
     {
-      "label": "肠镜检查后饮食",
-      "href": "/changjing-yinshi/",
-      "primary": false
-    },
-    {
-      "label": "肠息肉切除后饮食",
-      "href": "/changshi/xirou-qiechu-yinshi/",
-      "primary": false
-    },
-    {
-      "label": "幽门螺杆菌阳性怎么办",
-      "href": "/youmenluoganjun/",
-      "primary": false
-    },
-    {
-      "label": "胃炎症状识别与就医指引",
-      "href": "/weiyan/",
-      "primary": false
-    },
-    {
-      "label": "胃食管反流症状识别与缓解",
-      "href": "/weishiguan-fanliu/",
-      "primary": false
-    },
-    {
-      "label": "肠胃不好挂什么科",
-      "href": "/guake/",
-      "primary": false
-    },
-    {
       "label": "胃肠健康常识",
+      "/changshi/": "/changshi/",
       "href": "/changshi/",
-      "primary": false
-    },
-    {
-      "label": "面诊问题清单",
-      "href": "/mianzhen-qingdan/",
-      "primary": false
-    },
-    {
-      "label": "胃食管反流症状：判断与就医节奏",
-      "href": "/weishiguan-fanliu/",
-      "primary": false
-    },
-    {
-      "label": "查出幽门螺杆菌阳性怎么办",
-      "href": "/youmenluoganjun/",
       "primary": false
     }
   ],
