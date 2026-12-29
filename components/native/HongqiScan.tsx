@@ -21,13 +21,14 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import styles from "./hongqi-scan.module.css";
 import { track, endJob, sendJob } from "../../lib/telemetry";
+import { hongqiConclusion, type HongqiFlagId } from "../../lib/health-tools";
 
 // 其他页面（如 /hongqi-zhengzhuang/）也嵌入这个组件，props 保持宽松。
 type HongqiScanProps = { [key: string]: unknown };
 
 type FlagLevel = "emergency" | "soon" | "routine";
 
-type FlagItem = { id: string; label: string; level: "emergency" | "soon" };
+type FlagItem = { id: HongqiFlagId; label: string; level: "emergency" | "soon" };
 
 // 六条内置警示条目及分级（与 hongqi-scan 的 ToolSpec inputs 一一对应）：
 // 呕血／黑便／持续剧烈腹痛 → 急诊级；
@@ -61,9 +62,22 @@ const CONCLUSIONS: Record<FlagLevel, { name: string; advice: string }> = {
 
 const LEVEL_ORDER: FlagLevel[] = ["emergency", "soon", "routine"];
 
-// 打开时按第一份验收样例预填：呕血「有」，其余「没有」——
-// 首次点击主按钮即得到一份完整结论，每一项都可以随时修改。
+// 六项默认一律「没有」：打开页面就是一份空白自查，按主按钮先得到「可安排
+// 常规门诊」的完整结论，每一项都可以随时修改；演示数据只经「填入演示示例」
+// 显式写入。
 const INITIAL_VALUES: Record<string, string> = {
+  outu: "没有",
+  heibian: "没有",
+  futong: "没有",
+  tunyan: "没有",
+  xiaoshou: "没有",
+  tuoshui: "没有",
+};
+
+// 演示样例（第一份验收样例：呕血「有」，其余「没有」）。「填入演示示例」把
+// 它写入六个下拉即结束——不出结论、不调用 track/sendJob，演示动作不产生
+// 任何统计上报；要不要按主按钮看结论由访客自己决定。
+const SAMPLE_VALUES: Record<string, string> = {
   outu: "有",
   heibian: "没有",
   futong: "没有",
@@ -78,21 +92,16 @@ const HINT = "对照上方六项后按「查看就医结论」，三级就医结
 
 type Outcome = { level: FlagLevel; matched: FlagItem[] };
 
-// 分级规则：任一急诊级条目命中 → 立即急诊；否则任一条目命中 → 尽快就诊
-// 消化科；全部未命中 → 可安排常规门诊。
+// 分级规则唯一出口是 lib/health-tools.ts 的 hongqiConclusion：任一危急项
+// （呕血／黑便／持续剧烈腹痛）→ 立即急诊；其余三项命中≥2 → 也按立即急诊；
+// 恰好命中 1 项次级 → 尽快就诊消化科；0 项命中 → 可安排常规门诊。本组件
+// 只把 1/2/3 层级映射为展示用的三级名，不再自带一套规则。
 function computeOutcome(answers: Record<string, string>): Outcome {
-  const matched = FLAG_ITEMS.filter((item) => answers[item.id] === "有");
-  let level: FlagLevel = "routine";
-  for (const item of matched) {
-    if (item.level === "emergency") {
-      level = "emergency";
-      break;
-    }
-  }
-  if (level === "routine" && matched.length > 0) {
-    level = "soon";
-  }
-  return { level, matched };
+  const { level, flags } = hongqiConclusion(answers);
+  return {
+    level: level === 3 ? "emergency" : level === 2 ? "soon" : "routine",
+    matched: FLAG_ITEMS.filter((item) => flags.includes(item.id)),
+  };
 }
 
 // ── 水合前的捕获兜底（不是内联脚本：这段代码随本组件的 client chunk 在
@@ -189,6 +198,19 @@ export default function HongqiScan(_props: HongqiScanProps) {
     runNow();
   }
 
+  // 演示示例：只把六个非受控下拉写成演示值（DOM 现值），不出结论、不调用
+  // track/sendJob——演示动作不产生任何统计上报；结论仍由主按钮的访客动作算出。
+  function fillSample() {
+    const form = formRef.current;
+    if (!form) return;
+    form.querySelectorAll<HTMLSelectElement>("select[data-tool-input]").forEach((node) => {
+      const key = node.getAttribute("data-tool-input");
+      if (key && SAMPLE_VALUES[key]) node.value = SAMPLE_VALUES[key];
+    });
+    // 已有旧结论时先收起，避免示例值与旧结论并排出现造成误读。
+    setOutcome(null);
+  }
+
   const conclusion = CONCLUSIONS[outcome ? outcome.level : "routine"];
 
   return (
@@ -234,6 +256,19 @@ export default function HongqiScan(_props: HongqiScanProps) {
         <button type="button" className="btn btn-primary" data-jtbd-action onClick={runNow}>
           查看就医结论
         </button>
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <button
+            type="button"
+            data-shipsite-sample="hongqi-scan"
+            onClick={fillSample}
+            className="rounded-control px-1 py-3 text-sm font-bold text-foreground underline underline-offset-4"
+          >
+            填入演示示例
+          </button>
+          <p className="text-xs leading-relaxed text-muted">
+            演示样例（呕血「有」、其余「没有」）为本站编写并按 CC0（公有领域，可自由使用与改编）释出的演示数据；点击只填入示例，不上报统计。
+          </p>
+        </div>
         <p className={styles.privacy}>
           对照只在本地内存计算，不上传，刷新即清空。
         </p>

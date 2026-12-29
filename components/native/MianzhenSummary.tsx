@@ -83,25 +83,6 @@ function wrapCanvasText(ctx: CanvasRenderingContext2D, text: string, maxWidth: n
   return lines;
 }
 
-// data:URL → PNG Blob：Blob 地址在 Chromium 与 WebKit 里都能可靠地触发
-// 一次程序化 <a download> 真实下载。
-function dataUrlToBlob(dataUrl: string): Blob | null {
-  const marker = "base64,";
-  const at = dataUrl.indexOf(marker);
-  if (at < 0) return null;
-  let binary: string;
-  try {
-    binary = atob(dataUrl.slice(at + marker.length));
-  } catch {
-    return null;
-  }
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i += 1) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return new Blob([bytes], { type: "image/png" });
-}
-
 // 把摘要单按问诊顺序画到本地画布上，导出 PNG 数据地址（不经过任何服务器）。
 function renderSummaryPng(fields: SheetField[], dateLabel: string, brandName: string): string | null {
   const canvas = document.createElement("canvas");
@@ -322,31 +303,6 @@ export default function MianzhenSummary({
   const skipSave = () => {
     setSavedNote("本次未保存：内容只显示在页面上，关闭页面后不会留存。");
     setSavePrompt(false);
-  };
-
-  // 导出图片：在本机画布上生成 PNG，转成 Blob 后用一次程序化 <a download>
-  // 触发真实下载（不经过任何服务器）。
-  const exportImageNow = () => {
-    if (!fields) return;
-    // 导出事件在图片真正开始下载的那一刻上报。
-    track("export", { format: "png" });
-    sendJob("download");
-    const dataUrl = renderSummaryPng(fields, generatedAt, brandName);
-    if (!dataUrl) {
-      setSavedNote("导出图片失败：这台设备的画布不可用，可改用「打印摘要单」。");
-      return;
-    }
-    const blob = dataUrlToBlob(dataUrl);
-    const href = blob ? URL.createObjectURL(blob) : dataUrl;
-    const link = document.createElement("a");
-    link.href = href;
-    link.download = `面诊摘要单-${fileStamp()}.png`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    if (blob) {
-      window.setTimeout(() => URL.revokeObjectURL(href), 10000);
-    }
   };
 
   const openPrint = () => {
@@ -575,7 +531,13 @@ export default function MianzhenSummary({
                     <a
                       href={pngUrl}
                       download={`面诊摘要单-${fileStamp()}.png`}
-                      onClick={() => setModal(null)}
+                      onClick={() => {
+                        // 导出事件在访客确认下载的此刻上报（与打印同一时点
+                        // 语义）；下载走本机 data:URL，不经过任何服务器。
+                        track("export", { format: "png" });
+                        sendJob("download");
+                        setModal(null);
+                      }}
                       className="btn btn-primary"
                     >
                       确认并导出图片
