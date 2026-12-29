@@ -22,10 +22,6 @@ import WeishiguanFanliuPage from "./WeishiguanFanliuPage";
 import WeiyanPage from "./WeiyanPage";
 import XirouQiechuYinshiPage from "./XirouQiechuYinshiPage";
 
-// 已退役（内容并入他页）的路由：旧路径 → 新路径。这些路由不再有原生组件
-// （nativeRoutes 条目已删），worker.mjs 对旧路径做 301；PageRenderer 据此为
-// 静态导出渲染一张 noindex 的 meta-refresh 跳转占位页，而不是抛
-// native_route_missing 让构建失败。
 import YinsiPage from "./YinsiPage";
 import YoumenluoganYangxingPage from "./YoumenluoganYangxingPage";
 import ZhiyeXinxiPage from "./ZhiyeXinxiPage";
@@ -62,5 +58,14 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/yinsizhengce/": YinsiPage,
   "/youmenluoganjun/": YoumenluoganYangxingPage,
   "/zhiye-xinxi/": ZhiyeXinxiPage,
+};
+
+// 已退役（内容并入他页）的路由：旧路径 → 新路径。这些路由不再有原生组件
+// （nativeRoutes 条目已删），worker.mjs 对旧路径做 301；PageRenderer 据此为
+// 静态导出渲染一张 noindex 的 meta-refresh 跳转占位页，而不是抛
+// native_route_missing 让构建失败。
+export const retiredNativeRoutes: Record<string, string> = {
+  "/weiyan-zhengzhuang/": "/weiyan/",
+  "/changshi/changshi-chifan/": "/changshi/xirou-qiechu-yinshi/",
 };
 
