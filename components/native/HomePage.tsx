@@ -258,6 +258,29 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 <p>
                   <RichText text={section.body ?? ""} />
                 </p>
+                {section.table ? (
+                  <div className="table-wrap">
+                    <table className="data-table">
+                      {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                      <thead>
+                        <tr>
+                          {section.table.columns.map((column) => (
+                            <th key={column} scope="col">{column}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {section.table.rows.map((row) => (
+                          <tr key={row.cells.join("｜")}>
+                            {row.cells.map((cell, cellIndex) => (
+                              <td key={`${cellIndex}-${cell}`}>{cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
                 {section.items ? (
                   <div className="cards">
                     {section.items.map((item) => (

@@ -345,6 +345,136 @@
       "lastModified": "2026-12-27"
     },
     {
+      "path": "/changshi/kangningyao-tingyao/",
+      "contentKey": "kangningyao-tingyao",
+      "title": "胃肠镜检查前抗凝药停药参考：常用药物对照表",
+      "description": "胃肠镜检查前阿司匹林、氯吡格雷、华法林、利伐沙班、二甲双胍等要不要停？本页按普通检查与活检/息肉切除分层给出通用停药参考对照表。全部条目为科普参考，绝不自行停药，须与开药医生和内镜医师确认。消化专科医师何亮署名，仅供科普。",
+      "index": true,
+      "canonical": "/changshi/kangningyao-tingyao/",
+      "navLabel": "检查前停药参考",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/kangningyao-tingyao/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/changshi/changhuasheng-fucha/",
+      "contentKey": "changhuasheng-fucha",
+      "title": "胃镜病理肠化生与萎缩性胃炎：会癌变吗、多久复查一次",
+      "description": "胃镜病理报出肠化生或萎缩性胃炎是什么意思、会癌变吗？本页讲解两者与幽门螺杆菌的关系、OLGA/OLGIM 风险分层与胃镜复查周期对照表。消化专科医师何亮署名，仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/changshi/changhuasheng-fucha/",
+      "navLabel": "肠化生与萎缩",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/changhuasheng-fucha/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/changshi/xirou-bingli-fucha/",
+      "contentKey": "xirou-bingli-fucha",
+      "title": "肠息肉病理报告解读：增生性、管状腺瘤、绒毛状与锯齿状腺瘤多久复查",
+      "description": "肠息肉病理报告怎么看、切除后多久再做肠镜？本页按增生性息肉、管状腺瘤、绒毛状/管状绒毛状腺瘤、锯齿状腺瘤给复查时间对照表，并讲中欧美指南口径差异。消化专科医师何亮署名，仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/changshi/xirou-bingli-fucha/",
+      "navLabel": "息肉病理复查",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/xirou-bingli-fucha/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/changshi/tan13-shuzhi/",
+      "contentKey": "tan13-shuzhi",
+      "title": "碳13/碳14呼气试验多少算阳性：DOB/DPM参考、停药与复查直答",
+      "description": "碳13呼气试验DOB值多少算阳性？本页由消化专科医师何亮署名核准，直答碳13与碳14的常用阳性参考口径、数值高低与病情轻重的关系、抑酸药抗生素铋剂对结果的影响与停药间隔、根除治疗后满4周复查的要求。通用科普参考，不构成诊断，绝不自行停药。",
+      "index": true,
+      "canonical": "/changshi/tan13-shuzhi/",
+      "navLabel": "呼气试验数值",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/tan13-shuzhi/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/changshi/bianxue-fenzhen/",
+      "contentKey": "bianxue-fenzhen",
+      "title": "便血分诊自查：鲜红、暗红与柏油黑便颜色对照与就医时间窗",
+      "description": "便血是痔疮还是消化道出血？本页由消化专科医师何亮署名核准，按鲜红血、暗红血、柏油黑便的颜色与出血部位对照表，讲清各自常见的可能原因、可观察的情况与就医时间窗，附饮食药物染色干扰辨析与面诊摘要单衔接。通用科普参考，不构成诊断。",
+      "index": true,
+      "canonical": "/changshi/bianxue-fenzhen/",
+      "navLabel": "便血自查",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/bianxue-fenzhen/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-30"
+    },
+    {
       "path": "/guake/",
       "contentKey": "guake",
       "title": "肠胃不好挂什么科：按症状部位选科室与就医指引",
