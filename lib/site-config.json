@@ -345,32 +345,6 @@
       "lastModified": "2026-12-27"
     },
     {
-      "path": "/changshi/changshi-chifan/",
-      "contentKey": "changshi-chifan",
-      "title": "肠息肉切除后多久能吃饭：直接答案与分日过渡表",
-      "description": "肠息肉切除后多久能吃饭？直接答案：术后一般禁食 6–24 小时，之后从温凉流食起步，按流质→半流质→低渣软食→普食的分日节奏过渡，多数 1–2 周恢复普食。含分日过渡表、禁食时长说明、忌口清单与发热、腹痛、便血就医警示，消化专科医师何亮署名。仅供科普，以医嘱为准。",
-      "index": true,
-      "canonical": "https://weichangbaoweizhang.com/changshi/changshi-chifan/",
-      "navLabel": "肠息肉切除后多久能吃饭",
-      "role": "detail",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/changshi/changshi-chifan/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-28"
-    },
-    {
       "path": "/guake/",
       "contentKey": "guake",
       "title": "肠胃不好挂什么科：按症状部位选科室与就医指引",
