@@ -13,7 +13,10 @@ import { nativeRoutes } from "./native/registry";
 import Telemetry from "./site/Telemetry";
 
 function isPlaceholderHost(host: string): boolean {
-  return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
+  return /\.example(?:\.com)?$/i.test(host)
+    || host.endsWith(".example")
+    || host.endsWith(".manus.space")
+    || host.endsWith(".shipsite-preview.dev");
 }
 
 function rewritePlaceholderJsonLd(value: unknown, origin: string): unknown {
