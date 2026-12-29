@@ -1,18 +1,32 @@
 "use client";
 
-// Loads the owner's analytics tags (lib/site-config.json → analyticsTags) on
-// the production build only. The component renders nothing: the effect appends
-// each vendor's bootstrap to document.head, written as ordinary code, never as
-// script text. Preview builds (NEXT_PUBLIC_BUILD_ENV != "production") load no
-// analytics at all.
+// Loads the owner's analytics tags on the production build only. The tags
+// arrive as the server-provided `analyticsTags` prop — app/layout.tsx reads
+// lib/site-config.json on the server and passes this one small object — so a
+// client bundle never imports the site config again: the old value import
+// pulled the whole config (recipe CSS, tool specs, route compositions) into
+// every page's JavaScript. The component renders nothing: the effect appends
+// each vendor's bootstrap to document.head, written as ordinary code, never
+// as script text. Preview builds (NEXT_PUBLIC_BUILD_ENV != "production") load
+// no analytics at all.
 //
 // Every literal URL in this file is one of the sanctioned vendor bootstraps;
-// the Plausible src is read from the site config, never written here. No key
-// or token value is written in this file: GA4/GTM/Clarity ids and the
-// Cloudflare token and the Plausible domain all come from the site config.
+// the Plausible src is read from the prop, never written here. No key or
+// token value is written in this file: GA4/GTM/Clarity ids, the Cloudflare
+// token and the Plausible domain all arrive through the prop.
 
 import { useEffect } from "react";
-import { siteConfig } from "@/lib/site-config";
+
+/** The one analytics object the site config carries (SiteConfig's
+ *  analyticsTags shape), restated locally so this client file keeps never
+ *  importing lib/site-config. */
+export type AnalyticsTagsConfig = {
+  ga4?: string;
+  gtm?: string;
+  clarity?: string;
+  cloudflare?: string;
+  plausible?: { src?: string; domain?: string };
+};
 
 const PRODUCTION_BUILD = process.env.NEXT_PUBLIC_BUILD_ENV === "production";
 
@@ -38,10 +52,10 @@ function appendScript(src: string, attrs: Record<string, string> = {}, load: "as
   document.head.appendChild(script);
 }
 
-export default function AnalyticsTags() {
+export default function AnalyticsTags({ analyticsTags }: { analyticsTags?: AnalyticsTagsConfig }) {
   useEffect(() => {
     if (!PRODUCTION_BUILD) return;
-    const tags = siteConfig.analyticsTags;
+    const tags = analyticsTags;
     if (!tags) return;
 
     // GA4: the gtag.js bootstrap queues into dataLayer, then the loader.
@@ -96,7 +110,7 @@ export default function AnalyticsTags() {
         // Skip an unparsable src.
       }
     }
-  }, []);
+  }, [analyticsTags]);
 
   return null;
 }
