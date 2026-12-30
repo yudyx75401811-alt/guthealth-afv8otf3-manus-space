@@ -32,6 +32,7 @@ import XirouBingliFuchaPage from "./XirouBingliFuchaPage";
 import XirouQiechuYinshiPage from "./XirouQiechuYinshiPage";
 
 import YinsiPage from "./YinsiPage";
+import YouweiaijiashiCongjiSuiZuoWeijingPage from "./YouweiaijiashiCongjiSuiZuoWeijingPage";
 import YoumenluoganYangxingPage from "./YoumenluoganYangxingPage";
 import ZhiyeXinxiPage from "./ZhiyeXinxiPage";
 
@@ -162,6 +163,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/yinsi/": YinsiPage,
   "/yinsizhengce/": YinsiPage,
   "/youmenluoganjun/": YoumenluoganYangxingPage,
+  "/youweiaijiashi-congji-sui-zuo-weijing/": YouweiaijiashiCongjiSuiZuoWeijingPage,
   "/zhiye-xinxi/": ZhiyeXinxiPage,
 };
 
