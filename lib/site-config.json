@@ -397,6 +397,32 @@
       "lastModified": "2026-12-30"
     },
     {
+      "path": "/changshi/changhuasheng-shishenme/",
+      "contentKey": "changhuasheng-shishenme",
+      "title": "肠化生是什么意思，会癌变吗：风险分级与胃镜复查间隔",
+      "description": "肠化生是什么意思？会癌变吗？本页直答：肠化生是胃黏膜细胞变成了类似肠道的细胞，按 OLGA/OLGIM 分层思路分低、中、高风险，年癌变风险与胃镜复查间隔（低风险 2-3 年、中风险 1-2 年、高风险 6-12 个月）逐条给出，并附就医红旗症状清单。消化专科医师何亮署名，仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/changshi/changhuasheng-shishenme/",
+      "navLabel": "肠化生直答",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/changhuasheng-shishenme/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-30"
+    },
+    {
       "path": "/changshi/xirou-bingli-fucha/",
       "contentKey": "xirou-bingli-fucha",
       "title": "肠息肉病理报告解读：增生性、管状腺瘤、绒毛状与锯齿状腺瘤多久复查",
