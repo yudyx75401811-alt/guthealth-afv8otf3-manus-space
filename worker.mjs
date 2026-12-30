@@ -387,6 +387,19 @@ export default {
         headers: { Location: "/changshi/xirou-qiechu-yinshi/", "Cache-Control": "public, max-age=3600" },
       });
     }
+    // /changshi/changhuasheng-shishenme was merged into
+    // /changshi/changhuasheng-fucha (the merged page now carries the
+    // complete/incomplete subtype breakdown, the numeric risk/interval table
+    // and the red-flag section) and its native route entry was removed. Same
+    // pattern as the merges above: the old path, with or without its trailing
+    // slash, answers 301 before the asset layer can serve whatever remains
+    // for it.
+    if (pathname === "/changshi/changhuasheng-shishenme" || pathname === "/changshi/changhuasheng-shishenme/") {
+      return new Response(null, {
+        status: 301,
+        headers: { Location: "/changshi/changhuasheng-fucha/", "Cache-Control": "public, max-age=3600" },
+      });
+    }
     if (pathname === "/api/_site/contact") {
       return handleContactRoute(request, env);
     }
