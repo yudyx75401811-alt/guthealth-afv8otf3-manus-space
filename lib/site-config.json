@@ -796,6 +796,32 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/youweiaijiashi-congji-sui-zuo-weijing/",
+      "contentKey": "youweiaijiashi-congji-sui-zuo-weijing",
+      "title": "有胃癌家族史从几岁做胃镜：按家族史分层的起始年龄对照表",
+      "description": "有胃癌家族史从几岁开始做胃镜？本页由消化专科医师何亮署名核准，直答按家族史分层的起始年龄：一般风险人群45岁起筛查，一级亲属有胃癌史40岁或比最年轻患病亲属早10年，遗传综合征按专科方案；附各指南口径与来源年份对照表，高危人群复查间隔说明。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/youweiaijiashi-congji-sui-zuo-weijing/",
+      "navLabel": "家族史胃镜年龄",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/youweiaijiashi-congji-sui-zuo-weijing/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-30"
     }
   ],
   "nav": [
