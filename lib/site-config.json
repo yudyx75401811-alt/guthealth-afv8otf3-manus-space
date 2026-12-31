@@ -900,6 +900,84 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/changshi/asipilin-huwei/",
+      "contentKey": "asipilin-huwei",
+      "title": "长期吃阿司匹林怎么保护胃：出血高风险自查与复诊边界",
+      "description": "长期服用阿司匹林或布洛芬等止痛药如何保护胃黏膜？本页由消化专科医师何亮署名核准，直答溃疡出血风险为何早期常无胃痛、肠溶片为何仍可能出血、5 维高风险自查表、居家护胃要点与出血红旗，绝不自行停用心脑血管处方药。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/changshi/asipilin-huwei/",
+      "navLabel": "阿司匹林护胃",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/asipilin-huwei/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/changshi/ppi-changqi-yongyao/",
+      "contentKey": "ppi-changqi-yongyao",
+      "title": "奥美拉唑等抑酸药（PPI）能长期自己吃吗？疗程边界与减停注意",
+      "description": "奥美拉唑等抑酸药（PPI）能长期自己吃吗？本页由消化专科医师何亮署名核准，直答短期规范使用安全有效、无指征长期自服的3大风险、有限疗程与长期维持的分层对照表、反跳性胃酸分泌增多与医生指导下平稳过渡、复诊4问与报警信号。仅供科普，不构成诊断，绝不擅自停药。",
+      "index": true,
+      "canonical": "/changshi/ppi-changqi-yongyao/",
+      "navLabel": "抑酸药长期用药",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/ppi-changqi-yongyao/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/changshi/manxing-bianmi/",
+      "contentKey": "manxing-bianmi",
+      "title": "慢性便秘怎么安全处理：生活方式调整、常见泻药分类边界与需做肠镜的信号",
+      "description": "慢性便秘怎么安全处理？本页由消化专科医师何亮署名核准，直答处理顺序：先排查肠镜报警信号，再排查继发药物与基础病，再生活方式调整；附常见通便药分类与安全红线对照表，警示蒽醌类刺激性泻药的依赖与结肠黑变病风险。仅供科普，不构成诊断，绝不自行停慢病药。",
+      "index": true,
+      "canonical": "/changshi/manxing-bianmi/",
+      "navLabel": "慢性便秘",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/manxing-bianmi/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-31"
     }
   ],
   "nav": [
