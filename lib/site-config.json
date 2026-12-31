@@ -796,6 +796,32 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/changshi/weijing-huojian/",
+      "contentKey": "weijing-huojian",
+      "title": "胃镜活检多久出结果？一般3-7个工作日，免疫组化更久",
+      "description": "胃镜活检多久出结果？一般3-7个工作日，取材多、加做免疫组化会更久。本页由消化专科医师何亮署名，讲清病理报告出具流程、报告关键词解读入口与萎缩肠化等情形的胃镜复查间隔口径。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/changshi/weijing-huojian/",
+      "navLabel": "胃镜活检出结果",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/weijing-huojian/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-31"
     }
   ],
   "nav": [
