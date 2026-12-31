@@ -24,6 +24,7 @@ import LianxiPage from "./LianxiPage";
 import MianzePage from "./MianzePage";
 import MianzhenQingdanPage from "./MianzhenQingdanPage";
 import Tan13ShuzhiPage from "./Tan13ShuzhiPage";
+import WeijingHuojianPage from "./WeijingHuojianPage";
 import WeijingZhunbeiPage from "./WeijingZhunbeiPage";
 import WeishiguanFanliuPage from "./WeishiguanFanliuPage";
 import WeiyanPage from "./WeiyanPage";
@@ -143,6 +144,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/changshi/jinshijinshui/": ChangshiJinshiPage,
   "/changshi/kangningyao-tingyao/": KangningyaoTingyaoPage,
   "/changshi/tan13-shuzhi/": Tan13ShuzhiPage,
+  "/changshi/weijing-huojian/": WeijingHuojianPage,
   "/changshi/xirou-bingli-fucha/": XirouBingliFuchaPage,
   "/changshi/xirou-qiechu-yinshi/": XirouQiechuYinshiPage,
   "/contact/": ContactPage,
