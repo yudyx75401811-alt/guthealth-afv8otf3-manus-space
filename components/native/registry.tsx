@@ -8,6 +8,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
+import AsipilinHuweiPage from "./AsipilinHuweiPage";
 import BianxueFenzhenPage from "./BianxueFenzhenPage";
 import ChanghuashengFuchaPage from "./ChanghuashengFuchaPage";
 import ChangjingYinshiPage from "./ChangjingYinshiPage";
@@ -22,9 +23,11 @@ import GuakePage from "./GuakePage";
 import HongqiZhengzhuangPage from "./HongqiZhengzhuangPage";
 import KangningyaoTingyaoPage from "./KangningyaoTingyaoPage";
 import LianxiPage from "./LianxiPage";
+import ManxingBianmiPage from "./ManxingBianmiPage";
 import MianzePage from "./MianzePage";
 import MianzhenQingdanPage from "./MianzhenQingdanPage";
 import NeijingHouFanyingPage from "./NeijingHouFanyingPage";
+import PpiChangqiYongyaoPage from "./PpiChangqiYongyaoPage";
 import Tan13ShuzhiPage from "./Tan13ShuzhiPage";
 import WeijingHuojianPage from "./WeijingHuojianPage";
 import WeijingZhunbeiPage from "./WeijingZhunbeiPage";
@@ -142,12 +145,15 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/changjing-yinshi/": ChangjingYinshiPage,
   "/changjing-zhunbei/": ChangjingZhunbeiPage,
   "/changshi/": ChangshiPage,
+  "/changshi/asipilin-huwei/": AsipilinHuweiPage,
   "/changshi/bianxue-fenzhen/": BianxueFenzhenPage,
   "/changshi/changhuasheng-fucha/": ChanghuashengFuchaPage,
   "/changshi/dabian-yinxue-yangxing/": DabianYinxueYangxingPage,
   "/changshi/jinshijinshui/": ChangshiJinshiPage,
   "/changshi/kangningyao-tingyao/": KangningyaoTingyaoPage,
+  "/changshi/manxing-bianmi/": ManxingBianmiPage,
   "/changshi/neijing-hou-fanying/": NeijingHouFanyingPage,
+  "/changshi/ppi-changqi-yongyao/": PpiChangqiYongyaoPage,
   "/changshi/tan13-shuzhi/": Tan13ShuzhiPage,
   "/changshi/wutong-mazui-pinggu/": WutongMazuiPingguPage,
   "/changshi/weijing-huojian/": WeijingHuojianPage,
