@@ -822,6 +822,84 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/changshi/wutong-mazui-pinggu/",
+      "contentKey": "wutong-mazui-pinggu",
+      "title": "无痛胃肠镜麻醉前评估与检查当天注意事项：先评估、严空腹、须陪同",
+      "description": "无痛胃肠镜麻醉前评估查什么？本页由消化专科医师何亮署名核准，直答评估必查的心肺气道项目、评估前必须主动告知医生的5类情况、预约后三步准备、检查当天6项易忽略细节与术后24小时禁驾禁酒红线。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/changshi/wutong-mazui-pinggu/",
+      "navLabel": "无痛麻醉评估",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/wutong-mazui-pinggu/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/changshi/neijing-hou-fanying/",
+      "contentKey": "neijing-hou-fanying",
+      "title": "胃肠镜检查后腹胀、隐痛或少量出血怎么判断：正常反应与立即返院警示",
+      "description": "胃肠镜检查后腹胀、隐痛或少量出血，哪些是一过性反应、哪些要立即返院？本页由消化专科医师何亮署名核准，按腹部、出血、咽喉胸颈部、体温全身状态、恶心呕吐五个维度对照，并讲清息肉切除后第3-14天迟发出血的观察窗与居家安全底线。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/changshi/neijing-hou-fanying/",
+      "navLabel": "检后反应判断",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/neijing-hou-fanying/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/changshi/dabian-yinxue-yangxing/",
+      "contentKey": "dabian-yinxue-yangxing",
+      "title": "体检查出大便隐血阳性（FOBT/FIT+）怎么办：常见原因排查与肠镜早筛路径",
+      "description": "大便隐血阳性（FOBT/FIT+）怎么办？本页由消化专科医师何亮署名核准，直答阳性不等于肠癌、绝不简单归咎痔疮、不靠复查阴性排除，讲清免疫法与化学法的区别、阳性5类常见原因与四步规范就医路径。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/changshi/dabian-yinxue-yangxing/",
+      "navLabel": "大便隐血阳性",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/dabian-yinxue-yangxing/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-31"
     }
   ],
   "nav": [
