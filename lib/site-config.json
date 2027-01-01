@@ -978,6 +978,32 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/changshi/jisui-changweijing-shaicha/",
+      "contentKey": "jisui-changweijing-shaicha",
+      "title": "几岁做胃肠镜筛查？一般人群45岁起、高危人群40岁起、FIT每年",
+      "description": "几岁开始做胃肠镜筛查？本页由消化专科医师何亮署名核准，直答筛查起始年龄：一般风险人群45岁起、高危人群40岁起、FIT每年一次；附年龄与风险筛查对照表，并注明与「有胃癌家族史从几岁做胃镜」页（家族史口径）的区别。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/changshi/jisui-changweijing-shaicha/",
+      "navLabel": "胃肠镜筛查年龄",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/jisui-changweijing-shaicha/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2027-01-01"
     }
   ],
   "nav": [
