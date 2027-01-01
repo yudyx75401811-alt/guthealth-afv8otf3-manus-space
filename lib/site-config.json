@@ -1004,6 +1004,32 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/changshi/yanhou-fanliu/",
+      "contentKey": "yanhou-fanliu",
+      "title": "咽喉反流症状有哪些：咳嗽、声嘶、咽异物感与RSI自评就医指引",
+      "description": "咽喉反流症状有哪些？本页由消化专科医师何亮署名核准，直答它与典型胃食管反流的区别：以咳嗽、声嘶、咽异物感为主，烧心可不明显；附 RSI 九条目症状自评口径（13 分为界）、与慢性咳嗽和慢性咽炎的分辨要点、何时做胃镜或喉镜。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/changshi/yanhou-fanliu/",
+      "navLabel": "咽喉反流症状",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/yanhou-fanliu/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2027-01-01"
     }
   ],
   "nav": [
