@@ -13,6 +13,7 @@ import BianxueFenzhenPage from "./BianxueFenzhenPage";
 import ChanghuashengFuchaPage from "./ChanghuashengFuchaPage";
 import ChangjingYinshiPage from "./ChangjingYinshiPage";
 import ChangjingZhunbeiPage from "./ChangjingZhunbeiPage";
+import ChangshiChifanPage from "./ChangshiChifanPage";
 import ChangshiJinshiPage from "./ChangshiJinshiPage";
 import ChangshiPage from "./ChangshiPage";
 import ContactPage from "./ContactPage";
@@ -161,6 +162,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/changshi/wutong-mazui-pinggu/": WutongMazuiPingguPage,
   "/changshi/weijing-huojian/": WeijingHuojianPage,
   "/changshi/xirou-bingli-fucha/": XirouBingliFuchaPage,
+  "/changshi/xirou-qiechu-duojiu-chi-fan/": ChangshiChifanPage,
   "/changshi/xirou-qiechu-yinshi/": XirouQiechuYinshiPage,
   "/changshi/yanhou-fanliu/": YanhouFanliuPage,
   "/contact/": ContactPage,
