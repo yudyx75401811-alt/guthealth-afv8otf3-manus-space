@@ -1056,6 +1056,32 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/changshi/bianxue-zhichuang-haishi-changai/",
+      "contentKey": "bianxue-zhichuang-haishi-changai",
+      "title": "大便出血：痔疮还是肠癌，一眼分辨与就医时机",
+      "description": "大便出血是痔疮还是肠癌？本页由消化专科医师何亮署名核准，直答一眼分辨要点：鲜红血、暗红血与柏油黑便的颜色、大便性状与伴随症状对照表，分清痔疮与需要排查肠癌的信号，讲清该做肠镜的筛查口径与必须立即就医的红旗指征，并可先做红旗症状自查核对。仅供科普，不构成诊断。",
+      "index": true,
+      "canonical": "/changshi/bianxue-zhichuang-haishi-changai/",
+      "navLabel": "痔疮还是肠癌",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/changshi/bianxue-zhichuang-haishi-changai/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2027-01-02"
     }
   ],
   "nav": [

@@ -10,6 +10,7 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import AsipilinHuweiPage from "./AsipilinHuweiPage";
 import BianxueFenzhenPage from "./BianxueFenzhenPage";
+import BianxueZhichuangHaishiChangaiPage from "./BianxueZhichuangHaishiChangaiPage";
 import ChanghuashengFuchaPage from "./ChanghuashengFuchaPage";
 import ChangjingYinshiPage from "./ChangjingYinshiPage";
 import ChangjingZhunbeiPage from "./ChangjingZhunbeiPage";
@@ -150,6 +151,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/changshi/": ChangshiPage,
   "/changshi/asipilin-huwei/": AsipilinHuweiPage,
   "/changshi/bianxue-fenzhen/": BianxueFenzhenPage,
+  "/changshi/bianxue-zhichuang-haishi-changai/": BianxueZhichuangHaishiChangaiPage,
   "/changshi/changhuasheng-fucha/": ChanghuashengFuchaPage,
   "/changshi/dabian-yinxue-yangxing/": DabianYinxueYangxingPage,
   "/changshi/jinshijinshui/": ChangshiJinshiPage,
